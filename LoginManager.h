@@ -7,18 +7,18 @@
 class LoginManager
 {
 private:
-	SqliteDatabase m_database;
+	IDatabase& m_database;
 	vector<LoggedUser> m_loggedUsers;
 	
 public:
-	LoginManager(SqliteDatabase db);
+	LoginManager(IDatabase& db);
 	bool signup(string username, string password, string email);
 	bool login(string username, string password);
 	void logout(string username);
 
-	SqliteDatabase GetDataBase() const;
+	IDatabase& GetDataBase() const;
 	vector<LoggedUser> GetLoggedUsers() const;
-	void SetDataBase(SqliteDatabase db);
+	void SetDataBase(IDatabase& db);
 	void SetLoggedUsers(vector<LoggedUser> loggedUsers);
 
 	void operator=(const LoginManager& manager);

@@ -1,4 +1,5 @@
 #include "SqliteDatabase.h"
+
 int deleteUser(void *data, int argc, char **argv, char **azColName)
 {
 	string username;
@@ -19,6 +20,7 @@ int deleteUser(void *data, int argc, char **argv, char **azColName)
 	((list<User>*)data)->remove(u);
 	return 0;
 }
+
 int deleteQuestion(void *data, int argc, char **argv, char **azColName)
 {
 	string question;
@@ -214,25 +216,25 @@ list<User> SqliteDatabase::getUsers(int)
 //{
 //
 //}
-int countUser(void *data, int argc, char **argv, char **azColName)
+static int countUser(void *data, int argc, char **argv, char **azColName)
 {
-	if ("0" == azColName[0])
-		data = false;
+	if ('0' == argv[0][0])
+		*(int*)data = 0;
 	return 0;
 }
-bool SqliteDatabase::doesUsernameExiste(string username)
+bool SqliteDatabase::doesUsernameExist(string username)
 {
-	bool answer = true;
-	string sqlStatement = "SELECT count(name) From User where username == '" + username +"';";
-	char** errMessage = nullptr;
-	int res = sqlite3_exec(_db, sqlStatement.c_str(), countUser, &answer, errMessage);
+	int answer = true;
+	string sqlStatement = "SELECT count(username) From User where username == '" + username +"';";
+	char* errMessage = nullptr;
+	int res = sqlite3_exec(_db, sqlStatement.c_str(), countUser, &answer, &errMessage);
 	return answer;
 }
 
-bool SqliteDatabase::doesUsernameAndPasswordExiste(string username, string password)
+bool SqliteDatabase::doesUsernameAndPasswordExist(string username, string password)
 {
 	bool answer = true;
-	if (doesUsernameExiste(username))
+	if (doesUsernameExist(username))
 	{
 		string sqlStatement = "SELECT count(name) From User where password == '" + password + "';";
 		char** errMessage = nullptr;
@@ -247,7 +249,7 @@ int findEmail(void *data, int argc, char **argv, char **azColName)
 	for (int i = 0; i < argc; i++)
 	{
 		if ("email" == azColName[i])
-			data = argv[i];
+			*(string*)data = argv[i];
 	}
 
 	return 0;
@@ -256,7 +258,7 @@ int findEmail(void *data, int argc, char **argv, char **azColName)
 User SqliteDatabase::findUser(string username, string password)
 {
 	string email;
-	if (doesUsernameAndPasswordExiste(username, password))
+	if (doesUsernameAndPasswordExist(username, password))
 	{
 		string sqlStatement = "SELECT email From User where password == '" + password + "';";
 		char** errMessage = nullptr;

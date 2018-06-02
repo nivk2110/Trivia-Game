@@ -6,10 +6,11 @@
 class Server
 {
 private:
-	SqliteDatabase m_database;
+	IDatabase& m_database;
 	Communicator m_communicator;
 	RequestHandlerFactory m_handlerFactory;
 
 public:
+	Server(IDatabase& db, Communicator communicator, RequestHandlerFactory factory);
 	void run();
 };

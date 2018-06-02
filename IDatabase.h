@@ -15,7 +15,7 @@ using namespace std;
 class IDatabase
 {
 protected:
-	sqlite3 * _db;
+	sqlite3* _db;
 	string _dbFileName = "triviaDB.sqlite";
 	list<Question> m_Questions;
 	list<User> m_Users;
@@ -35,8 +35,8 @@ public:
 	virtual list<User> getUsers(int) = 0;
 
 	//virtual map<LoggedUser, int> getHighscores() = 0;
-	virtual bool doesUsernameExiste(string) = 0;
-	virtual bool doesUsernameAndPasswordExiste(string, string) = 0;
+	virtual bool doesUsernameExist(string) = 0;
+	virtual bool doesUsernameAndPasswordExist(string, string) = 0;
 	virtual User findUser(string, string) = 0;
 
 

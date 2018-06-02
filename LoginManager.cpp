@@ -1,13 +1,13 @@
 #include "LoginManager.h"
 
-LoginManager::LoginManager(SqliteDatabase db) : m_database(db)
+LoginManager::LoginManager(IDatabase& db) : m_database(db)
 {
 }
 
 bool LoginManager::signup(string username, string password, string email)
 {
 	m_loggedUsers.push_back(LoggedUser(username));
-	if (!m_database.doesUsernameExiste(username))
+	if (!m_database.doesUsernameExist(username))
 	{
 		m_database.addUser(username, password, email);//add the user to the database
 		return true;
@@ -18,8 +18,12 @@ bool LoginManager::signup(string username, string password, string email)
 
 bool LoginManager::login(string username, string password)
 {
-	m_loggedUsers.push_back(LoggedUser(username));
-	return (m_database.doesUsernameAndPasswordExiste(username, password));
+	if (m_database.doesUsernameAndPasswordExist(username, password))
+	{
+		m_loggedUsers.push_back(LoggedUser(username));
+		return true;
+	}
+	return false;
 }
 
 void LoginManager::logout(string username)
@@ -33,12 +37,12 @@ void LoginManager::logout(string username)
 	}
 }
 
-SqliteDatabase LoginManager::GetDataBase() const
+IDatabase& LoginManager::GetDataBase() const
 {
 	return m_database;
 }
 
-void LoginManager::SetDataBase(SqliteDatabase db)
+void LoginManager::SetDataBase(IDatabase& db)
 {
 	m_database = db;
 }

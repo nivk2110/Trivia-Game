@@ -22,8 +22,8 @@ public:
 	list<User> getUsers(int);
 
 	//map<LoggedUser, int> getHighscores();
-	bool doesUsernameExiste(string);
-	bool doesUsernameAndPasswordExiste(string, string);
+	bool doesUsernameExist(string);
+	bool doesUsernameAndPasswordExist(string, string);
 	User findUser(string, string);
 
 };

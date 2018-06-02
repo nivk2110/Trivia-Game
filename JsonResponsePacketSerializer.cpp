@@ -10,6 +10,11 @@ vector<uint8_t> JsonResponsePacketSerializer::serializeResponse(ErrorResponse re
 	vector<std::uint8_t> v1(message.begin(), message.end());
 	std::vector<std::uint8_t> v2;
 	v2.push_back(code);
+
+	v2.push_back(0);
+	v2.push_back(0);
+	v2.push_back(0);
+
 	v2.push_back(size);
 	v2.insert(end(v2), begin(v1), end(v1));
 	return v2;
@@ -25,6 +30,11 @@ vector<uint8_t> JsonResponsePacketSerializer::serializeResponse(LoginResponse re
 	vector<std::uint8_t> v1(message.begin(), message.end());
 	std::vector<std::uint8_t> v2;
 	v2.push_back(code);
+
+	v2.push_back(0);
+	v2.push_back(0);
+	v2.push_back(0);
+
 	v2.push_back(size);
 	v2.insert(end(v2), begin(v1), end(v1));
 	return v2;
@@ -40,6 +50,11 @@ vector<uint8_t> JsonResponsePacketSerializer::serializeResponse(SignupResponse r
 	vector<std::uint8_t> v1(message.begin(), message.end());
 	std::vector<std::uint8_t> v2;
 	v2.push_back(code);
+
+	v2.push_back(0);
+	v2.push_back(0);
+	v2.push_back(0);
+
 	v2.push_back(size);
 	v2.insert(end(v2), begin(v1), end(v1));
 	return v2;

@@ -3,7 +3,7 @@
 #include "Server.h"
 #include "SqliteDatabase.h"
 
-void main()
+int main()
 {
 	WSAInitializer wsaInit;
 
@@ -20,8 +20,8 @@ void main()
 	////Communicator c1(r1);
 	////c1.bindAndListen();
 
-	json j = { { "username", 'niv'}, {"password", '123' } };
-	json j2 = "{\"username\": \"niv\", \"password\" : \"123\"}"_json;
+	json j = { { "username", 'hey'}, {"password", '123' } };
+	json j2 = "{\"username\": \"hey\", \"password\" : \"123\"}"_json;
 	cout << j2["username"] << endl;
 
 	IDatabase* db = new SqliteDatabase();
@@ -31,4 +31,5 @@ void main()
 	Server server(*db, communicator, factory);
 	server.run();
 	system("PAUSE");
+	return 0;
 }

@@ -52,7 +52,8 @@ def main():
 	#print sys.getsizeof(message)
 	
 	#mess = '''10042{{"username", 'niv'}, {"password", '123'}}'''
-	mess = '''10039{"username": "1234", "password": "123"}'''
+	#mess = '''20055{"username": "yoav", "password": "123", "email": "yyy"}'''
+	mess = '''10039{"username": "yoav", "password": "123"}'''
 	print mess
 
 	sock.sendall(mess)

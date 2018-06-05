@@ -1,14 +1,17 @@
 #include "Room.h"
 
-Room::Room(RoomData RD, LoggedUser user)
+Room::Room()
 {
-	*m_metadata = RD;
+}
+
+Room::Room(RoomData RD, LoggedUser user) : m_metadata(RD)
+{
 	m_users.push_back(user);
 }
 
 void Room::addUser(LoggedUser user)
 {
-	if (m_users.size() < stoi(m_metadata->maxPlayers))
+	if (m_users.size() < stoi(m_metadata.maxPlayers))
 		m_users.push_back(user);
 }
 
@@ -33,5 +36,5 @@ vector<LoggedUser> Room::getAllUsers()const
 
 RoomData Room::getRoomData() const
 {
-	return *m_metadata;
+	return m_metadata;
 }

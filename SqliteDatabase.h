@@ -18,12 +18,14 @@ public:
 	void removeGame(string status);
 	void removeQuestion(string question);
 
-	list<Question> getQuestions(int);
-	list<User> getUsers(int);
+	list<Question> getQuestions() const;
+	list<User> getUsers() const;
+	sqlite3* getDatabase() const;
 
 	//map<LoggedUser, int> getHighscores();
-	bool doesUsernameExiste(string);
-	bool doesUsernameAndPasswordExiste(string, string);
+	bool doesUsernameExist(string);
+	bool doesUsernameAndPasswordExist(string, string);
 	User findUser(string, string);
 
+	void operator=(const IDatabase& database);
 };

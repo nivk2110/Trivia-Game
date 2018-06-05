@@ -33,7 +33,7 @@ void Communicator::bindAndListen()
 	{
 		// the main thread is only accepting clients 
 		// and add then to the list of handlers
-		cout << "Waiting for client connection request" << endl;
+		//cout << "Waiting for client connection request" << endl;
 		startThreadForNewClient();
 	}
 }
@@ -57,12 +57,27 @@ void Communicator::handleRequests(SOCKET clientSocket)
 
 			char* len = new char[4];
 			res = recv(clientSocket, len, 4, 0);
-			char* data = new char[(int)len];
-			res = recv(clientSocket, data, (int)len, 0);
+			string lengthStr;
+			for (int i = 0; i < 4; i++)
+			{
+				lengthStr += len[i];
+			}
+			int length = stoi(lengthStr);
 
-			string buff = codeStr;
-			buff += len;
-			buff += data;
+			char* data = new char[length];
+			res = recv(clientSocket, data, length, 0);
+			string dataStr;
+			for (int i = 0; i < length; i++)
+			{
+				dataStr += data[i];
+			}
+
+			string buff = "";
+			buff += codeStr[0];
+			buff += lengthStr;
+			buff += dataStr;
+
+			cout << buff << endl;
 
 			std::vector<uint8_t> buffer(buff.begin(), buff.end());
 
@@ -77,15 +92,39 @@ void Communicator::handleRequests(SOCKET clientSocket)
 				RequestResult result(m_clients[clientSocket]->handleRequest(req));
 				m_clients[clientSocket] = result.newHandler;
 				vector<uint8_t> message = result.response;
-				json j1 = json::parse(message);
-				string mess = j1.dump();
+				string mess;
+				mess += to_string(message[0]);
+				string lengthStr;
+				for (int i = 1; i < 5; i++)
+				{
+					lengthStr += to_string(message[i]);
+				}
+				while (lengthStr.length() > 4)
+				{
+					lengthStr.erase(0, 1);
+				}
+				mess += lengthStr;
+				string str(message.begin() + 5, message.end());
+				mess += str;
 				send(clientSocket, mess.c_str(), mess.size(), 0);
 			}
 			else
 			{
 				vector<uint8_t> message = JsonResponsePacketSerializer::serializeResponse(ErrorResponse(data));
-				json j1 = json::parse(message);
-				string mess = j1.dump();
+				string mess;
+				mess += to_string(message[0]);
+				string lengthStr;
+				for (int i = 1; i < 5; i++)
+				{
+					lengthStr += to_string(message[i]);
+				}
+				while (lengthStr.length() > 4)
+				{
+					lengthStr.erase(0, 1);
+				}
+				mess += lengthStr;
+				string str(message.begin() + 5, message.end());
+				mess += str;
 				send(clientSocket, mess.c_str(), mess.size(), 0);
 			}
 		}
@@ -105,8 +144,8 @@ void Communicator::startThreadForNewClient()
 		throw std::exception(__FUNCTION__);
 
 	cout << "Client accepted. Server and client can speak" << endl;
-
-	m_clients[client_socket] = &LoginRequestHandler(m_handlerFacroty.GetLoginManager(), m_handlerFacroty);
+	IRequestHandler* handler = new LoginRequestHandler(m_handlerFacroty.GetLoginManager(), m_handlerFacroty);
+	m_clients[client_socket] = handler;
 
 	// the function that handle the conversation with the client
 	thread t1(&Communicator::handleRequests, this, client_socket);

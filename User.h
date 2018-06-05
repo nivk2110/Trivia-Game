@@ -32,4 +32,6 @@ public:
 			return false;
 		return true;
 	}
+
+	void operator=(const User& user);
 };

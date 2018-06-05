@@ -17,6 +17,7 @@ public:
 	string getQuestion() const;
 	string getCorrectAnswer() const;
 	string* getPossibleAnswers() const;
+	vector<string> getAllPossibleAnswers() const;
 
 	bool operator==(const Question& other)
 	{
@@ -28,4 +29,6 @@ public:
 			return false;
 		return true;
 	}
+
+	void operator=(const Question& question);
 };

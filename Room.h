@@ -7,10 +7,11 @@
 class Room
 {
 private:
-	RoomData* m_metadata;
+	RoomData m_metadata;
 	vector<LoggedUser> m_users;
 
 public: 
+	Room();
 	Room(RoomData RD, LoggedUser user);
 	void addUser(LoggedUser);
 	void removeUser(LoggedUser);

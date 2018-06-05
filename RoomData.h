@@ -13,5 +13,6 @@ public:
 	unsigned int timePerQuestion;
 	unsigned int isActive;
 
+	RoomData();
 	RoomData(unsigned int id, string name, string maxPlayers, unsigned int timePerQuestion, unsigned int isActive);
 };

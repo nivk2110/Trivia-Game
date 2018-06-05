@@ -37,3 +37,10 @@ void User::setEmail(string email)
 {
 	_email = email;
 }
+
+void User::operator=(const User& user)
+{
+	_username = user.getUsername();
+	_password = user.getPassword();
+	_email = user.getEmail();
+}

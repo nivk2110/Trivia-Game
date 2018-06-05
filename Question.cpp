@@ -28,3 +28,14 @@ string* Question::getPossibleAnswers() const
 
 	return possibleAnswers;
 }
+
+vector<string> Question::getAllPossibleAnswers() const
+{
+	return m_possibleAnswers;
+}
+
+void Question::operator=(const Question& question)
+{
+	m_possibleAnswers = question.getAllPossibleAnswers();
+	m_question = question.getQuestion();
+}

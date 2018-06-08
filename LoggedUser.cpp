@@ -24,23 +24,3 @@ void LoggedUser::setUsername(string username)
 {
 	m_username = username;
 }
-
-bool LoggedUser::operator==(const LoggedUser& other)
-{
-	return (this->getUsername() == other.getUsername());
-}
-
-void LoggedUser::setUsername(string username)
-{
-	m_username = username;
-}
-
-bool LoggedUser::operator==(const LoggedUser& other)
-{
-	return (this->getUsername() == other.getUsername());
-}
-
-void LoggedUser::setUsername(string username)
-{
-	m_username = username;
-}

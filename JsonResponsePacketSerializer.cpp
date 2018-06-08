@@ -1,5 +1,15 @@
 #include "JsonResponsePacketSerializer.h"
 
+#define ERROR_CODE 0
+#define LOGIN_CODE 1
+#define SIGNUP_CODE 2
+#define LOGOUT_CODE 3
+#define GET_ROOMS_CODE 4
+#define GET_PLAYERS_IN_ROOM_CODE 5
+#define JOIN_ROOM_CODE 6
+#define CREATE_ROOM_CODE 7
+#define GET_HIGHSCORE_CODE 8
+
 vector<uint8_t> JsonResponsePacketSerializer::serializeResponse(ErrorResponse response)
 {
 	json j;
@@ -7,7 +17,7 @@ vector<uint8_t> JsonResponsePacketSerializer::serializeResponse(ErrorResponse re
 	std::string message = j.dump();
 
 	vector<std::uint8_t> buff;
-	unsigned char code = 0;
+	unsigned char code = ERROR_CODE;
 	unsigned char len[4];
 	buff.push_back(code);
 	int size = message.length();
@@ -30,7 +40,7 @@ vector<uint8_t> JsonResponsePacketSerializer::serializeResponse(LoginResponse re
 	std::string message = j.dump();
 
 	vector<std::uint8_t> buff;
-	unsigned char code = 1;
+	unsigned char code = LOGIN_CODE;
 	unsigned char len[4];
 	buff.push_back(code);
 	int size = message.length();
@@ -53,7 +63,7 @@ vector<uint8_t> JsonResponsePacketSerializer::serializeResponse(SignupResponse r
 	std::string message = j.dump();
 
 	vector<std::uint8_t> buff;
-	unsigned char code = 2;
+	unsigned char code = SIGNUP_CODE;
 	unsigned char len[4];
 	buff.push_back(code);
 	int size = message.length();
@@ -76,7 +86,7 @@ vector<uint8_t> JsonResponsePacketSerializer::serializeResponse(LogoutResponse r
 	std::string message = j.dump();
 
 	vector<std::uint8_t> buff;
-	unsigned char code = 3;
+	unsigned char code = LOGOUT_CODE;
 	unsigned char len[4];
 	buff.push_back(code);
 	int size = message.length();
@@ -99,7 +109,7 @@ vector<uint8_t> JsonResponsePacketSerializer::serializeResponse(GetRoomsResponse
 	std::string message = j.dump();
 
 	vector<std::uint8_t> buff;
-	unsigned char code = 4;
+	unsigned char code = GET_ROOMS_CODE;
 	unsigned char len[4];
 	buff.push_back(code);
 	int size = message.length();
@@ -115,14 +125,14 @@ vector<uint8_t> JsonResponsePacketSerializer::serializeResponse(GetRoomsResponse
 	return buff;
 }
 
-vector<uint8_t> JsonResponsePacketSerializer::serializerResponse(GetPlayersInRoomResponse response)
+vector<uint8_t> JsonResponsePacketSerializer::serializeResponse(GetPlayersInRoomResponse response)
 {
 	json j;
 	j = response;
 	std::string message = j.dump();
 
 	vector<std::uint8_t> buff;
-	unsigned char code = 5;
+	unsigned char code = GET_PLAYERS_IN_ROOM_CODE;
 	unsigned char len[4];
 	buff.push_back(code);
 	int size = message.length();
@@ -145,7 +155,7 @@ vector<uint8_t> JsonResponsePacketSerializer::serializeResponse(JoinRoomResponse
 	std::string message = j.dump();
 
 	vector<std::uint8_t> buff;
-	unsigned char code = 6;
+	unsigned char code = JOIN_ROOM_CODE;
 	unsigned char len[4];
 	buff.push_back(code);
 	int size = message.length();
@@ -168,7 +178,7 @@ vector<uint8_t> JsonResponsePacketSerializer::serializeResponse(CreateRoomRespon
 	std::string message = j.dump();
 
 	vector<std::uint8_t> buff;
-	unsigned char code = 7;
+	unsigned char code = CREATE_ROOM_CODE;
 	unsigned char len[4];
 	buff.push_back(code);
 	int size = message.length();
@@ -191,7 +201,7 @@ vector<uint8_t> JsonResponsePacketSerializer::serializeResponse(HighscoreRespons
 	std::string message = j.dump();
 
 	vector<std::uint8_t> buff;
-	unsigned char code = 8;
+	unsigned char code = GET_HIGHSCORE_CODE;
 	unsigned char len[4];
 	buff.push_back(code);
 	int size = message.length();

@@ -2,7 +2,7 @@
 
 using json = nlohmann::json;
 
-LoginRequestHandler::LoginRequestHandler(LoginManager manager, RequestHandlerFactory factory) : m_loginManager(manager), m_handlerFacroty(factory)
+LoginRequestHandler::LoginRequestHandler(LoginManager& manager, RequestHandlerFactory factory) : m_loginManager(manager), m_handlerFactory(factory)
 {
 }
 
@@ -13,14 +13,14 @@ RequestResult LoginRequestHandler::login(Request request)
 		LoginResponse response {1};
 		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
 		//RequestResult result(buffer, MenuRequestHandler()); //need to create MenuRequestHandler first
-		RequestResult result{ buffer, nullptr };//temp
+		RequestResult result{ buffer, this };//temp
 		return result;
 	}
 	else
 	{
 		LoginResponse response {0};
 		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
-		RequestResult result{ buffer, nullptr };
+		RequestResult result{ buffer, this };
 		return result;
 	}
 }
@@ -32,14 +32,14 @@ RequestResult LoginRequestHandler::signup(Request request)
 		SignupResponse response {1};
 		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
 		//RequestResult result(buffer, MenuRequestHandler()); //need to create MenuRequestHandler first
-		RequestResult result{ buffer, nullptr }; //temp
+		RequestResult result{ buffer, this }; //temp
 		return result;
 	}
 	else
 	{
 		SignupResponse response {0};
 		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
-		RequestResult result{ buffer, nullptr };
+		RequestResult result{ buffer, this };
 		return result;
 	}
 }
@@ -71,7 +71,7 @@ RequestResult LoginRequestHandler::handleRequest(Request request)
 	{
 		ErrorResponse response{ "Code doesnt exist" };
 		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
-		RequestResult result {buffer, nullptr};
+		RequestResult result {buffer, this};
 		return result;
 	}
 }

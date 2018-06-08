@@ -1,15 +1,11 @@
 #include "HighscoreTable.h"
 
-HighscoreTable::HighscoreTable(IDatabase& database) : m_database(database)
+HighscoreTable::HighscoreTable(IDatabase& db) : m_database(db)
 {
+
 }
 
-IDatabase& HighscoreTable::GetDatabase() const
+map<LoggedUser, int> HighscoreTable::getHighscores()
 {
-	return m_database;
-}
-
-void HighscoreTable::operator=(const HighscoreTable& highscore)
-{
-	m_database = highscore.GetDatabase();
+	return  m_database.getHighscores();
 }

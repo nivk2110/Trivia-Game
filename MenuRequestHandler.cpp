@@ -1,1 +1,167 @@
 #include "MenuRequestHandler.h"
+
+MenuRequestHandler::MenuRequestHandler(LoggedUser user, RoomManager manager, HighscoreTable table, RequestHandlerFactory factory) : m_user(user), m_roomManager(manager), m_highscoreTable(table), m_handlerFactory(factory)
+{
+}
+
+bool MenuRequestHandler::isRequestRelevant(Request req)
+{
+	int code = (int)req.buffer[0];
+	if (code > 2 && code < 9)
+	{
+		return true;
+	}
+	else
+	{
+		return false;
+	}
+}
+
+RequestResult MenuRequestHandler::handleRequest(Request request)
+{
+	switch (request.id)
+	{
+	case 3:
+		return signout(request);
+		break;
+	case 4:
+		return getRooms(request);
+		break;
+	case 5:
+		return getPlayersInRoom(request);
+		break;
+	case 6:
+		return getHighscores(request);
+		break;
+	case 7:
+		return joinRoom(request);
+		break;
+	case 8:
+		return createRoom(request);
+		break;
+	default:
+		ErrorResponse response{ "Code doesnt exist" };
+		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
+		RequestResult result{ buffer, this };
+		return result;
+		break;
+	}
+}
+
+RequestResult MenuRequestHandler::createRoom(Request request)
+{
+	CreateRoomRequest createRequest(JsonRequestPacketDeserializer::deserializeCreateRoomRequest(request.buffer));
+	RoomData data{ 1, createRequest.roomName, createRequest.maxUsers, createRequest.answerTimeout, 1 };
+	if (m_roomManager.createRoom(m_user, data))
+	{
+		CreateRoomResponse response{ 1 };
+		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
+		RequestResult result{ buffer, this };//temp - other page
+		return result;
+	}
+	else
+	{
+		CreateRoomResponse response{ 0 };
+		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
+		RequestResult result{ buffer, this };
+		return result;
+	}
+}
+
+RequestResult MenuRequestHandler::getPlayersInRoom(Request request)
+{
+	GetPlayersInRoomRequest createRequest(JsonRequestPacketDeserializer::deserializeGetPlayersRequest(request.buffer));
+	std::map<unsigned int, Room>::iterator it;
+	vector<string> users;
+	for (it = m_roomManager.getRoomMap().begin(); it != m_roomManager.getRoomMap().end(); ++it)
+	{
+		if (it->first == createRequest.roomId)
+		{
+			for (std::vector<LoggedUser>::iterator it2 = it->second.getAllUsers().begin(); it2 != it->second.getAllUsers().end(); ++it2)
+			{
+				users.push_back(it2->getUsername());
+			}
+		}
+	}
+	GetPlayersInRoomResponse response { users };
+	vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
+	RequestResult result{ buffer, this };//temp
+	return result;
+}
+
+RequestResult MenuRequestHandler::joinRoom(Request request)
+{
+	JoinRoomRequest joinRequest(JsonRequestPacketDeserializer::deserializeJoinRoomRequest(request.buffer));
+	bool added = false;
+	std::map<unsigned int, Room>::iterator it;
+	for (it = m_roomManager.getRoomMap().begin(); it != m_roomManager.getRoomMap().end(); ++it)
+	{
+		if (it->first == joinRequest.roomId)
+		{
+			(it->second).addUser(m_user);
+			added = true;
+		}
+	}
+	if (added)
+	{
+		JoinRoomResponse response{ 1 };
+		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
+		RequestResult result{ buffer, this };//temp - other page
+		return result;
+	}
+	else
+	{
+		JoinRoomResponse response{ 0 };
+		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
+		RequestResult result{ buffer, this };
+		return result;
+	}
+}
+
+RequestResult MenuRequestHandler::getRooms(Request request)
+{
+	vector<RoomData> rooms;
+	std::map<unsigned int, Room>::iterator it;
+	for (it = m_roomManager.getRoomMap().begin(); it != m_roomManager.getRoomMap().end(); ++it)
+	{
+		rooms.push_back(it->second.getRoomData());
+	}
+
+	GetRoomsResponse response{ 1, rooms };
+	vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
+	RequestResult result{ buffer, this };//temp
+	return result;
+}
+
+RequestResult MenuRequestHandler::getHighscores(Request)
+{
+	vector<int> highscores;
+	std::map<LoggedUser, int>::iterator it;
+	for (it = m_highscoreTable.getHighscores().begin(); it != m_highscoreTable.getHighscores().end(); ++it)
+	{
+		highscores.push_back(it->second);
+	}
+
+	HighscoreResponse response{ 1, highscores };
+	vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
+	RequestResult result{ buffer, this };//temp
+	return result;
+}
+
+RequestResult MenuRequestHandler::signout(Request request)
+{
+	if (m_handlerFactory.GetLoginManager().logout(m_user.getUsername()))
+	{
+		LogoutResponse response{ 1 };
+		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
+		RequestResult result{ buffer, this };//temp - other page
+		return result;
+	}
+	else
+	{
+		LogoutResponse response{ 0 };
+		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
+		RequestResult result{ buffer, this };
+		return result;
+	}
+}

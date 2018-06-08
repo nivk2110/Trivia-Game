@@ -14,6 +14,7 @@ struct RoomData
 	unsigned int timePerQuestion;
 	unsigned int isActive;
 	RoomData();
+	RoomData();
 };
 
 inline void to_json(json& j, const RoomData& p)

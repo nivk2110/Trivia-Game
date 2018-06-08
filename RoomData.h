@@ -13,6 +13,7 @@ struct RoomData
 	string maxPlayers;
 	unsigned int timePerQuestion;
 	unsigned int isActive;
+	RoomData();
 };
 
 inline void to_json(json& j, const RoomData& p)

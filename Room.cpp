@@ -15,13 +15,13 @@ void Room::addUser(LoggedUser user)
 		m_users.push_back(user);
 }
 
-void Room::removeUser(LoggedUser user)
+void Room::removeUser(const LoggedUser& other)
 {
 	int place = 0;
 
 	for (int i = 0; i < m_users.size(); i++)
 	{
-		if (user.getUsername() == m_users[i].getUsername())
+		if (other.getUsername() == m_users[i].getUsername())
 		{
 			place = i;
 		}

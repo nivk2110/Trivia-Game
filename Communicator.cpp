@@ -112,6 +112,17 @@ void Communicator::handleRequests(SOCKET clientSocket)
 
 				string mess(message.begin(), message.end());
 				cout << "Request: " << mess << endl;
+				for (int i = 1; i < 5; i++)
+				{
+					lengthStr += to_string(message[i]);
+				}
+				while (lengthStr.length() > 4)
+				{
+					lengthStr.erase(0, 1);
+				}
+				mess += lengthStr;
+				string str(message.begin() + 5, message.end());
+				mess += str;
 				send(clientSocket, mess.c_str(), mess.size(), 0);
 			}
 			else
@@ -121,6 +132,16 @@ void Communicator::handleRequests(SOCKET clientSocket)
 				
 				string mess(message.begin(), message.end());
 				cout << "Response: " << mess << endl;
+				{
+					lengthStr += to_string(message[i]);
+				}
+				while (lengthStr.length() > 4)
+				{
+					lengthStr.erase(0, 1);
+				}
+				mess += lengthStr;
+				string str(message.begin() + 5, message.end());
+				mess += str;
 				send(clientSocket, mess.c_str(), mess.size(), 0);
 			}
 		}

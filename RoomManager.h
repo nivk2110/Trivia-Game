@@ -9,8 +9,9 @@ private:
 	map<unsigned int, Room> m_rooms; // unsigned int - roomID
 
 public:
-	void createRoom(LoggedUser,RoomData);
+	bool createRoom(LoggedUser,RoomData);
 	void deleteRoom(unsigned int);// unsigned int - roomID
 	unsigned int getRoomState(int ID);
 	vector<RoomData> getRooms() const;
+	map<unsigned int, Room> getRoomMap() const;
 };

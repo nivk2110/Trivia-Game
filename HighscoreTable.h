@@ -1,6 +1,10 @@
 #pragma once
-
-#include "IDatabase.h"
+#include "SqliteDatabase.h"
+#include <map>
+#include <iostream>
+#include <utility> 
+#include "LoggedUser.h"
+#include <tuple>
 
 class HighscoreTable
 {
@@ -8,8 +12,6 @@ private:
 	IDatabase& m_database;
 
 public:
-	HighscoreTable(IDatabase& database);
-	IDatabase & GetDatabase() const;
-
-	void operator=(const HighscoreTable& highscore);
+	HighscoreTable(IDatabase& db);
+	map<LoggedUser, int> getHighscores();
 };

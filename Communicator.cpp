@@ -2,7 +2,7 @@
 
 #define PORT 5555
 
-Communicator::Communicator(RequestHandlerFactory factory) : m_handlerFacroty(factory)
+Communicator::Communicator(RequestHandlerFactory factory) : m_handlerFactory(factory)
 {
 }
 
@@ -112,17 +112,6 @@ void Communicator::handleRequests(SOCKET clientSocket)
 
 				string mess(message.begin(), message.end());
 				cout << "Request: " << mess << endl;
-				for (int i = 1; i < 5; i++)
-				{
-					lengthStr += to_string(message[i]);
-				}
-				while (lengthStr.length() > 4)
-				{
-					lengthStr.erase(0, 1);
-				}
-				mess += lengthStr;
-				string str(message.begin() + 5, message.end());
-				mess += str;
 				send(clientSocket, mess.c_str(), mess.size(), 0);
 			}
 			else
@@ -132,16 +121,6 @@ void Communicator::handleRequests(SOCKET clientSocket)
 				
 				string mess(message.begin(), message.end());
 				cout << "Response: " << mess << endl;
-				{
-					lengthStr += to_string(message[i]);
-				}
-				while (lengthStr.length() > 4)
-				{
-					lengthStr.erase(0, 1);
-				}
-				mess += lengthStr;
-				string str(message.begin() + 5, message.end());
-				mess += str;
 				send(clientSocket, mess.c_str(), mess.size(), 0);
 			}
 		}
@@ -161,7 +140,7 @@ void Communicator::startThreadForNewClient()
 		throw std::exception(__FUNCTION__);
 
 	cout << "Client accepted. Server and client can speak" << endl;
-	IRequestHandler* handler = new LoginRequestHandler(m_handlerFacroty.GetLoginManager(), m_handlerFacroty);
+	IRequestHandler* handler = new LoginRequestHandler(m_handlerFactory.createLoginRequestHandler());
 	m_clients[client_socket] = handler;
 
 	// the function that handle the conversation with the client

@@ -2,21 +2,22 @@
 
 #include "LoginManager.h"
 #include "RoomManager.h"
-#include "MenuRequestHandler.h"
+#include "HighscoreTable.h"
 
 class LoginRequestHandler;
+class MenuRequestHandler;
 
 class RequestHandlerFactory
 {
 private:
 	LoginManager m_loginManager;
 	RoomManager m_roomManager;
+	HighscoreTable m_highscoreTable;
 
 public:
-	//RequestHandlerFactory();
-	RequestHandlerFactory(LoginManager manager);
+	RequestHandlerFactory(LoginManager manager, HighscoreTable table);
 	LoginRequestHandler createLoginRequestHandler();
-	//MenuRequestHandler createMenuRequestHandler();
+	MenuRequestHandler createMenuRequestHandler();
 
 	LoginManager GetLoginManager() const;
 

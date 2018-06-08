@@ -1,6 +1,6 @@
 #include "LoginRequestHandler.h"
 
-RequestHandlerFactory::RequestHandlerFactory(LoginManager manager) : m_loginManager(manager)
+RequestHandlerFactory::RequestHandlerFactory(LoginManager manager, HighscoreTable table) : m_loginManager(manager), m_highscoreTable(table)
 {
 }
 

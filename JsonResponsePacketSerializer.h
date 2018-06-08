@@ -23,10 +23,10 @@ public:
 	static vector<uint8_t> serializeResponse(LoginResponse response);
 	static vector<uint8_t> serializeResponse(SignupResponse response);
 
-	static vector<uint8_t> serializeResponse(LogoutResponse);
-	static vector<uint8_t> serializeResponse(GetRoomsResponse);
-	static vector<uint8_t> serializerResponse(GetPlayersInRoomResponse);
-	static vector<uint8_t> serializeResponse(JoinRoomResponse);
-	static vector<uint8_t> serializeResponse(CreateRoomResponse);
-	static vector<uint8_t> serializeResponse(HighscoreResponse);
+	static vector<uint8_t> serializeResponse(LogoutResponse response);
+	static vector<uint8_t> serializeResponse(GetRoomsResponse response);
+	static vector<uint8_t> serializeResponse(GetPlayersInRoomResponse response);
+	static vector<uint8_t> serializeResponse(JoinRoomResponse response);
+	static vector<uint8_t> serializeResponse(CreateRoomResponse response);
+	static vector<uint8_t> serializeResponse(HighscoreResponse response);
 };	

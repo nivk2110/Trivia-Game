@@ -11,17 +11,17 @@ Room::Room(RoomData RD, LoggedUser user) : m_metadata(RD)
 
 void Room::addUser(LoggedUser user)
 {
-	if (m_users.size() < stoi(m_metadata.maxPlayers))
+	if (m_users.size() < m_metadata.maxPlayers)
 		m_users.push_back(user);
 }
 
-void Room::removeUser(const LoggedUser& other)
+void Room::removeUser(LoggedUser user)
 {
 	int place = 0;
 
 	for (int i = 0; i < m_users.size(); i++)
 	{
-		if (other.getUsername() == m_users[i].getUsername())
+		if (user.getUsername() == m_users[i].getUsername())
 		{
 			place = i;
 		}

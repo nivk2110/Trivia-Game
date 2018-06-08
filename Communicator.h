@@ -11,7 +11,7 @@ class Communicator
 private:
 	map<SOCKET, IRequestHandler*> m_clients;
 	SOCKET _serverSocket;
-	RequestHandlerFactory m_handlerFacroty;
+	RequestHandlerFactory m_handlerFactory;
 
 	void startThreadForNewClient();
 

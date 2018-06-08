@@ -10,15 +10,15 @@ using nlohmann::json;
 
 struct GetPlayersInRoomResponse
 {
-	vector<string> rooms;
+	vector<string> players;
 };
 
 inline void to_json(json& j, const GetPlayersInRoomResponse& p)
 {
-	j = json{ { "rooms", p.rooms } };
+	j = json{ { "players", p.players } };
 }
 
 inline void from_json(const json& j, GetPlayersInRoomResponse& p)
 {
-	p.rooms = j.at("rooms").get<vector<string>>();
+	p.players = j.at("players").get<vector<string>>();
 }

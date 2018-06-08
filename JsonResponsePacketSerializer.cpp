@@ -3,194 +3,206 @@
 vector<uint8_t> JsonResponsePacketSerializer::serializeResponse(ErrorResponse response)
 {
 	json j;
-	j["message"] = response.message;
+	j = response;
 	std::string message = j.dump();
-	int code = 0;
+
+	vector<std::uint8_t> buff;
+	unsigned char code = 0;
+	unsigned char len[4];
+	buff.push_back(code);
 	int size = message.length();
-	vector<std::uint8_t> v1(message.begin(), message.end());
-	std::vector<std::uint8_t> v2;
-	v2.push_back(code);
-
-	v2.push_back(0);
-	v2.push_back(0);
-	v2.push_back(0);
-
-	v2.push_back(size);
-	v2.insert(end(v2), begin(v1), end(v1));
-	return v2;
+	memcpy(len, &size, sizeof size);
+	for (int i = 0; i < 4; i++)
+	{
+		buff.push_back(len[i]);
+	}
+	for (int i = 0; i < size; i++)
+	{
+		buff.push_back(message[i]);
+	}
+	return buff;
 }
 
 vector<uint8_t> JsonResponsePacketSerializer::serializeResponse(LoginResponse response)
 {
 	json j;
-	j["status"] = response.status;
+	j = response;
 	std::string message = j.dump();
-	int code = 1;
+
+	vector<std::uint8_t> buff;
+	unsigned char code = 1;
+	unsigned char len[4];
+	buff.push_back(code);
 	int size = message.length();
-	vector<std::uint8_t> v1(message.begin(), message.end());
-	std::vector<std::uint8_t> v2;
-	v2.push_back(code);
-
-	v2.push_back(0);
-	v2.push_back(0);
-	v2.push_back(0);
-
-	v2.push_back(size);
-	v2.insert(end(v2), begin(v1), end(v1));
-	return v2;
+	memcpy(len, &size, sizeof size);
+	for (int i = 0; i < 4; i++)
+	{
+		buff.push_back(len[i]);
+	}
+	for (int i = 0; i < size; i++)
+	{
+		buff.push_back(message[i]);
+	}
+	return buff;
 }
 
 vector<uint8_t> JsonResponsePacketSerializer::serializeResponse(SignupResponse response)
 {
 	json j;
-	j["status"] = response.status;
+	j = response;
 	std::string message = j.dump();
-	int code = 2;
+
+	vector<std::uint8_t> buff;
+	unsigned char code = 2;
+	unsigned char len[4];
+	buff.push_back(code);
 	int size = message.length();
-	vector<std::uint8_t> v1(message.begin(), message.end());
-	std::vector<std::uint8_t> v2;
-	v2.push_back(code);
-
-	v2.push_back(0);
-	v2.push_back(0);
-	v2.push_back(0);
-
-	v2.push_back(size);
-	v2.insert(end(v2), begin(v1), end(v1));
-	return v2;
-}
-
-static vector<uint8_t> serializeResponse(LogoutResponse response)
-{
-	json j;
-	j["status"] = response.status;
-	std::string message = j.dump();
-	int code = 3;
-	int size = message.length();
-	vector<std::uint8_t> v1(message.begin(), message.end());
-	std::vector<std::uint8_t> v2;
-	v2.push_back(code);
-
-	v2.push_back(0);
-	v2.push_back(0);
-	v2.push_back(0);
-
-	v2.push_back(size);
-	v2.insert(end(v2), begin(v1), end(v1));
-	return v2;
-}
-
-static vector<uint8_t> serializeResponse(GetRoomsResponse response)
-{
-	json j2;
-	string message = "{\"status\":";
-	message += to_string(response.status);
-	message += ",\"rooms\":[";
-	for (auto const& value : response.rooms)
+	memcpy(len, &size, sizeof size);
+	for (int i = 0; i < 4; i++)
 	{
-		j2["id"] = value.id;
-		j2["name"] = value.name;
-		j2["maxPlayers"] = value.maxPlayers;
-		j2["timePerQuestion"] = value.timePerQuestion;
-		j2["isActive"] = value.isActive;
-		message += j2.dump();
-		message += ",";
-		j2.clear();
+		buff.push_back(len[i]);
 	}
-	message = message.substr(0, message.size() - 1);
-	message += "]}";
-	int code = 4;
-	int size = message.length();
-	vector<std::uint8_t> v1(message.begin(), message.end());
-	std::vector<std::uint8_t> v2;
-	v2.push_back(code);
-
-	v2.push_back(0);
-	v2.push_back(0);
-	v2.push_back(0);
-
-	v2.push_back(size);
-	v2.insert(end(v2), begin(v1), end(v1));
-	return v2;
+	for (int i = 0; i < size; i++)
+	{
+		buff.push_back(message[i]);
+	}
+	return buff;
 }
 
-static vector<uint8_t> serializerResponse(GetPlayersInRoomResponse response)
+vector<uint8_t> JsonResponsePacketSerializer::serializeResponse(LogoutResponse response)
 {
 	json j;
-	j["rooms"] = response.rooms;
+	j = response;
 	std::string message = j.dump();
-	int code = 5;
+
+	vector<std::uint8_t> buff;
+	unsigned char code = 3;
+	unsigned char len[4];
+	buff.push_back(code);
 	int size = message.length();
-	vector<std::uint8_t> v1(message.begin(), message.end());
-	std::vector<std::uint8_t> v2;
-	v2.push_back(code);
-
-	v2.push_back(0);
-	v2.push_back(0);
-	v2.push_back(0);
-
-	v2.push_back(size);
-	v2.insert(end(v2), begin(v1), end(v1));
-	return v2;
+	memcpy(len, &size, sizeof size);
+	for (int i = 0; i < 4; i++)
+	{
+		buff.push_back(len[i]);
+	}
+	for (int i = 0; i < size; i++)
+	{
+		buff.push_back(message[i]);
+	}
+	return buff;
 }
 
-static vector<uint8_t> serializeResponse(JoinRoomResponse response)
+vector<uint8_t> JsonResponsePacketSerializer::serializeResponse(GetRoomsResponse response)
 {
 	json j;
-	j["status"] = response.status;
+	j = response;
 	std::string message = j.dump();
-	int code = 6;
+
+	vector<std::uint8_t> buff;
+	unsigned char code = 4;
+	unsigned char len[4];
+	buff.push_back(code);
 	int size = message.length();
-	vector<std::uint8_t> v1(message.begin(), message.end());
-	std::vector<std::uint8_t> v2;
-	v2.push_back(code);
-
-	v2.push_back(0);
-	v2.push_back(0);
-	v2.push_back(0);
-
-	v2.push_back(size);
-	v2.insert(end(v2), begin(v1), end(v1));
-	return v2;
+	memcpy(len, &size, sizeof size);
+	for (int i = 0; i < 4; i++)
+	{
+		buff.push_back(len[i]);
+	}
+	for (int i = 0; i < size; i++)
+	{
+		buff.push_back(message[i]);
+	}
+	return buff;
 }
 
-static vector<uint8_t> serializeResponse(CreateRoomResponse response)
+vector<uint8_t> JsonResponsePacketSerializer::serializerResponse(GetPlayersInRoomResponse response)
 {
 	json j;
-	j["status"] = response.status;
+	j = response;
 	std::string message = j.dump();
-	int code = 7;
+
+	vector<std::uint8_t> buff;
+	unsigned char code = 5;
+	unsigned char len[4];
+	buff.push_back(code);
 	int size = message.length();
-	vector<std::uint8_t> v1(message.begin(), message.end());
-	std::vector<std::uint8_t> v2;
-	v2.push_back(code);
-
-	v2.push_back(0);
-	v2.push_back(0);
-	v2.push_back(0);
-
-	v2.push_back(size);
-	v2.insert(end(v2), begin(v1), end(v1));
-	return v2;
+	memcpy(len, &size, sizeof size);
+	for (int i = 0; i < 4; i++)
+	{
+		buff.push_back(len[i]);
+	}
+	for (int i = 0; i < size; i++)
+	{
+		buff.push_back(message[i]);
+	}
+	return buff;
 }
 
-static vector<uint8_t> serializeResponse(HighscoreResponse response)
+vector<uint8_t> JsonResponsePacketSerializer::serializeResponse(JoinRoomResponse response)
 {
 	json j;
-	j["status"] = response.status;
-
+	j = response;
 	std::string message = j.dump();
-	int code = 8;
+
+	vector<std::uint8_t> buff;
+	unsigned char code = 6;
+	unsigned char len[4];
+	buff.push_back(code);
 	int size = message.length();
-	vector<std::uint8_t> v1(message.begin(), message.end());
-	std::vector<std::uint8_t> v2;
-	v2.push_back(code);
+	memcpy(len, &size, sizeof size);
+	for (int i = 0; i < 4; i++)
+	{
+		buff.push_back(len[i]);
+	}
+	for (int i = 0; i < size; i++)
+	{
+		buff.push_back(message[i]);
+	}
+	return buff;
+}
 
-	v2.push_back(0);
-	v2.push_back(0);
-	v2.push_back(0);
+vector<uint8_t> JsonResponsePacketSerializer::serializeResponse(CreateRoomResponse response)
+{
+	json j;
+	j = response;
+	std::string message = j.dump();
 
-	v2.push_back(size);
-	v2.insert(end(v2), begin(v1), end(v1));
-	return v2;
+	vector<std::uint8_t> buff;
+	unsigned char code = 7;
+	unsigned char len[4];
+	buff.push_back(code);
+	int size = message.length();
+	memcpy(len, &size, sizeof size);
+	for (int i = 0; i < 4; i++)
+	{
+		buff.push_back(len[i]);
+	}
+	for (int i = 0; i < size; i++)
+	{
+		buff.push_back(message[i]);
+	}
+	return buff;
+}
+
+vector<uint8_t> JsonResponsePacketSerializer::serializeResponse(HighscoreResponse response)
+{
+	json j;
+	j = response;
+	std::string message = j.dump();
+
+	vector<std::uint8_t> buff;
+	unsigned char code = 8;
+	unsigned char len[4];
+	buff.push_back(code);
+	int size = message.length();
+	memcpy(len, &size, sizeof size);
+	for (int i = 0; i < 4; i++)
+	{
+		buff.push_back(len[i]);
+	}
+	for (int i = 0; i < size; i++)
+	{
+		buff.push_back(message[i]);
+	}
+	return buff;
 }

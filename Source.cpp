@@ -1,9 +1,7 @@
 #pragma comment (lib, "ws2_32.lib")
-#include "JsonResponsePacketSerializer.h"
 #include "Server.h"
-#include "SqliteDatabase.h"
 
-void main()
+int main()
 {
 	WSAInitializer wsaInit;
 
@@ -14,4 +12,5 @@ void main()
 	Server server(*db, communicator, factory);
 	server.run();
 	system("PAUSE");
+	return 0;
 }

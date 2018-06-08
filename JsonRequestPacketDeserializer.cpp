@@ -4,12 +4,14 @@ LoginRequest JsonRequestPacketDeserializer::deserializeLoginRequest(vector<uint8
 {
 	string str(buffer.begin() + 5, buffer.end());
 	json j = json::parse(str);
-	return LoginRequest(j["username"], j["password"]);
+	LoginRequest request = j;
+	return request;
 }
 
 SignupRequest JsonRequestPacketDeserializer::deserializeSignupRequest(vector<uint8_t> buffer)
 {
 	string str(buffer.begin() + 5, buffer.end());
 	json j = json::parse(str);
-	return SignupRequest(j["username"], j["password"], j["email"]);
+	SignupRequest request = j;
+	return request;
 }

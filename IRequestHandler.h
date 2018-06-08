@@ -4,7 +4,7 @@
 
 using namespace std;
 
-class RequestResult;
+struct RequestResult;
 
 class IRequestHandler
 {

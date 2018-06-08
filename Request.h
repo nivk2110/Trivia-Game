@@ -6,12 +6,9 @@
 
 using namespace std;
 
-class Request
+struct Request
 {
-public:
 	int id;
 	time_t receivalTime;
 	vector<uint8_t> buffer;
-
-	Request(time_t receivalTime, vector<uint8_t> buffer);
 };

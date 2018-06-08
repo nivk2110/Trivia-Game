@@ -4,7 +4,6 @@
 #include "RequestHandlerFactory.h"
 #include "JsonRequestPacketDeserializer.h"
 #include "JsonResponsePacketSerializer.h"
-#include "LoginResponse.h"
 
 
 class LoginRequestHandler : public IRequestHandler

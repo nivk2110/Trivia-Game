@@ -13,7 +13,7 @@ private:
 	RoomManager m_roomManager;
 
 public:
-	RequestHandlerFactory();
+	//RequestHandlerFactory();
 	RequestHandlerFactory(LoginManager manager);
 	LoginRequestHandler createLoginRequestHandler();
 	//MenuRequestHandler createMenuRequestHandler();

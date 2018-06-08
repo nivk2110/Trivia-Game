@@ -1,12 +1,21 @@
 #pragma once
 
-#include <string>
+#include <iostream>
+#include "json.hpp"
 
-using namespace std;
+using nlohmann::json;
 
-class ErrorResponse
+struct ErrorResponse
 {
-public:
-	string message;
-	ErrorResponse(string message);
+	std::string message;
 };
+
+inline void to_json(json& j, const ErrorResponse& p)
+{
+	j = json{ { "message", p.message } };
+}
+
+inline void from_json(const json& j, ErrorResponse& p)
+{
+	p.message = j.at("message").get<std::string>();
+}

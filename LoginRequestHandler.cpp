@@ -1,5 +1,4 @@
 #include "LoginRequestHandler.h"
-#include "json.hpp"
 
 using json = nlohmann::json;
 
@@ -11,17 +10,17 @@ RequestResult LoginRequestHandler::login(Request request)
 {
 	if (m_loginManager.login(JsonRequestPacketDeserializer::deserializeLoginRequest(request.buffer).username, JsonRequestPacketDeserializer::deserializeLoginRequest(request.buffer).password))
 	{
-		LoginResponse response(1);
+		LoginResponse response {1};
 		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
 		//RequestResult result(buffer, MenuRequestHandler()); //need to create MenuRequestHandler first
-		RequestResult result(buffer, nullptr);//temp
+		RequestResult result{ buffer, nullptr };//temp
 		return result;
 	}
 	else
 	{
-		LoginResponse response(0);
+		LoginResponse response {0};
 		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
-		RequestResult result(buffer, nullptr);
+		RequestResult result{ buffer, nullptr };
 		return result;
 	}
 }
@@ -30,17 +29,17 @@ RequestResult LoginRequestHandler::signup(Request request)
 {
 	if (m_loginManager.signup(JsonRequestPacketDeserializer::deserializeSignupRequest(request.buffer).username, JsonRequestPacketDeserializer::deserializeSignupRequest(request.buffer).password, JsonRequestPacketDeserializer::deserializeSignupRequest(request.buffer).email))
 	{
-		SignupResponse response(1);
+		SignupResponse response {1};
 		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
 		//RequestResult result(buffer, MenuRequestHandler()); //need to create MenuRequestHandler first
-		RequestResult result(buffer, nullptr); //temp
+		RequestResult result{ buffer, nullptr }; //temp
 		return result;
 	}
 	else
 	{
-		SignupResponse response(0);
+		SignupResponse response {0};
 		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
-		RequestResult result(buffer, nullptr);
+		RequestResult result{ buffer, nullptr };
 		return result;
 	}
 }
@@ -48,7 +47,7 @@ RequestResult LoginRequestHandler::signup(Request request)
 bool LoginRequestHandler::isRequestRelevant(Request req)
 {
 	int code = (int)req.buffer[0];
-	if (code != 0)
+	if (code > 0 && code < 3)
 	{
 		return true;
 	}
@@ -70,9 +69,9 @@ RequestResult LoginRequestHandler::handleRequest(Request request)
 	}
 	else
 	{
-		ErrorResponse response("Code doesnt exist");
+		ErrorResponse response{ "Code doesnt exist" };
 		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
-		RequestResult result(buffer, nullptr);
+		RequestResult result {buffer, nullptr};
 		return result;
 	}
 }

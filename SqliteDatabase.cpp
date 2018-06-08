@@ -1,5 +1,13 @@
 #include "SqliteDatabase.h"
+#include <utility>
+#include <map>
 
+int countUser(void *data, int argc, char **argv, char **azColName)
+{
+	if ('0' == argv[0][0])
+		*(int*)data = 0;
+	return 0;
+}
 int deleteUser(void *data, int argc, char **argv, char **azColName)
 {
 	string username;
@@ -16,8 +24,8 @@ int deleteUser(void *data, int argc, char **argv, char **azColName)
 			email = argv[i];
 	}
 
-	User u(username, password, email);
-	((list<User>*)data)->remove(u);
+	LoggedUser u(username);
+	((list<LoggedUser>*)data)->remove(u);
 	return 0;
 }
 
@@ -45,6 +53,36 @@ int deleteQuestion(void *data, int argc, char **argv, char **azColName)
 
 	Question q(question, correct_ans, ans2, ans3, ans4);
 	((list<Question>*)data)->remove(q);
+	return 0;
+}
+
+int deleteScore(void *data, int argc, char **argv, char **azColName)
+{
+	int gameID;
+	int questionID;
+	string username;
+	int playerAnswer;
+	int answersIsCorrecr;
+	int answerTime;
+
+	for (int i = 0; i < argc; i++)
+	{
+		if ("gameID" == azColName[i])
+			gameID = int(argv[i]);
+		if ("questionID" == azColName[i])
+			questionID = int(argv[i]);
+		if ("username" == azColName[i])
+			username = argv[i];
+		if ("playerAnswer" == azColName[i])
+			playerAnswer = int(argv[i]);
+		if ("answersIsCorrecr" == azColName[i])
+			answersIsCorrecr = int(argv[i]);
+		if ("answerTime" == azColName[i])
+			answerTime = int(argv[i]);
+	}
+
+	PlayerScore p(gameID, questionID, username, playerAnswer, answersIsCorrecr, answerTime);
+	((list<PlayerScore>*)data)->remove(p);
 	return 0;
 }
 int fillUsers(void *data, int argc, char **argv, char **azColName)
@@ -94,6 +132,65 @@ int fillQuestions(void *data, int argc, char **argv, char **azColName)
 	((list<Question>*)data)->push_back(q);
 	return 0;
 }
+int fillScores(void *data, int argc, char **argv, char **azColName)
+{
+	int gameID;
+	int questionID;
+	string username;
+	int playerAnswer;
+	int answersIsCorrecr;
+	int answerTime;
+
+	for (int i = 0; i < argc; i++)
+	{
+		if ("gameID" == azColName[i])
+			gameID = int(argv[i]);
+		if ("questionID" == azColName[i])
+			questionID = int(argv[i]);
+		if ("username" == azColName[i])
+			username = argv[i];
+		if ("playerAnswer" == azColName[i])
+			playerAnswer = int(argv[i]);
+		if ("answersIsCorrecr" == azColName[i])
+			answersIsCorrecr = int(argv[i]);
+		if ("answerTime" == azColName[i])
+			answerTime = int(argv[i]);
+	}
+
+	PlayerScore p(gameID, questionID, username, playerAnswer, answersIsCorrecr, answerTime);
+	((list<PlayerScore>*)data)->push_back(p);
+	return 0;
+}
+
+int updateScore(void *data, int argc, char **argv, char **azColName)
+{
+	int gameID;
+	int questionID;
+	string username;
+	int playerAnswer;
+	int answersIsCorrecr;
+	int answerTime;
+
+	for (int i = 0; i < argc; i++)
+	{
+		if ("gameID" == azColName[i])
+			gameID = int(argv[i]);
+		if ("questionID" == azColName[i])
+			questionID = int(argv[i]);
+		if ("username" == azColName[i])
+			username = argv[i];
+		if ("playerAnswer" == azColName[i])
+			playerAnswer = int(argv[i]);
+		if ("answersIsCorrecr" == azColName[i])
+			answersIsCorrecr = int(argv[i]);
+		if ("answerTime" == azColName[i])
+			answerTime = int(argv[i]);
+	}
+
+	PlayerScore p(gameID, questionID, username, playerAnswer, answersIsCorrecr, answerTime);
+	*(PlayerScore*)data = p;
+	return 0;
+}
 
 
 
@@ -109,7 +206,7 @@ SqliteDatabase::SqliteDatabase()
 	if (doesFileExist != 0)
 	{
 		createTables();
-	
+
 		string sqlStatement = "SELECT * FROM User;";
 		char** errMessage = nullptr;
 		res = sqlite3_exec(_db, sqlStatement.c_str(), fillUsers, &m_Users, errMessage);
@@ -117,6 +214,10 @@ SqliteDatabase::SqliteDatabase()
 		sqlStatement = "SELECT * FROM Question;";
 		errMessage = nullptr;
 		res = sqlite3_exec(_db, sqlStatement.c_str(), fillQuestions, &m_Questions, errMessage);
+
+		sqlStatement = "SELECT * FROM Score;";
+		errMessage = nullptr;
+		res = sqlite3_exec(_db, sqlStatement.c_str(), fillScores, &m_Scores, errMessage);
 
 	}
 }
@@ -137,7 +238,12 @@ void SqliteDatabase::createTables()
 	res = sqlite3_exec(_db, sqlStatement.c_str(), nullptr, nullptr, errMessage);
 	if (res != SQLITE_OK)
 		throw exception("Create Game table fail.");
-	
+	sqlStatement = "CREATE TABLE Score (gameID INTEGER PRIMARY KEY NOT NULL, questionID INTEGER NOT NULL, username TEXT NOT NULL, playerAnswer INTEGER NOT NULL, answersIsCorrecr INTEGER NOT NULL, answerTime INTEGER NOT NULL);";
+	errMessage = nullptr;
+	res = sqlite3_exec(_db, sqlStatement.c_str(), nullptr, nullptr, errMessage);
+	if (res != SQLITE_OK)
+		throw exception("Create Score table fail.");
+
 }
 
 void SqliteDatabase::addUser(string username, string password, string email)
@@ -147,8 +253,8 @@ void SqliteDatabase::addUser(string username, string password, string email)
 	int res = sqlite3_exec(_db, sqlStatement.c_str(), nullptr, nullptr, errMessage);
 	if (res != SQLITE_OK)
 		throw exception("Add User fail.");
-	User u(username, password, email);
-	m_Users.push_back(u);
+	LoggedUser l(username);
+	m_Users.push_back(l);
 }
 void SqliteDatabase::addGame(string status, string start_time, string end_time)
 {
@@ -167,6 +273,42 @@ void SqliteDatabase::addQuestion(string question, string correct_ans, string ans
 		throw exception("Add Question fail.");
 	Question q(question, correct_ans, ans2, ans3, ans4);
 	m_Questions.push_back(q);
+}
+void SqliteDatabase::addScore(int gameID, int questionID, string username, int playerAnswer, int answersIsCorrecr, int answerTime)
+{
+	int answer = true;
+	PlayerScore temp;
+	string sqlStatement = "SELECT count(username) From Score where username == '" + username + "';";
+	char* errMessage = nullptr;
+	int res = sqlite3_exec(_db, sqlStatement.c_str(), countUser, &answer, &errMessage);
+
+	if (answer)
+	{
+		sqlStatement = "SELECT * From Score where username == '" + username + "';";
+		errMessage = nullptr;
+		res = sqlite3_exec(_db, sqlStatement.c_str(), updateScore, &temp, &errMessage);
+		if (res != SQLITE_OK)
+			throw exception("save Score fail.");
+		SqliteDatabase::removeScore(username);
+
+		sqlStatement = "INSERT INTO Score VALUES (" + to_string(gameID) + "," + to_string(questionID) + ",'" + username + "'," + to_string(playerAnswer + temp.playerAnswer) + "," + to_string(answersIsCorrecr + temp.answersIsCorrecr) + "," + to_string(answerTime + temp.answerTime) + ");";
+		errMessage = nullptr;
+		res = sqlite3_exec(_db, sqlStatement.c_str(), nullptr, nullptr, &errMessage);
+		if (res != SQLITE_OK)
+			throw exception("Add Score fail.");
+		PlayerScore p(gameID, questionID, username, playerAnswer + temp.playerAnswer, answersIsCorrecr + temp.answersIsCorrecr, answerTime + temp.answerTime);
+		m_Scores.push_back(p);
+	}
+	else
+	{
+		sqlStatement = "INSERT INTO Score VALUES (" + to_string(gameID) + "," + to_string(questionID) + ",'" + username + "'," + to_string(playerAnswer) + "," + to_string(answersIsCorrecr) + "," + to_string(answerTime) + ");";
+		errMessage = nullptr;
+		res = sqlite3_exec(_db, sqlStatement.c_str(), nullptr, nullptr, &errMessage);
+		if (res != SQLITE_OK)
+			throw exception("Add Score fail.");
+		PlayerScore p(gameID, questionID, username, playerAnswer, answersIsCorrecr, answerTime);
+		m_Scores.push_back(p);
+	}
 }
 
 void SqliteDatabase::removeUser(string username)
@@ -202,35 +344,64 @@ void SqliteDatabase::removeQuestion(string question)
 	errMessage = nullptr;
 	res = sqlite3_exec(_db, sqlStatement.c_str(), deleteQuestion, &m_Questions, errMessage);
 }
+void SqliteDatabase::removeScore(string username)
+{
+	string sqlStatement = "DELETE from Score WHERE username == '" + username + "';";
+	char **errMessage = nullptr;
+	int res = sqlite3_exec(_db, sqlStatement.c_str(), nullptr, nullptr, errMessage);
+	if (res != SQLITE_OK)
+		throw exception("DELETE Score fail.");
 
-list<Question> SqliteDatabase::getQuestions() const
+	sqlStatement = "SELECT * FROM Score WHERE username == '" + username + "';";
+	errMessage = nullptr;
+	res = sqlite3_exec(_db, sqlStatement.c_str(), deleteScore, &m_Scores, errMessage);
+}
+
+list<Question> SqliteDatabase::getQuestions()
 {
 	return m_Questions;
 }
-list<User> SqliteDatabase::getUsers() const
+list<LoggedUser> SqliteDatabase::getUsers()
 {
 	return m_Users;
 }
-
-sqlite3* SqliteDatabase::getDatabase() const
+list<PlayerScore> SqliteDatabase::getScores()
 {
-	return _db;
+	return m_Scores;
 }
 
-//map<LoggedUser, int> SqliteDatabase::getHighscores()
-//{
-//
-//}
-static int countUser(void *data, int argc, char **argv, char **azColName)
+map<LoggedUser, int> HightScoreAnswer;
+int getHightScoreUsers(void *data, int argc, char **argv, char **azColName)
 {
-	if ('0' == argv[0][0])
-		*(int*)data = 0;
+	string username;
+	int score;
+
+	for (int i = 0; i < argc; i++)
+	{
+		if ("username" == azColName[i])
+			username = argv[i];
+		if ("answersIsCorrecr" == azColName[i])
+			score = int(argv[i]);
+	}
+
+	map<LoggedUser, int>::iterator it = HightScoreAnswer.begin();
+	HightScoreAnswer.insert(it, pair<LoggedUser, int>(LoggedUser(username), score));
 	return 0;
+}
+
+map<LoggedUser, int> SqliteDatabase::getHighscores()
+{
+	string sqlStatement = "SELECT * FROM Score ORDER BY answersIsCorrecr DESC LIMIT 10;";
+	char **errMessage = nullptr;
+	int res = sqlite3_exec(_db, sqlStatement.c_str(), getHightScoreUsers, nullptr, errMessage);
+	if (res != SQLITE_OK)
+		throw exception("getHighscores fail.");
+	return HightScoreAnswer;
 }
 bool SqliteDatabase::doesUsernameExist(string username)
 {
 	int answer = true;
-	string sqlStatement = "SELECT count(username) From User where username == '" + username +"';";
+	string sqlStatement = "SELECT count(username) From User where username == '" + username + "';";
 	char* errMessage = nullptr;
 	int res = sqlite3_exec(_db, sqlStatement.c_str(), countUser, &answer, &errMessage);
 	return answer;
@@ -254,13 +425,13 @@ int findEmail(void *data, int argc, char **argv, char **azColName)
 	for (int i = 0; i < argc; i++)
 	{
 		if ("email" == azColName[i])
-			data = argv[i];
+			*(string*)data = argv[i];
 	}
 
 	return 0;
 }
 
-User SqliteDatabase::findUser(string username, string password)
+LoggedUser SqliteDatabase::findUser(string username, string password)
 {
 	string email;
 	if (doesUsernameAndPasswordExist(username, password))
@@ -270,13 +441,6 @@ User SqliteDatabase::findUser(string username, string password)
 		int res = sqlite3_exec(_db, sqlStatement.c_str(), findEmail, &email, errMessage);
 	}
 
-	User u(username, password, email);
-	return u;
-}
-
-void SqliteDatabase::operator=(const IDatabase& database)
-{
-	_db = database.getDatabase();
-	m_Questions = database.getQuestions();
-	m_Users = database.getUsers();
+	LoggedUser l(username);
+	return l;
 }

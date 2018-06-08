@@ -1,11 +1,21 @@
 #pragma once
 
-using namespace std;
+#include <iostream>
+#include "json.hpp"
 
-class CreateRoomResponse
+using nlohmann::json;
+
+struct CreateRoomResponse
 {
-public:
 	unsigned int status;
-
-	CreateRoomResponse(unsigned int status);
 };
+
+inline void to_json(json& j, const CreateRoomResponse& p)
+{
+	j = json{ { "status", p.status } };
+}
+
+inline void from_json(const json& j, CreateRoomResponse& p)
+{
+	p.status = j.at("status").get<unsigned int>();
+}

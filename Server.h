@@ -1,6 +1,5 @@
 #pragma once
 
-#include "SqliteDatabase.h"
 #include "Communicator.h"
 
 class Server

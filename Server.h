@@ -7,9 +7,9 @@ class Server
 private:
 	IDatabase& m_database;
 	Communicator m_communicator;
-	RequestHandlerFactory m_handlerFactory;
+	RequestHandlerFactory& m_handlerFactory;
 
 public:
-	Server(IDatabase& db, Communicator communicator, RequestHandlerFactory factory);
+	Server(IDatabase& db, Communicator communicator, RequestHandlerFactory& factory);
 	void run();
 };

@@ -11,12 +11,12 @@ class Communicator
 private:
 	map<SOCKET, IRequestHandler*> m_clients;
 	SOCKET _serverSocket;
-	RequestHandlerFactory m_handlerFactory;
+	RequestHandlerFactory& m_handlerFactory;
 
 	void startThreadForNewClient();
 
 public:
-	Communicator(RequestHandlerFactory factory);
+	Communicator(RequestHandlerFactory& factory);
 	void bindAndListen();
 	void handleRequests(SOCKET clientSocket);
 };

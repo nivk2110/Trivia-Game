@@ -42,17 +42,37 @@ def main():
 	mess += chr(0)
 	mess += chr(0)
 	#mess += '''{"username": "niv", "password": "123"}'''
-	mess += '''{"username": "yoi", "password": "159"}'''
+	mess += '''{"username": "yoi", "password": "246"}'''
 	#mess += '''{"username": "yoi", "password": "246", "email": "niv@gmail.com"}'''
 	
 	#mess = '''10038{"username": "niv", "password": "123"}'''
 	#mess = '''10038{"username": "niv", "password": "246"}'''
 	#mess = '''20064{"username": "niv", "password": "246", "email": "niv@gmail.com"}'''
+	
 	print(mess)
-
 	sock.sendall(str.encode(mess))
 	answer = sock.recv(99999)	
 	print("Server says: " + answer.decode())
+	
+	mess2 = ""
+	mess2 += chr(8)
+	mess2 += chr(77)
+	mess2 += chr(0)
+	mess2 += chr(0)
+	mess2 += chr(0)
+	mess2 += '''{"roomName": "room", "maxUsers": 3, "questionCount": 10, "answerTimeout": 60}'''
+	print(mess2)
+	sock.sendall(str.encode(mess2))
+	answer = sock.recv(99999)	
+	print("Server says: " + answer.decode())
+	
+	#print(mess)
+	#sock.sendall(str.encode(mess))
+	#answer = sock.recv(99999)	
+	#print("Server says: " + answer.decode())
+	
+	while True:
+		x = 10
 	
 	sock.close()
 	

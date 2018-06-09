@@ -1,6 +1,6 @@
 #include "MenuRequestHandler.h"
 
-MenuRequestHandler::MenuRequestHandler(LoggedUser user, RoomManager manager, HighscoreTable table, RequestHandlerFactory factory) : m_user(user), m_roomManager(manager), m_highscoreTable(table), m_handlerFactory(factory)
+MenuRequestHandler::MenuRequestHandler(LoggedUser user, RoomManager& manager, HighscoreTable& table, RequestHandlerFactory& factory) : m_user(user), m_roomManager(manager), m_highscoreTable(table), m_handlerFactory(factory)
 {
 }
 
@@ -73,11 +73,13 @@ RequestResult MenuRequestHandler::getPlayersInRoom(Request request)
 	GetPlayersInRoomRequest createRequest(JsonRequestPacketDeserializer::deserializeGetPlayersRequest(request.buffer));
 	std::map<unsigned int, Room>::iterator it;
 	vector<string> users;
-	for (it = m_roomManager.getRoomMap().begin(); it != m_roomManager.getRoomMap().end(); ++it)
+	std::map<unsigned int, Room> map(m_roomManager.getRoomMap());
+	for (it = map.begin(); it != map.end(); ++it)
 	{
 		if (it->first == createRequest.roomId)
 		{
-			for (std::vector<LoggedUser>::iterator it2 = it->second.getAllUsers().begin(); it2 != it->second.getAllUsers().end(); ++it2)
+			std::vector<LoggedUser> v(it->second.getAllUsers());
+			for (std::vector<LoggedUser>::iterator it2 = v.begin(); it2 != v.end(); ++it2)
 			{
 				users.push_back(it2->getUsername());
 			}
@@ -94,16 +96,17 @@ RequestResult MenuRequestHandler::joinRoom(Request request)
 	JoinRoomRequest joinRequest(JsonRequestPacketDeserializer::deserializeJoinRoomRequest(request.buffer));
 	bool added = false;
 	std::map<unsigned int, Room>::iterator it;
-	for (it = m_roomManager.getRoomMap().begin(); it != m_roomManager.getRoomMap().end(); ++it)
+	std::map<unsigned int, Room> map(m_roomManager.getRoomMap());
+	for (it = map.begin(); it != map.end(); ++it)
 	{
 		if (it->first == joinRequest.roomId)
 		{
-			(it->second).addUser(m_user);
 			added = true;
 		}
 	}
 	if (added)
 	{
+		m_roomManager.getRoomMap()[joinRequest.roomId].addUser(m_user);
 		JoinRoomResponse response{ 1 };
 		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
 		RequestResult result{ buffer, this };//temp - other page
@@ -122,7 +125,8 @@ RequestResult MenuRequestHandler::getRooms(Request request)
 {
 	vector<RoomData> rooms;
 	std::map<unsigned int, Room>::iterator it;
-	for (it = m_roomManager.getRoomMap().begin(); it != m_roomManager.getRoomMap().end(); ++it)
+	std::map<unsigned int, Room> map(m_roomManager.getRoomMap());
+	for (it = map.begin(); it != map.end(); ++it)
 	{
 		rooms.push_back(it->second.getRoomData());
 	}
@@ -137,7 +141,8 @@ RequestResult MenuRequestHandler::getHighscores(Request)
 {
 	vector<int> highscores;
 	std::map<LoggedUser, int>::iterator it;
-	for (it = m_highscoreTable.getHighscores().begin(); it != m_highscoreTable.getHighscores().end(); ++it)
+	std::map<LoggedUser, int> map(m_highscoreTable.getHighscores());
+	for (it = map.begin(); it != map.end(); ++it)
 	{
 		highscores.push_back(it->second);
 	}
@@ -154,7 +159,8 @@ RequestResult MenuRequestHandler::signout(Request request)
 	{
 		LogoutResponse response{ 1 };
 		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
-		RequestResult result{ buffer, this };//temp - other page
+		IRequestHandler* handler = new LoginRequestHandler(m_handlerFactory.createLoginRequestHandler());
+		RequestResult result{ buffer, handler };//temp - other page
 		return result;
 	}
 	else

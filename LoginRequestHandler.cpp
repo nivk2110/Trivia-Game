@@ -2,18 +2,20 @@
 
 using json = nlohmann::json;
 
-LoginRequestHandler::LoginRequestHandler(LoginManager& manager, RequestHandlerFactory factory) : m_loginManager(manager), m_handlerFactory(factory)
+LoginRequestHandler::LoginRequestHandler(LoginManager& manager, RequestHandlerFactory& factory) : m_loginManager(manager), m_handlerFactory(factory)
 {
 }
 
 RequestResult LoginRequestHandler::login(Request request)
 {
-	if (m_loginManager.login(JsonRequestPacketDeserializer::deserializeLoginRequest(request.buffer).username, JsonRequestPacketDeserializer::deserializeLoginRequest(request.buffer).password))
+	string username = JsonRequestPacketDeserializer::deserializeLoginRequest(request.buffer).username;
+	string password = JsonRequestPacketDeserializer::deserializeLoginRequest(request.buffer).password;
+	if (m_loginManager.login(username, password))
 	{
 		LoginResponse response {1};
 		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
-		//RequestResult result(buffer, MenuRequestHandler()); //need to create MenuRequestHandler first
-		RequestResult result{ buffer, this };//temp
+		IRequestHandler* handler = new MenuRequestHandler(m_handlerFactory.createMenuRequestHandler(username));
+		RequestResult result{ buffer, handler };
 		return result;
 	}
 	else
@@ -27,12 +29,15 @@ RequestResult LoginRequestHandler::login(Request request)
 
 RequestResult LoginRequestHandler::signup(Request request)
 {
-	if (m_loginManager.signup(JsonRequestPacketDeserializer::deserializeSignupRequest(request.buffer).username, JsonRequestPacketDeserializer::deserializeSignupRequest(request.buffer).password, JsonRequestPacketDeserializer::deserializeSignupRequest(request.buffer).email))
+	string username = JsonRequestPacketDeserializer::deserializeSignupRequest(request.buffer).username;
+	string password = JsonRequestPacketDeserializer::deserializeSignupRequest(request.buffer).password;
+	string email = JsonRequestPacketDeserializer::deserializeSignupRequest(request.buffer).email;
+	if (m_loginManager.signup(username, password, email))
 	{
 		SignupResponse response {1};
 		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
-		//RequestResult result(buffer, MenuRequestHandler()); //need to create MenuRequestHandler first
-		RequestResult result{ buffer, this }; //temp
+		IRequestHandler* handler = new MenuRequestHandler(m_handlerFactory.createMenuRequestHandler(username));
+		RequestResult result{ buffer, handler };
 		return result;
 	}
 	else

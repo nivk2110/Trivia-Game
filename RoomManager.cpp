@@ -1,5 +1,9 @@
 #include "RoomManager.h"
 
+RoomManager::RoomManager()
+{
+}
+
 vector<RoomData> RoomManager::getRooms() const
 {
 	vector<RoomData> temp;
@@ -42,7 +46,7 @@ void RoomManager::deleteRoom(unsigned int ID)// unsigned int - roomID
 	m_rooms.erase(it);
 }
 
-map<unsigned int, Room> RoomManager::getRoomMap() const
+map<unsigned int, Room>& RoomManager::getRoomMap()
 {
 	return m_rooms;
 }

@@ -2,7 +2,7 @@
 
 #define PORT 5555
 
-Communicator::Communicator(RequestHandlerFactory factory) : m_handlerFactory(factory)
+Communicator::Communicator(RequestHandlerFactory& factory) : m_handlerFactory(factory)
 {
 }
 
@@ -48,7 +48,7 @@ void Communicator::handleRequests(SOCKET clientSocket)
 		{
 			char* codeStr = new char[1];
 			int res = recv(clientSocket, codeStr, 1, 0);
-			if (res == INVALID_SOCKET)
+			if (res == INVALID_SOCKET || res == 0)
 			{
 				std::string s = "Error while recieving from socket: ";
 				s += std::to_string(clientSocket);
@@ -59,7 +59,7 @@ void Communicator::handleRequests(SOCKET clientSocket)
 
 			char* len = new char[4];
 			res = recv(clientSocket, len, 4, 0);
-			if (res == INVALID_SOCKET)
+			if (res == INVALID_SOCKET || res == 0)
 			{
 				std::string s = "Error while recieving from socket: ";
 				s += std::to_string(clientSocket);
@@ -73,21 +73,22 @@ void Communicator::handleRequests(SOCKET clientSocket)
 			int length;
 			memcpy(&length, len, sizeof len);
 
-
-			char* data = new char[length];
-			res = recv(clientSocket, data, length, 0);
-			if (res == INVALID_SOCKET)
-			{
-				std::string s = "Error while recieving from socket: ";
-				s += std::to_string(clientSocket);
-				throw std::exception(s.c_str());
-			}
 			string dataStr;
-			for (int i = 0; i < length; i++)
+			if (length > 0)
 			{
-				dataStr += data[i];
+				char* data = new char[length];
+				res = recv(clientSocket, data, length, 0);
+				if (res == INVALID_SOCKET || res == 0)
+				{
+					std::string s = "Error while recieving from socket: ";
+					s += std::to_string(clientSocket);
+					throw std::exception(s.c_str());
+				}
+				for (int i = 0; i < length; i++)
+				{
+					dataStr += data[i];
+				}
 			}
-
 
 			string buff = "";
 			buff += codeStr[0];
@@ -101,17 +102,15 @@ void Communicator::handleRequests(SOCKET clientSocket)
 			// current date/time based on current system
 			time_t now = time(0);
 
-
 			Request req {buffer[0], now, buffer};
-
+			
 			if (m_clients[clientSocket]->isRequestRelevant(req))
 			{
 				RequestResult result(m_clients[clientSocket]->handleRequest(req));
 				m_clients[clientSocket] = result.newHandler;
 				vector<uint8_t> message = result.response;
-
 				string mess(message.begin(), message.end());
-				cout << "Request: " << mess << endl;
+				cout << "Response: " << mess << endl;
 				send(clientSocket, mess.c_str(), mess.size(), 0);
 			}
 			else

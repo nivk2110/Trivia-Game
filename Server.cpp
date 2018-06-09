@@ -1,6 +1,6 @@
 #include "Server.h"
 
-Server::Server(IDatabase& db, Communicator communicator, RequestHandlerFactory factory) : m_database(db), m_communicator(communicator), m_handlerFactory(factory)
+Server::Server(IDatabase& db, Communicator communicator, RequestHandlerFactory& factory) : m_database(db), m_communicator(communicator), m_handlerFactory(factory)
 {
 }
 

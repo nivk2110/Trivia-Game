@@ -6,9 +6,10 @@ int main()
 	WSAInitializer wsaInit;
 
 	IDatabase* db = new SqliteDatabase();
-	LoginManager manager(*db);
+	LoginManager* loginManager = new LoginManager(*db);
+	RoomManager* roomManager = new RoomManager();
 	HighscoreTable table(*db);
-	RequestHandlerFactory factory(manager, table);
+	RequestHandlerFactory factory(*loginManager, *roomManager, table);
 	Communicator communicator(factory);
 	Server server(*db, communicator, factory);
 	server.run();

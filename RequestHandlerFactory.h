@@ -10,16 +10,16 @@ class MenuRequestHandler;
 class RequestHandlerFactory
 {
 private:
-	LoginManager m_loginManager;
-	RoomManager m_roomManager;
-	HighscoreTable m_highscoreTable;
+	LoginManager& m_loginManager;
+	RoomManager& m_roomManager;
+	HighscoreTable& m_highscoreTable;
 
 public:
-	RequestHandlerFactory(LoginManager manager, HighscoreTable table);
+	RequestHandlerFactory(LoginManager& loginManager, RoomManager& roomManager, HighscoreTable& table);
 	LoginRequestHandler createLoginRequestHandler();
-	MenuRequestHandler createMenuRequestHandler();
+	MenuRequestHandler createMenuRequestHandler(LoggedUser user);
 
-	LoginManager GetLoginManager() const;
+	LoginManager& GetLoginManager() const;
 
 	void operator=(const RequestHandlerFactory& factory);
 };

@@ -1,6 +1,7 @@
 #include "LoginRequestHandler.h"
+#include "MenuRequestHandler.h"
 
-RequestHandlerFactory::RequestHandlerFactory(LoginManager manager, HighscoreTable table) : m_loginManager(manager), m_highscoreTable(table)
+RequestHandlerFactory::RequestHandlerFactory(LoginManager& loginManager, RoomManager& roomManager, HighscoreTable& table) : m_loginManager(loginManager), m_roomManager(roomManager), m_highscoreTable(table)
 {
 }
 
@@ -9,7 +10,7 @@ LoginRequestHandler RequestHandlerFactory::createLoginRequestHandler()
 	return LoginRequestHandler(m_loginManager, *this);
 }
 
-LoginManager RequestHandlerFactory::GetLoginManager() const
+LoginManager& RequestHandlerFactory::GetLoginManager() const
 {
 	return m_loginManager;
 }
@@ -17,4 +18,9 @@ LoginManager RequestHandlerFactory::GetLoginManager() const
 void RequestHandlerFactory::operator=(const RequestHandlerFactory& factory)
 {
 	this->m_loginManager = factory.GetLoginManager();
+}
+
+MenuRequestHandler RequestHandlerFactory::createMenuRequestHandler(LoggedUser user)
+{
+	return MenuRequestHandler(user, m_roomManager, m_highscoreTable, *this);
 }

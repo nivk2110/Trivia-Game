@@ -26,4 +26,5 @@ public:
 	MenuRequestHandler(LoggedUser user, RoomManager& manager, HighscoreTable& table, RequestHandlerFactory& factory);
 	bool isRequestRelevant(Request);
 	RequestResult handleRequest(Request);
+	void logout();
 };

@@ -126,6 +126,7 @@ void Communicator::handleRequests(SOCKET clientSocket)
 	}
 	catch (const std::exception& e)
 	{
+		m_clients[clientSocket]->logout();
 		closesocket(clientSocket);
 	}
 }

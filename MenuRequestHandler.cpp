@@ -171,3 +171,8 @@ RequestResult MenuRequestHandler::signout(Request request)
 		return result;
 	}
 }
+
+void MenuRequestHandler::logout()
+{
+	m_handlerFactory.GetLoginManager().logout(m_user.getUsername());
+}

@@ -29,7 +29,7 @@ void Room::removeUser(LoggedUser user)
 	m_users.erase(m_users.begin() + place);
 }
 
-vector<LoggedUser> Room::getAllUsers()const
+vector<LoggedUser>& Room::getAllUsers()
 {
 	return m_users;
 }

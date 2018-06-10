@@ -15,6 +15,6 @@ public:
 	Room(RoomData RD, LoggedUser user);
 	void addUser(LoggedUser);
 	void removeUser(LoggedUser);
-	vector<LoggedUser> getAllUsers() const;
+	vector<LoggedUser>& getAllUsers();
 	RoomData getRoomData() const;
 };

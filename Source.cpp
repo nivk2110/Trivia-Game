@@ -1,6 +1,8 @@
 #pragma comment (lib, "ws2_32.lib")
 #include "Server.h"
 
+int MenuRequestHandler::roomCount = 1;
+
 int main()
 {
 	WSAInitializer wsaInit;

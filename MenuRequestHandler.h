@@ -14,6 +14,7 @@ private:
 	RoomManager& m_roomManager;
 	HighscoreTable& m_highscoreTable;
 	RequestHandlerFactory& m_handlerFactory;
+	static int roomCount;
 
 	RequestResult signout(Request);
 	RequestResult getRooms(Request);

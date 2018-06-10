@@ -33,7 +33,7 @@ def main():
 	#code = 1
 	#len = 38
 	code = 1
-	len = 39
+	len = 38
 	
 	mess = ""
 	mess += chr(code)
@@ -41,9 +41,9 @@ def main():
 	mess += chr(0)
 	mess += chr(0)
 	mess += chr(0)
-	mess += '''{"username": "niv2", "password": "123"}'''
-	#mess += '''{"username": "yoi", "password": "246"}'''
-	#mess += '''{"username": "niv2", "password": "123", "email": "niv@gmail.com"}'''
+	#mess += '''{"username": "niv", "password": "123"}'''
+	mess += '''{"username": "yoi", "password": "246"}'''
+	#mess += '''{"username": "boi", "password": "246", "email": "niv@gmail.com"}'''
 	
 	#mess = '''10038{"username": "niv", "password": "123"}'''
 	#mess = '''10038{"username": "niv", "password": "246"}'''
@@ -54,48 +54,13 @@ def main():
 	answer = sock.recv(99999)	
 	print("Server says: " + answer.decode())
 	
-	#mess2 = ""
-	#mess2 += chr(4)
-	#mess2 += chr(0)
-	#mess2 += chr(0)
-	#mess2 += chr(0)
-	#mess2 += chr(0)
-	#print(mess2)
-	#sock.sendall(str.encode(mess2))
-	#answer = sock.recv(99999)	
-	#print("Server says: " + answer.decode())
-	
 	mess2 = ""
-	mess2 += chr(5)
-	mess2 += chr(13)
+	mess2 += chr(8)
+	mess2 += chr(77)
 	mess2 += chr(0)
 	mess2 += chr(0)
 	mess2 += chr(0)
-	mess2 += '''{"roomId": 1}'''
-	print(mess2)
-	sock.sendall(str.encode(mess2))
-	answer = sock.recv(99999)	
-	print("Server says: " + answer.decode())
-	
-	mess2 = ""
-	mess2 += chr(7)
-	mess2 += chr(13)
-	mess2 += chr(0)
-	mess2 += chr(0)
-	mess2 += chr(0)
-	mess2 += '''{"roomId": 1}'''
-	print(mess2)
-	sock.sendall(str.encode(mess2))
-	answer = sock.recv(99999)	
-	print("Server says: " + answer.decode())
-	
-	mess2 = ""
-	mess2 += chr(5)
-	mess2 += chr(13)
-	mess2 += chr(0)
-	mess2 += chr(0)
-	mess2 += chr(0)
-	mess2 += '''{"roomId": 1}'''
+	mess2 += '''{"roomName": "room", "maxUsers": 3, "questionCount": 10, "answerTimeout": 60}'''
 	print(mess2)
 	sock.sendall(str.encode(mess2))
 	answer = sock.recv(99999)	

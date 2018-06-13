@@ -16,13 +16,13 @@ bool LoginManager::signup(string username, string password, string email)
 	return false;//temp
 }
 
-bool LoginManager::login(string username, string password)
+int LoginManager::login(string username, string password)
 {
 	for (std::vector<LoggedUser>::iterator it = m_loggedUsers.begin(); it != m_loggedUsers.end(); ++it)
 	{
 		if (it->getUsername() == username)
 		{
-			return false;
+			return 2;
 		}
 	}
 	if (m_database.doesUsernameAndPasswordExist(username, password))
@@ -30,7 +30,7 @@ bool LoginManager::login(string username, string password)
 		m_loggedUsers.push_back(LoggedUser(username));
 		return true;
 	}
-	return false;
+	return 0;
 }
 
 bool LoginManager::logout(string username)

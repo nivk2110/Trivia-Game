@@ -13,7 +13,7 @@ private:
 public:
 	LoginManager(IDatabase& db);
 	bool signup(string username, string password, string email);
-	bool login(string username, string password);
+	int login(string username, string password);
 	bool logout(string username);
 
 	IDatabase& GetDataBase() const;

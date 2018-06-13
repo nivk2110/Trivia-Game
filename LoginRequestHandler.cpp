@@ -10,12 +10,21 @@ RequestResult LoginRequestHandler::login(Request request)
 {
 	string username = JsonRequestPacketDeserializer::deserializeLoginRequest(request.buffer).username;
 	string password = JsonRequestPacketDeserializer::deserializeLoginRequest(request.buffer).password;
-	if (m_loginManager.login(username, password))
+	int status = m_loginManager.login(username, password);
+	if (status == 1)
 	{
 		LoginResponse response {1};
 		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
 		IRequestHandler* handler = new MenuRequestHandler(m_handlerFactory.createMenuRequestHandler(username));
 		RequestResult result{ buffer, handler };
+		return result;
+	}
+	if (status == 2)
+	{
+		LoginResponse response {2};
+		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
+		IRequestHandler* handler = new MenuRequestHandler(m_handlerFactory.createMenuRequestHandler(username));
+		RequestResult result{ buffer, this };
 		return result;
 	}
 	else

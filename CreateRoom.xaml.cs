@@ -41,7 +41,7 @@ namespace ClientGUI
             string name = Name.Text;
             string players = Players.Text;
             string questions = Questions.Text;
-            int code = 8;
+            int code = 7;
             string likeJason = "{\"roomName\": \"" + name + "\", \"maxUsers\": " + players + ", \"questionCount\": " + questions + ", \"answerTimeout\": " + time + "}";
             int length = likeJason.Length;
             string msg = "" + (char)code + (char)length + (char)0 + (char)0 + (char)0 + likeJason;

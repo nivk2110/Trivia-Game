@@ -31,6 +31,7 @@ namespace ClientGUI
             catch (Exception ex)
             {
                 MessageBox.Show("Error : " + ex.Message);
+                this.Close();
             }
         }
        
@@ -90,8 +91,10 @@ namespace ClientGUI
                     m.Show();
                     this.Close();
                 }
-                if (returndata.Contains("{\"status\":0}"))
+                else if (returndata.Contains("{\"status\":0}"))
                     MessageBox.Show("Username or password incorrect, try again.");
+                else if (returndata.Contains("\"status\":2"))
+                    MessageBox.Show("User already logged in.");
             }
         }
         private void SignupButtun(object sender, RoutedEventArgs e)

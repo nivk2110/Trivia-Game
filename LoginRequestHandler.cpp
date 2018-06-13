@@ -64,11 +64,11 @@ bool LoginRequestHandler::isRequestRelevant(Request req)
 
 RequestResult LoginRequestHandler::handleRequest(Request request)
 {
-	if (request.id == 1)
+	if (request.id == LOGIN_CODE)
 	{
 		return login(request);
 	}
-	else if (request.id == 2)
+	else if (request.id == SIGNUP_CODE)
 	{
 		return signup(request);
 	}

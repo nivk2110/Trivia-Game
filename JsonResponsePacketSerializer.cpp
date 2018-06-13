@@ -1,15 +1,5 @@
 #include "JsonResponsePacketSerializer.h"
 
-#define ERROR_CODE 0
-#define LOGIN_CODE 1
-#define SIGNUP_CODE 2
-#define LOGOUT_CODE 3
-#define GET_ROOMS_CODE 4
-#define GET_PLAYERS_IN_ROOM_CODE 5
-#define JOIN_ROOM_CODE 6
-#define CREATE_ROOM_CODE 7
-#define GET_HIGHSCORE_CODE 8
-
 vector<uint8_t> JsonResponsePacketSerializer::serializeResponse(ErrorResponse response)
 {
 	json j;

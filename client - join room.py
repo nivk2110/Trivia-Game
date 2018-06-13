@@ -71,19 +71,19 @@ def main():
 	mess2 += chr(0)
 	mess2 += chr(0)
 	mess2 += chr(0)
-	mess2 += '''{"roomId": 0}'''
+	mess2 += '''{"roomId": 1}'''
 	print(mess2)
 	sock.sendall(str.encode(mess2))
 	answer = sock.recv(99999)	
 	print("Server says: " + answer.decode())
 	
 	mess2 = ""
-	mess2 += chr(7)
+	mess2 += chr(6)
 	mess2 += chr(13)
 	mess2 += chr(0)
 	mess2 += chr(0)
 	mess2 += chr(0)
-	mess2 += '''{"roomId": 0}'''
+	mess2 += '''{"roomId": 1}'''
 	print(mess2)
 	sock.sendall(str.encode(mess2))
 	answer = sock.recv(99999)	
@@ -95,7 +95,7 @@ def main():
 	mess2 += chr(0)
 	mess2 += chr(0)
 	mess2 += chr(0)
-	mess2 += '''{"roomId": 0}'''
+	mess2 += '''{"roomId": 1}'''
 	print(mess2)
 	sock.sendall(str.encode(mess2))
 	answer = sock.recv(99999)	
@@ -106,8 +106,8 @@ def main():
 	#answer = sock.recv(99999)	
 	#print("Server says: " + answer.decode())
 	
-	while True:
-		x = 10
+	#while True:
+	#	x = 10
 	
 	sock.close()
 	

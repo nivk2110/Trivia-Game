@@ -55,7 +55,7 @@ def main():
 	print("Server says: " + answer.decode())
 	
 	mess2 = ""
-	mess2 += chr(8)
+	mess2 += chr(7)
 	mess2 += chr(77)
 	mess2 += chr(0)
 	mess2 += chr(0)

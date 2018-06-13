@@ -21,23 +21,23 @@ RequestResult MenuRequestHandler::handleRequest(Request request)
 {
 	switch (request.id)
 	{
-	case 3:
+	case LOGOUT_CODE:
 		return signout(request);
 		break;
-	case 4:
+	case GET_ROOMS_CODE:
 		return getRooms(request);
 		break;
-	case 5:
+	case GET_PLAYERS_IN_ROOM_CODE:
 		return getPlayersInRoom(request);
 		break;
-	case 6:
-		return getHighscores(request);
-		break;
-	case 7:
+	case JOIN_ROOM_CODE:
 		return joinRoom(request);
 		break;
-	case 8:
+	case CREATE_ROOM_CODE:
 		return createRoom(request);
+		break;
+	case GET_HIGHSCORE_CODE:
+		return getHighscores(request);
 		break;
 	default:
 		ErrorResponse response{ "Code doesnt exist" };
@@ -52,6 +52,7 @@ RequestResult MenuRequestHandler::createRoom(Request request)
 {
 	CreateRoomRequest createRequest(JsonRequestPacketDeserializer::deserializeCreateRoomRequest(request.buffer));
 	RoomData data{ MenuRequestHandler::roomCount, createRequest.roomName, createRequest.maxUsers, createRequest.answerTimeout, 1 };
+	int roomCount = MenuRequestHandler::roomCount;
 	MenuRequestHandler::roomCount++;
 	if (m_roomManager.createRoom(m_user, data))
 	{
@@ -108,14 +109,14 @@ RequestResult MenuRequestHandler::joinRoom(Request request)
 	if (added)
 	{
 		m_roomManager.getRoomMap()[joinRequest.roomId].addUser(m_user);
-		JoinRoomResponse response{ 1, joinRequest.roomId };
+		JoinRoomResponse response{ 1 };
 		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
 		RequestResult result{ buffer, this };//temp - other page
 		return result;
 	}
 	else
 	{
-		JoinRoomResponse response{ 0, 0 };
+		JoinRoomResponse response{ 0 };
 		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
 		RequestResult result{ buffer, this };
 		return result;

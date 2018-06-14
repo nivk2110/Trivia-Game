@@ -74,7 +74,6 @@ namespace ClientGUI
                     } 
                 }
             }
-            netStream.Close();
         }
         private void PlaceholdersListBox_OnPreviewMouseDown(object sender, MouseButtonEventArgs e)
         {
@@ -85,8 +84,6 @@ namespace ClientGUI
                 int code = 5;
                 string likeJason = "{\"roomId\": " + rooms[item.Content.ToString()].ToString() + "}";
                 int length = likeJason.Length;
-                MessageBox.Show(likeJason);
-                MessageBox.Show(length.ToString());
                 string msg = "" + (char)code + (char)length + (char)0 + (char)0 + (char)0 + likeJason;
 
 
@@ -110,18 +107,53 @@ namespace ClientGUI
                     // Returns the data received from the host to the console.
                     string returndata = Encoding.UTF8.GetString(bytes);
                 
-                    if (returndata.Contains("\"status\":1"))
-                    {
-                        users = returndata.Split('[')[1].Split(']')[0];
-                    }
-                    netStream.Close();
-                    UsersList.Content = users;
+                    users = returndata.Split('[')[1].Split(']')[0].Replace(',','\n').Replace('"',' ');
+                    UsersList.Text = users;
                 }
             }
         }
         private void JoinClick(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show(RoomList.SelectedItem.ToString());
+            string item = RoomList.SelectedItem.ToString();
+            MessageBox.Show(item);
+            if (item != null)
+            {
+                string users = "";
+                int code = 6;
+                string likeJason = "{\"roomId\": " + rooms[item].ToString() + "}";
+                int length = likeJason.Length;
+                string msg = "" + (char)code + (char)length + (char)0 + (char)0 + (char)0 + likeJason;
+            
+            
+                NetworkStream netStream = _clientSocket.GetStream();
+            
+                if (netStream.CanWrite)
+                {
+                    Byte[] sendBytes = Encoding.UTF8.GetBytes(msg);
+                    netStream.Write(sendBytes, 0, sendBytes.Length);
+                }
+            
+                if (netStream.CanRead)
+                {
+                    // Reads NetworkStream into a byte buffer.
+                    byte[] bytes = new byte[_clientSocket.ReceiveBufferSize];
+            
+                    // Read can return anything from 0 to numBytesToRead. 
+                    // This method blocks until at least one byte is read.
+                    netStream.Read(bytes, 0, (int)_clientSocket.ReceiveBufferSize);
+            
+                    // Returns the data received from the host to the console.
+                    string returndata = Encoding.UTF8.GetString(bytes);
+            
+                    if (returndata.Contains("\"status\":1"))
+                    {
+                        MessageBox.Show("Join Room succeeded!!");
+                        Menu u = new Menu(_username, _clientSocket);
+                        u.Show();
+                        this.Close();
+                    }
+                }
+            }
         }
     }
 }

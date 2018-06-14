@@ -82,7 +82,6 @@ namespace ClientGUI
                     this.Close();
                 }
             }
-            netStream.Close();
         }
     }
 }

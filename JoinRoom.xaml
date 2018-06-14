@@ -8,8 +8,8 @@
         Title="JoinRoom" Height="600" Width="700">
     <Grid Background="LightSkyBlue">
         <Label Name="JoinRoomTitle" Content="Room List:" FontWeight="Bold" FontSize = "40" HorizontalAlignment="Center" />
-        <ListBox Name="RoomList" Height="200" Width="500" Margin="0,-150,0,0" HorizontalAlignment="Center" PreviewMouseDown="PlaceholdersListBox_OnPreviewMouseDown"/>
-        <Label Name="UsersList" Content="" FontWeight="Bold" HorizontalAlignment="Center" Background="White" Height="100" Width="450" Margin="118,332,124,137"/>
+        <ListBox Name="RoomList" Height="100" Width="450" Margin="0,-150,0,0" HorizontalAlignment="Center" PreviewMouseDown="PlaceholdersListBox_OnPreviewMouseDown"/>
+        <TextBlock Name="UsersList" Text="" FontWeight="Bold" HorizontalAlignment="Center" Background="White" Height="150" Width="450" Margin="0,200,0,0"/>
 
         <Button Name="JoinButton" Content="Join" FontWeight="Bold" FontSize = "20" Width="175" Height="70" IsEnabled="{Binding ElementName=RoomList, Path=SelectedItems.Count}" Margin="0,430,0,0" Click="JoinClick"/>
     </Grid>

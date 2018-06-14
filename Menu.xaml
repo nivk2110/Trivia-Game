@@ -10,7 +10,7 @@
         <Label Name="HelloUser" Content="Hello" FontWeight="Bold" FontSize = "40" HorizontalAlignment="Center" />
 
         <Button Name="SignOut" FontWeight="Bold" FontSize = "20" Margin=" 0,-300,0,0"  Width="175" Height="70" Content="Sign Out" Click="SignOutButton"/>
-        <Button Name="JoinRoom" FontWeight="Bold" FontSize = "20" Margin=" 0,-150,0,0" Width="175" Height="70" Content="Join Room"/>
+        <Button Name="JoinRoom" FontWeight="Bold" FontSize = "20" Margin=" 0,-150,0,0" Width="175" Height="70" Content="Join Room" Click="JoinRoomButton"/>
         <Button Name="CreateRoom" FontWeight="Bold" FontSize = "20" Margin=" 0,0,0,0" Width="175" Height="70" Content="Create Room" Click="CreateRoomButton"/>
         <Button Name="MyStatus" FontWeight="Bold" FontSize = "20" Margin=" 0,150,0,0" Width="175" Height="70" Content="My Status"/>
         <Button Name="BestScore" FontWeight="Bold" FontSize = "20" Margin=" 0,300,0,0" Width="175" Height="70" Content="Best Score"/>

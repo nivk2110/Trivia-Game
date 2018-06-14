@@ -23,6 +23,7 @@ namespace ClientGUI
     {
         TcpClient _clientSocket;
         string _username;
+
         public Menu(string username, TcpClient temp)
         {
             InitializeComponent();
@@ -36,7 +37,6 @@ namespace ClientGUI
             int length = 0;
             string msg = "" + (char)code + (char)length + (char)0 + (char)0 + (char)0;
             
-
             NetworkStream netStream = _clientSocket.GetStream();
 
             if (netStream.CanWrite)
@@ -57,10 +57,11 @@ namespace ClientGUI
                 // Returns the data received from the host to the console.
                 string returndata = Encoding.UTF8.GetString(bytes);
 
-                if (returndata.Contains("{\"status\":1}"))
+                if (returndata.Contains("\"status\":1"))
                 {
                     MainWindow mainWin = new MainWindow();
                     _clientSocket.Close();
+                    netStream.Close();
                     mainWin.Show();
                     this.Close();
                 }
@@ -75,6 +76,12 @@ namespace ClientGUI
         {
             CreateRoom c = new CreateRoom(_username, _clientSocket);
             c.Show();
+            this.Close();
+        }
+        private void JoinRoomButton(object sender, RoutedEventArgs e)
+        {
+            JoinRoom j = new JoinRoom(_username, _clientSocket);
+            j.Show();
             this.Close();
         }
     }

@@ -67,11 +67,18 @@ namespace ClientGUI
                 // Returns the data received from the host to the console.
                 string returndata = Encoding.UTF8.GetString(bytes);
 
-                if (returndata.Contains("{\"status\":1}"))
+                if (returndata.Contains("\"status\":1"))
                 {
                     MessageBox.Show("Create Room succeeded!!");
                     Menu u = new Menu(_username, _clientSocket);
                     u.Show();
+                    this.Close();
+                }
+                else if (returndata.Contains("\"status\":0"))
+                {
+                    MessageBox.Show("Room name is already exists, try again.");
+                    CreateRoom c = new CreateRoom(_username, _clientSocket);
+                    c.Show();
                     this.Close();
                 }
             }

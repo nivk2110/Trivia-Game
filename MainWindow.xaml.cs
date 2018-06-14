@@ -84,16 +84,16 @@ namespace ClientGUI
                 // Returns the data received from the host to the console.
                 string returndata = Encoding.UTF8.GetString(bytes);
 
-                if (returndata.Contains("{\"status\":1}"))
+                if (returndata.Contains("\"status\":1"))
                 {
                     MessageBox.Show("signIn succeeded!!");
                     Menu m = new Menu(userName,_clientSocket);
                     m.Show();
                     this.Close();
                 }
-                else if (returndata.Contains("{\"status\":0}"))
+                if (returndata.Contains("\"status\":0"))
                     MessageBox.Show("Username or password incorrect, try again.");
-                else if (returndata.Contains("\"status\":2"))
+                if (returndata.Contains("\"status\":2"))
                     MessageBox.Show("User already logged in.");
             }
         }

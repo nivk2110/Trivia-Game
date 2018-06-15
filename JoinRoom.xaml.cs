@@ -115,7 +115,6 @@ namespace ClientGUI
         private void JoinClick(object sender, RoutedEventArgs e)
         {
             string item = RoomList.SelectedItem.ToString();
-            MessageBox.Show(item);
             if (item != null)
             {
                 string users = "";
@@ -154,6 +153,12 @@ namespace ClientGUI
                     }
                 }
             }
+        }
+        private void BackButtun(object sender, RoutedEventArgs e)
+        {
+            Menu u = new Menu(_username,_clientSocket);
+            u.Show();
+            this.Close();
         }
     }
 }

@@ -12,5 +12,7 @@
         <TextBlock Name="UsersList" Text="" FontWeight="Bold" HorizontalAlignment="Center" Background="White" Height="150" Width="450" Margin="0,200,0,0"/>
 
         <Button Name="JoinButton" Content="Join" FontWeight="Bold" FontSize = "20" Width="175" Height="70" IsEnabled="{Binding ElementName=RoomList, Path=SelectedItems.Count}" Margin="0,430,0,0" Click="JoinClick"/>
+        <Button Name="Back" FontWeight="Bold" FontSize = "12" Margin="580,-450,0,0" Width="80" Height="30" Content="Back" Click="BackButtun"/>
+
     </Grid>
 </Window>

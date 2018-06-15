@@ -1,0 +1,23 @@
+﻿<Window x:Class="ClientGUI.SignUp"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ClientGUI"
+        mc:Ignorable="d"
+        Title="SignUp" Height="600" Width="600">
+    <Grid Background="LightSkyBlue">
+        <Label Name="signupTitle" Content="Signup" FontWeight="Bold" FontSize = "70" HorizontalAlignment="Left" />
+        <Label Name="EnterUserName" Content="UserName:" FontWeight="Bold" FontSize = "20" HorizontalAlignment="Center" Margin="-400,125,0,0" />
+        <Label Name="EnterPassword" Content="Password:" FontWeight="Bold" FontSize = "20" HorizontalAlignment="Center" Margin="-400,200,0,0" />
+        <Label Name="EnterEmail" Content="Email:" FontWeight="Bold" FontSize = "20" HorizontalAlignment="Center" Margin="-435,275,0,0" />
+
+        <TextBox Name="UserName" Margin="-350,-200,0,0" Width="150" Height="30" Background="White"/>
+        <TextBox Name="Password" Margin="-350,-60,0,0" Width="150" Height="30" Background="White"/>
+        <TextBox Name="Email" Margin="-350,100,0,0" Width="150" Height="30" Background="White"/>
+        
+        <Button Name="Signup" FontWeight="Bold" FontSize = "20" Margin="-50,300,0,0" Width="130" Height="60" Content="Signup" Click="SignupButtun"/>
+        <Button Name="Back" FontWeight="Bold" FontSize = "12" Margin="-50,425,0,0" Width="80" Height="30" Content="Back" Click="BackButtun"/>
+
+    </Grid>
+</Window>

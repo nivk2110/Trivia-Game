@@ -103,7 +103,10 @@ RequestResult MenuRequestHandler::joinRoom(Request request)
 	{
 		if (it->first == joinRequest.roomId)
 		{
-			added = true;
+			if (it->second.getRoomData().maxPlayers != it->second.getAllUsers().size())
+			{
+				added = true;
+			}
 		}
 	}
 	if (added)

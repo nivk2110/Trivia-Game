@@ -115,9 +115,9 @@ namespace ClientGUI
         private void JoinClick(object sender, RoutedEventArgs e)
         {
             string item = RoomList.SelectedItem.ToString();
-            MessageBox.Show(item);
             if (item != null)
             {
+                string users = "";
                 int code = 6;
                 string likeJason = "{\"roomId\": " + rooms[item].ToString() + "}";
                 int length = likeJason.Length;
@@ -151,12 +151,14 @@ namespace ClientGUI
                         u.Show();
                         this.Close();
                     }
-                    else if (returndata.Contains("\"status\":0"))
-                    {
-                        MessageBox.Show("Room is full");
-                    }
                 }
             }
+        }
+        private void BackButtun(object sender, RoutedEventArgs e)
+        {
+            Menu u = new Menu(_username,_clientSocket);
+            u.Show();
+            this.Close();
         }
     }
 }

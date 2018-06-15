@@ -71,6 +71,7 @@ namespace ClientGUI
         private void QuitButton(object sender, RoutedEventArgs e)
         {
             this.Close();
+            _clientSocket.Close();
         }
         private void CreateRoomButton(object sender, RoutedEventArgs e)
         {

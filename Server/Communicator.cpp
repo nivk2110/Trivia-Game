@@ -127,7 +127,7 @@ void Communicator::handleRequests(SOCKET clientSocket)
 	catch (const std::exception& e)
 	{
 		m_clients[clientSocket]->logout();
-		cout << m_clients[clientSocket] << " loged out" << endl;
+		cout << m_clients[clientSocket] << " logged out" << endl;
 		map<SOCKET, IRequestHandler*>::iterator it;
 		it = m_clients.find(clientSocket);
 		m_clients.erase(it);

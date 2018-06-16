@@ -12,8 +12,8 @@ class RoomAdminRequestHandler : public IRequestHandler
 private:
 	Room m_room;
 	LoggedUser m_user;
-	RoomManager m_roomManager;
-	RequestHandlerFactory m_handlerFacroty;
+	RoomManager& m_roomManager;
+	RequestHandlerFactory& m_handlerFactory;
 
 	RequestResult closeRoom(Request);
 	RequestResult startGame(Request);

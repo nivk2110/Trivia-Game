@@ -1,0 +1,110 @@
+#include "RoomAdminRequestHandler.h"
+
+RoomAdminRequestHandler::RoomAdminRequestHandler(Room room, LoggedUser user, RoomManager& manager, RequestHandlerFactory& factory) : m_room(room), m_user(user), m_roomManager(manager), m_handlerFactory(factory)
+{
+
+}
+
+bool RoomAdminRequestHandler::isRequestRelevant(Request request)
+{
+	int code = (int)request.buffer[0];
+	if (code > 8 && code < 12)
+	{
+		return true;
+	}
+	else
+	{
+		return false;
+	}
+}
+
+RequestResult RoomAdminRequestHandler::handleRequest(Request request)
+{
+	switch (request.id)
+	{
+	case CLOSE_ROOM_CODE:
+		return closeRoom(request);
+		break;
+	case START_GAME_CODE:
+		return startGame(request);
+		break;
+	case GET_ROOM_STATE_CODE:
+		return getRoomState(request);
+		break;
+	default:
+		ErrorResponse response{ "Code doesnt exist" };
+		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
+		RequestResult result{ buffer, this };
+		return result;
+		break;
+	}
+}
+
+RequestResult RoomAdminRequestHandler::closeRoom(Request request)
+{
+	if (m_roomManager.deleteRoom(m_room.getRoomData().id))
+	{
+		CloseRoomResponse response{ 1 };
+		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
+		IRequestHandler* handler = new MenuRequestHandler(m_handlerFactory.createMenuRequestHandler(m_user));
+		RequestResult result{ buffer, handler };
+		return result;
+	}
+	else
+	{
+		CloseRoomResponse response{ 0 };
+		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
+		RequestResult result{ buffer, this };
+		return result;
+	}
+}
+
+RequestResult RoomAdminRequestHandler::startGame(Request request)
+{
+	m_room.SetIsActive(false);
+	std::map<unsigned int, Room>::iterator it;
+	std::map<unsigned int, Room> map(m_roomManager.getRoomMap());
+	it = map.find(m_room.getRoomData().id);
+	if (it != map.end())
+	{
+		int roomId = it->first;
+		map[roomId].SetIsActive(false);
+	}
+	StartGameResponse response{ 1 };
+	vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
+	RequestResult result{ buffer, this };//temp - other page
+	return result;
+}
+
+RequestResult RoomAdminRequestHandler::getRoomState(Request request)
+{
+	std::map<unsigned int, Room>::iterator it;
+	vector<string> users;
+	std::map<unsigned int, Room> map(m_roomManager.getRoomMap());
+	for (it = map.begin(); it != map.end(); ++it)
+	{
+		if (it->first == m_room.getRoomData().id)
+		{
+			std::vector<LoggedUser> v(it->second.getAllUsers());
+			for (std::vector<LoggedUser>::iterator it2 = v.begin(); it2 != v.end(); ++it2)
+			{
+				users.push_back(it2->getUsername());
+			}
+		}
+	}
+	it = map.find(m_room.getRoomData().id);
+	if (it != map.end())
+	{
+		GetRoomStateResponse response{ 1, m_room.getRoomData().isActive, users, m_room.getRoomData().questionCount, m_room.getRoomData().timePerQuestion };
+		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
+		RequestResult result{ buffer, this };
+		return result;
+	}
+	else
+	{
+		GetRoomStateResponse response{ 0, m_room.getRoomData().isActive, users, m_room.getRoomData().questionCount, m_room.getRoomData().timePerQuestion };
+		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
+		RequestResult result{ buffer, this };
+		return result;
+	}
+}

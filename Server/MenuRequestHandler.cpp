@@ -51,7 +51,7 @@ RequestResult MenuRequestHandler::handleRequest(Request request)
 RequestResult MenuRequestHandler::createRoom(Request request)
 {
 	CreateRoomRequest createRequest(JsonRequestPacketDeserializer::deserializeCreateRoomRequest(request.buffer));
-	RoomData data{ MenuRequestHandler::roomCount, createRequest.roomName, createRequest.maxUsers, createRequest.answerTimeout, 1 };
+	RoomData data{ MenuRequestHandler::roomCount, createRequest.roomName, createRequest.maxUsers, createRequest.answerTimeout, true , createRequest.questionCount };
 	int roomCount = MenuRequestHandler::roomCount;
 	MenuRequestHandler::roomCount++;
 	if (m_roomManager.createRoom(m_user, data))
@@ -133,7 +133,10 @@ RequestResult MenuRequestHandler::getRooms(Request request)
 	std::map<unsigned int, Room> map(m_roomManager.getRoomMap());
 	for (it = map.begin(); it != map.end(); ++it)
 	{
-		rooms.push_back(it->second.getRoomData());
+		if (it->second.getRoomData().isActive == true)
+		{
+			rooms.push_back(it->second.getRoomData());
+		}
 	}
 
 	GetRoomsResponse response{ 1, rooms };

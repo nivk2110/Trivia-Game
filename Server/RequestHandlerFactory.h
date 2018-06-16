@@ -6,6 +6,8 @@
 
 class LoginRequestHandler;
 class MenuRequestHandler;
+class RoomMemberRequestHandler;
+class RoomAdminRequestHandler;
 
 class RequestHandlerFactory
 {
@@ -18,6 +20,8 @@ public:
 	RequestHandlerFactory(LoginManager& loginManager, RoomManager& roomManager, HighscoreTable& table);
 	LoginRequestHandler createLoginRequestHandler();
 	MenuRequestHandler createMenuRequestHandler(LoggedUser user);
+	RoomAdminRequestHandler createRoomAdminRequestHandler(LoggedUser user, Room room);
+	RoomMemberRequestHandler createRoomMemberRequestHandler(LoggedUser user, Room room);
 
 	LoginManager& GetLoginManager() const;
 

@@ -58,7 +58,9 @@ RequestResult MenuRequestHandler::createRoom(Request request)
 	{
 		CreateRoomResponse response{ 1 };
 		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
-		RequestResult result{ buffer, this };//temp - other page
+		Room r(data, m_user);
+		IRequestHandler* handler = new RoomAdminRequestHandler(m_handlerFactory.createRoomAdminRequestHandler(m_user, r));
+		RequestResult result{ buffer, handler };
 		return result;
 	}
 	else
@@ -72,13 +74,13 @@ RequestResult MenuRequestHandler::createRoom(Request request)
 
 RequestResult MenuRequestHandler::getPlayersInRoom(Request request)
 {
-	GetPlayersInRoomRequest createRequest(JsonRequestPacketDeserializer::deserializeGetPlayersRequest(request.buffer));
+	GetPlayersInRoomRequest getPlayersRequest(JsonRequestPacketDeserializer::deserializeGetPlayersRequest(request.buffer));
 	std::map<unsigned int, Room>::iterator it;
 	vector<string> users;
 	std::map<unsigned int, Room> map(m_roomManager.getRoomMap());
 	for (it = map.begin(); it != map.end(); ++it)
 	{
-		if (it->first == createRequest.roomId)
+		if (it->first == getPlayersRequest.roomId)
 		{
 			std::vector<LoggedUser> v(it->second.getAllUsers());
 			for (std::vector<LoggedUser>::iterator it2 = v.begin(); it2 != v.end(); ++it2)
@@ -114,7 +116,9 @@ RequestResult MenuRequestHandler::joinRoom(Request request)
 		m_roomManager.getRoomMap()[joinRequest.roomId].addUser(m_user);
 		JoinRoomResponse response{ 1 };
 		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
-		RequestResult result{ buffer, this };//temp - other page
+		Room r(m_roomManager.getRoomMap()[joinRequest.roomId].getRoomData(), m_user);
+		IRequestHandler* handler = new RoomMemberRequestHandler(m_handlerFactory.createRoomMemberRequestHandler(m_user, r));
+		RequestResult result{ buffer, handler };
 		return result;
 	}
 	else

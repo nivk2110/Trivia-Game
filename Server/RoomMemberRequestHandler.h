@@ -12,14 +12,14 @@ class RoomMemberRequestHandler : public IRequestHandler
 private:
 	Room m_room;
 	LoggedUser m_user;
-	RoomManager m_roomManager;
-	RequestHandlerFactory m_handlerFacroty;
+	RoomManager& m_roomManager;
+	RequestHandlerFactory& m_handlerFactory;
 
 	RequestResult leaveRoom(Request);
 	RequestResult getRoomState(Request);
 
 public:
-	RoomMemberRequestHandler(LoggedUser user, RoomManager& manager, HighscoreTable& table, RequestHandlerFactory& factory);
+	RoomMemberRequestHandler(Room room, LoggedUser user, RoomManager& manager, RequestHandlerFactory& factory);
 	bool isRequestRelevant(Request);
 	RequestResult handleRequest(Request);
 };

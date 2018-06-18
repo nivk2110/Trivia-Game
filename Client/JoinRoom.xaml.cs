@@ -147,6 +147,13 @@ namespace ClientGUI
                     if (returndata.Contains("\"status\":1"))
                     {
                         MessageBox.Show("Join Room succeeded!!");
+                        Room r = new Room(_username, _clientSocket, item, false);
+                        r.Show();
+                        this.Close();
+                    }
+                    if (returndata.Contains("\"status\":0"))
+                    {
+                        MessageBox.Show("Room full");
                         Menu u = new Menu(_username, _clientSocket);
                         u.Show();
                         this.Close();

@@ -70,8 +70,8 @@ namespace ClientGUI
                 if (returndata.Contains("\"status\":1"))
                 {
                     MessageBox.Show("Create Room succeeded!!");
-                    Menu u = new Menu(_username, _clientSocket);
-                    u.Show();
+                    Room r = new Room(_username, _clientSocket, name, true);
+                    r.Show();
                     this.Close();
                 }
                 else if (returndata.Contains("\"status\":0"))

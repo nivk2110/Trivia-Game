@@ -61,14 +61,14 @@ RequestResult RoomAdminRequestHandler::closeRoom(Request request)
 
 RequestResult RoomAdminRequestHandler::startGame(Request request)
 {
-	m_room.SetIsActive(false);
+	m_room.SetIsActive(true);
 	std::map<unsigned int, Room>::iterator it;
 	std::map<unsigned int, Room> map(m_roomManager.getRoomMap());
 	it = map.find(m_room.getRoomData().id);
 	if (it != map.end())
 	{
 		int roomId = it->first;
-		map[roomId].SetIsActive(false);
+		m_roomManager.getRoomMap()[roomId].SetIsActive(true);
 	}
 	StartGameResponse response{ 1 };
 	vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
@@ -95,14 +95,14 @@ RequestResult RoomAdminRequestHandler::getRoomState(Request request)
 	it = map.find(m_room.getRoomData().id);
 	if (it != map.end())
 	{
-		GetRoomStateResponse response{ 1, m_room.getRoomData().isActive, users, m_room.getRoomData().questionCount, m_room.getRoomData().timePerQuestion };
+		GetRoomStateResponse response{ 1, it->second.getRoomData().isActive, users, m_room.getRoomData().questionCount, m_room.getRoomData().timePerQuestion, m_room.getRoomData().maxPlayers };
 		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
 		RequestResult result{ buffer, this };
 		return result;
 	}
 	else
 	{
-		GetRoomStateResponse response{ 0, m_room.getRoomData().isActive, users, m_room.getRoomData().questionCount, m_room.getRoomData().timePerQuestion };
+		GetRoomStateResponse response{ 0, m_room.getRoomData().isActive, users, m_room.getRoomData().questionCount, m_room.getRoomData().timePerQuestion, m_room.getRoomData().maxPlayers };
 		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
 		RequestResult result{ buffer, this };
 		return result;

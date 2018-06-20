@@ -62,6 +62,7 @@ RequestResult RoomMemberRequestHandler::leaveRoom(Request request)
 		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
 		IRequestHandler* handler = new MenuRequestHandler(m_handlerFactory.createMenuRequestHandler(m_user));
 		RequestResult result{ buffer, handler };
+		return result;
 	}
 	else
 	{
@@ -91,16 +92,17 @@ RequestResult RoomMemberRequestHandler::getRoomState(Request request)
 	it = map.find(m_room.getRoomData().id);
 	if (it != map.end())
 	{
-		GetRoomStateResponse response{ 1, m_room.getRoomData().isActive, users, m_room.getRoomData().questionCount, m_room.getRoomData().timePerQuestion };
+		GetRoomStateResponse response{ 1, it->second.getRoomData().isActive, users, m_room.getRoomData().questionCount, m_room.getRoomData().timePerQuestion, m_room.getRoomData().maxPlayers };
 		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
 		RequestResult result{ buffer, this };
 		return result;
 	}
 	else
 	{
-		GetRoomStateResponse response{ 0, m_room.getRoomData().isActive, users, m_room.getRoomData().questionCount, m_room.getRoomData().timePerQuestion };
+		GetRoomStateResponse response{ 0, m_room.getRoomData().isActive, users, m_room.getRoomData().questionCount, m_room.getRoomData().timePerQuestion, m_room.getRoomData().maxPlayers };
 		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
-		RequestResult result{ buffer, this };
+		IRequestHandler* handler = new MenuRequestHandler(m_handlerFactory.createMenuRequestHandler(m_user));
+		RequestResult result{ buffer, handler };
 		return result;
 	}
 }

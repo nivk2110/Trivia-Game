@@ -5,6 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:ClientGUI"
         mc:Ignorable="d"
+        ResizeMode="NoResize"
         Title="SignUp" Height="600" Width="600">
     <Grid Background="LightSkyBlue">
         <Label Name="signupTitle" Content="Signup" FontWeight="Bold" FontSize = "70" HorizontalAlignment="Left" />

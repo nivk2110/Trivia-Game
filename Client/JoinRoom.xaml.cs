@@ -80,7 +80,6 @@ namespace ClientGUI
             var item = ItemsControl.ContainerFromElement(sender as ListBox, e.OriginalSource as DependencyObject) as ListBoxItem;
             if (item != null)
             {
-                string users = "";
                 int code = 5;
                 string likeJason = "{\"roomId\": " + rooms[item.Content.ToString()].ToString() + "}";
                 int length = likeJason.Length;
@@ -107,8 +106,13 @@ namespace ClientGUI
                     // Returns the data received from the host to the console.
                     string returndata = Encoding.UTF8.GetString(bytes);
                 
-                    users = returndata.Split('[')[1].Split(']')[0].Replace(',','\n').Replace('"',' ');
-                    UsersList.Text = users;
+                    string[] names = returndata.Split('[')[1].Split(']')[0].Split(',');
+                    List<string> items = new List<string>();
+                    foreach (string name in names)
+                    {
+                        items.Add(name.Replace('"', ' '));
+                    }
+                    UsersList.ItemsSource = items;
                 }
             }
         }
@@ -147,6 +151,13 @@ namespace ClientGUI
                     if (returndata.Contains("\"status\":1"))
                     {
                         MessageBox.Show("Join Room succeeded!!");
+                        Room r = new Room(_username, _clientSocket, item, false);
+                        r.Show();
+                        this.Close();
+                    }
+                    if (returndata.Contains("\"status\":0"))
+                    {
+                        MessageBox.Show("Room full");
                         Menu u = new Menu(_username, _clientSocket);
                         u.Show();
                         this.Close();

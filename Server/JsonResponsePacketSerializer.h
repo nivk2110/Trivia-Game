@@ -29,6 +29,10 @@ using namespace std;
 #define JOIN_ROOM_CODE 6
 #define CREATE_ROOM_CODE 7
 #define GET_HIGHSCORE_CODE 8
+#define CLOSE_ROOM_CODE 9
+#define START_GAME_CODE 10
+#define GET_ROOM_STATE_CODE 11
+#define LEAVE_ROOM_CODE 12
 
 #define CLOSE_ROOM_CODE 9
 #define START_GAME_CODE 10

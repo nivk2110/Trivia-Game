@@ -5,6 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:ClientGUI"
         mc:Ignorable="d"
+        ResizeMode="NoResize"
         Title="Room" Height="700" Width="800">
     <Grid Background="LightSkyBlue">
         <Label Name="RoomName" Content="Hello" FontWeight="Bold" FontSize = "40" HorizontalAlignment="Center" />
@@ -17,7 +18,16 @@
         <Label Name="RoomTime" Content="Time per question: " FontSize = "20" Margin="100,235,0,0" />
 
         <Label Name="LabelUserList" Content="Current participants are: " FontSize = "30" Margin="0,310,0,0" HorizontalAlignment="Center"/>
-        <ListBox Name="UserList" Height="100" Width="450" Margin="0,150,0,0" HorizontalAlignment="Center"/>
+        <ListBox Name="UserList" Height="100" Width="450" Margin="0,150,0,0" HorizontalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+            <ListBox.RenderTransform>
+                <TransformGroup>
+                    <ScaleTransform/>
+                    <SkewTransform AngleX="-0.027"/>
+                    <RotateTransform/>
+                    <TranslateTransform X="-0.024"/>
+                </TransformGroup>
+            </ListBox.RenderTransform>
+        </ListBox>
 
         <Button Name="LeaveRoom" FontWeight="Bold" FontSize = "20" Margin=" 0,410,0,0"  Width="135" Height="55" Content="Leave Room" Click="LeaveRoomButton"/>
         <StackPanel x:Name="mainPanel"/>

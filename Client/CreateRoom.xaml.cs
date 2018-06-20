@@ -23,6 +23,7 @@ namespace ClientGUI
     {
         TcpClient _clientSocket;
         string _username;
+
         public CreateRoom(string username, TcpClient temp)
         {
             InitializeComponent();

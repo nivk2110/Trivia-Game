@@ -1,5 +1,8 @@
 #pragma once
 
+#include <WinSock2.h>
+#include <Windows.h>
+#include <exception>
 #include "RequestResult.h"
 #include "RequestHandlerFactory.h"
 #include "HighscoreTable.h"
@@ -22,5 +25,6 @@ private:
 public:
 	RoomAdminRequestHandler(Room room, LoggedUser user, RoomManager& manager, RequestHandlerFactory& factory);
 	bool isRequestRelevant(Request);
-	RequestResult handleRequest(Request);
+	RequestResult handleRequest(Request, SOCKET);
+	void logout();
 };

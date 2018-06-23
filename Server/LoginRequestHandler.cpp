@@ -45,8 +45,7 @@ RequestResult LoginRequestHandler::signup(Request request)
 	{
 		SignupResponse response {1};
 		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
-		IRequestHandler* handler = new MenuRequestHandler(m_handlerFactory.createMenuRequestHandler(username));
-		RequestResult result{ buffer, handler };
+		RequestResult result{ buffer, this };
 		return result;
 	}
 	else
@@ -71,7 +70,7 @@ bool LoginRequestHandler::isRequestRelevant(Request req)
 	}
 }
 
-RequestResult LoginRequestHandler::handleRequest(Request request)
+RequestResult LoginRequestHandler::handleRequest(Request request, SOCKET clientSocket)
 {
 	if (request.id == LOGIN_CODE)
 	{

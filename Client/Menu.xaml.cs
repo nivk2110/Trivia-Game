@@ -21,19 +21,23 @@ namespace ClientGUI
     /// </summary>
     public partial class Menu : Window
     {
+        public const int SIGN_OUT_CODE = 3;
+
         TcpClient _clientSocket;
         string _username;
 
         public Menu(string username, TcpClient temp)
         {
             InitializeComponent();
+            WindowStartupLocation = System.Windows.WindowStartupLocation.CenterScreen;
+
             HelloUser.Content = ("Hello " + username);
             _clientSocket = temp;
             _username = username;
         }
         private void SignOutButton(object sender, RoutedEventArgs e)
         {
-            int code = 3;
+            int code = SIGN_OUT_CODE;
             int length = 0;
             string msg = "" + (char)code + (char)length + (char)0 + (char)0 + (char)0;
             
@@ -59,25 +63,27 @@ namespace ClientGUI
 
                 if (returndata.Contains("\"status\":1"))
                 {
-                    MainWindow mainWin = new MainWindow();
-                    _clientSocket.Close();
-                    netStream.Close();
+                    LogIn mainWin = new LogIn(_clientSocket);
                     mainWin.Show();
                     this.Close();
                 }
             }
-            netStream.Close();            
         }
+
         private void QuitButton(object sender, RoutedEventArgs e)
         {
             this.Close();
+            _clientSocket.Close();
+            System.Windows.Application.Current.Shutdown();
         }
+
         private void CreateRoomButton(object sender, RoutedEventArgs e)
         {
             CreateRoom c = new CreateRoom(_username, _clientSocket);
             c.Show();
             this.Close();
         }
+
         private void JoinRoomButton(object sender, RoutedEventArgs e)
         {
             JoinRoom j = new JoinRoom(_username, _clientSocket);

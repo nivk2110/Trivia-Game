@@ -21,27 +21,60 @@ namespace ClientGUI
     /// </summary>
     public partial class CreateRoom : Window
     {
+        public const int CREATE_ROOM_CODE = 7;
+
         TcpClient _clientSocket;
         string _username;
+
         public CreateRoom(string username, TcpClient temp)
         {
             InitializeComponent();
+            WindowStartupLocation = System.Windows.WindowStartupLocation.CenterScreen;
+
             _clientSocket = temp;
             _username = username;
         }
-        private void BackButtun(object sender, RoutedEventArgs e)
+
+        private void BackButton(object sender, RoutedEventArgs e)
         {
             Menu u = new Menu(_username, _clientSocket);
             u.Show();
             this.Close();
         }
-        private void SendButtun(object sender, RoutedEventArgs e)
+        private void SendButton(object sender, RoutedEventArgs e)
         {
             string time = Time.Text;
             string name = Name.Text;
             string players = Players.Text;
             string questions = Questions.Text;
-            int code = 7;
+
+            if (time == "" || name == "" || players == "" || questions == "")
+            {
+                MessageBox.Show("Please fill all fields");
+                return;
+            }
+            else if (!(int.TryParse(time, out int n)) || !(int.TryParse(players, out n)) || !(int.TryParse(questions, out n)))
+            {
+                MessageBox.Show("Please enter valid input");
+                return;
+            }
+            else if (Int32.Parse(players) < 1)
+            {
+                MessageBox.Show("wrong number of players");
+                return;
+            }
+            else if (Int32.Parse(questions) < 1)
+            {
+                MessageBox.Show("wrong namber of question");
+                return;
+            }
+            else if (Int32.Parse(time) < 1)
+            {
+                MessageBox.Show("wrong time");
+                return;
+            }
+
+            int code = CREATE_ROOM_CODE;
             string likeJason = "{\"roomName\": \"" + name + "\", \"maxUsers\": " + players + ", \"questionCount\": " + questions + ", \"answerTimeout\": " + time + "}";
             int length = likeJason.Length;
             string msg = "" + (char)code + (char)length + (char)0 + (char)0 + (char)0 + likeJason;
@@ -70,8 +103,8 @@ namespace ClientGUI
                 if (returndata.Contains("\"status\":1"))
                 {
                     MessageBox.Show("Create Room succeeded!!");
-                    Menu u = new Menu(_username, _clientSocket);
-                    u.Show();
+                    Room r = new Room(_username, _clientSocket, name, true);
+                    r.Show();
                     this.Close();
                 }
                 else if (returndata.Contains("\"status\":0"))

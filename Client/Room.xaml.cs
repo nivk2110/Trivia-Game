@@ -39,64 +39,6 @@ namespace ClientGUI
         string _status;
         private BackgroundWorker background_worker = new BackgroundWorker();
 
-
-        //public void getRoomData()
-        //{
-        //    int code = GET_ROOM_DATA_CODE;
-        //    string msg = "" + (char)code + (char)0 + (char)0 + (char)0 + (char)0;
-        //    string answerTimeout;
-        //    string hasGameBegun;
-        //    string players;
-        //    string questionCount;
-        //    string maxPlayers;
-        //
-        //    NetworkStream netStream = _clientSocket.GetStream();
-        //
-        //    if (netStream.CanWrite)
-        //    {
-        //        Byte[] sendBytes = Encoding.UTF8.GetBytes(msg);
-        //        netStream.Write(sendBytes, 0, sendBytes.Length);
-        //    }
-        //
-        //    if (netStream.CanRead)
-        //    {
-        //        // Reads NetworkStream into a byte buffer.
-        //        byte[] bytes = new byte[_clientSocket.ReceiveBufferSize];
-        //
-        //        // Read can return anything from 0 to numBytesToRead. 
-        //        // This method blocks until at least one byte is read.
-        //        netStream.Read(bytes, 0, (int)_clientSocket.ReceiveBufferSize);
-        //
-        //        // Returns the data received from the host to the console.
-        //        string returndata = Encoding.UTF8.GetString(bytes);
-        //        if (returndata != "")
-        //        {
-        //            answerTimeout = returndata.Split(':')[1].Split(',')[0];
-        //            hasGameBegun = returndata.Split(':')[2].Split(',')[0];
-        //            players = returndata.Split(':')[4];
-        //            questionCount = returndata.Split(':')[5].Split(',')[0];
-        //            maxPlayers = returndata.Split(':')[3].Split(',')[0];
-        //
-        //            if (hasGameBegun == "false")
-        //                _hasGameBegun = false;
-        //            if (hasGameBegun == "true")
-        //                _hasGameBegun = true;
-        //
-        //            RoomQuestion.Content = "Number of question: " + questionCount;
-        //            RoomTime.Content = "Time per question: " + answerTimeout;
-        //            RoomMaxPlayer.Content = "Max number players: " + maxPlayers;
-        //
-        //            string[] names = players.Split('[')[1].Split(']')[0].Split(',');
-        //            List<string> items = new List<string>();
-        //            foreach (string name in names)
-        //            {
-        //                items.Add(name.Replace('"', ' '));
-        //            }
-        //            UserList.ItemsSource = items;
-        //        }
-        //    }
-        //}
-
         void background_worker_DoWork(object sender, DoWorkEventArgs e)
         {
             int code = GET_ROOM_DATA_CODE;
@@ -279,7 +221,6 @@ namespace ClientGUI
             InitializeComponent();
             WindowStartupLocation = System.Windows.WindowStartupLocation.CenterScreen;
 
-            //getRoomData();
             background_worker.WorkerSupportsCancellation = true;
             background_worker.WorkerReportsProgress = true;
             background_worker.DoWork += background_worker_DoWork;
@@ -289,7 +230,6 @@ namespace ClientGUI
 
         private void StartGameClick(object sender, RoutedEventArgs e)
         {
-            //MessageBox.Show("Start game");
             int code = START_GAME_CODE;
             string msg = "" + (char)code + (char)0 + (char)0 + (char)0 + (char)0;
             
@@ -300,22 +240,6 @@ namespace ClientGUI
                 Byte[] sendBytes = Encoding.UTF8.GetBytes(msg);
                 netStream.Write(sendBytes, 0, sendBytes.Length);
             }
-            
-            //if (netStream.CanRead)
-            //{
-            //    // Reads NetworkStream into a byte buffer.
-            //    byte[] bytes = new byte[_clientSocket.ReceiveBufferSize];
-            //
-            //    // Read can return anything from 0 to numBytesToRead. 
-            //    // This method blocks until at least one byte is read.
-            //    netStream.Read(bytes, 0, (int)_clientSocket.ReceiveBufferSize);
-            //
-            //    // Returns the data received from the host to the console.
-            //    string returndata = Encoding.UTF8.GetString(bytes);
-            //}
-            //Menu m = new Menu(_username, _clientSocket);
-            //m.Show();
-            //this.Close();
         }
         
         private void RoomCancelledClick(object sender, RoutedEventArgs e)
@@ -348,20 +272,6 @@ namespace ClientGUI
                 Byte[] sendBytes = Encoding.UTF8.GetBytes(msg);
                 netStream.Write(sendBytes, 0, sendBytes.Length);
             }
-            
-            //if (netStream.CanRead)
-            //{
-            //    // Reads NetworkStream into a byte buffer.
-            //    byte[] bytes = new byte[_clientSocket.ReceiveBufferSize];
-            //
-            //    // Read can return anything from 0 to numBytesToRead. 
-            //    // This method blocks until at least one byte is read.
-            //    netStream.Read(bytes, 0, (int)_clientSocket.ReceiveBufferSize);
-            //
-            //    // Returns the data received from the host to the console.
-            //    string returndata = Encoding.UTF8.GetString(bytes);
-            //
-            //}
         }
     }
 }

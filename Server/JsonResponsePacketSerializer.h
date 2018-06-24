@@ -36,6 +36,11 @@ using namespace std;
 #define GET_ROOM_STATE_CODE 11
 #define LEAVE_ROOM_CODE 12
 
+#define CLOSE_ROOM_CODE 9
+#define START_GAME_CODE 10
+#define GET_ROOM_STATE_CODE 11
+#define LEAVE_ROOM_CODE 12
+
 class JsonResponsePacketSerializer
 {
 public:

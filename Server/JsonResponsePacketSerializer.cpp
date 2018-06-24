@@ -298,3 +298,72 @@ vector<uint8_t> JsonResponsePacketSerializer::serializeResponse(LeaveRoomRespons
 	}
 	return buff;
 }
+
+vector<uint8_t> JsonResponsePacketSerializer::serializeResponse(GetQuestionResponse response)
+{
+	json j;
+	j = response;
+	std::string message = j.dump();
+
+	vector<std::uint8_t> buff;
+	unsigned char code = GET_QUESTION_CODE;
+	unsigned char len[4];
+	buff.push_back(code);
+	int size = message.length();
+	memcpy(len, &size, sizeof size);
+	for (int i = 0; i < 4; i++)
+	{
+		buff.push_back(len[i]);
+	}
+	for (int i = 0; i < size; i++)
+	{
+		buff.push_back(message[i]);
+	}
+	return buff;
+}
+
+vector<uint8_t> JsonResponsePacketSerializer::serializeResponse(SubmitAnswerResponse response)
+{
+	json j;
+	j = response;
+	std::string message = j.dump();
+
+	vector<std::uint8_t> buff;
+	unsigned char code = SUBMIT_ANSWER_CODE;
+	unsigned char len[4];
+	buff.push_back(code);
+	int size = message.length();
+	memcpy(len, &size, sizeof size);
+	for (int i = 0; i < 4; i++)
+	{
+		buff.push_back(len[i]);
+	}
+	for (int i = 0; i < size; i++)
+	{
+		buff.push_back(message[i]);
+	}
+	return buff;
+}
+
+vector<uint8_t> JsonResponsePacketSerializer::serializeResponse(GetGameResultsResponse response)
+{
+	json j;
+	j = response;
+	std::string message = j.dump();
+
+	vector<std::uint8_t> buff;
+	unsigned char code = GET_GAME_RESULTS_CODE;
+	unsigned char len[4];
+	buff.push_back(code);
+	int size = message.length();
+	memcpy(len, &size, sizeof size);
+	for (int i = 0; i < 4; i++)
+	{
+		buff.push_back(len[i]);
+	}
+	for (int i = 0; i < size; i++)
+	{
+		buff.push_back(message[i]);
+	}
+	return buff;
+}

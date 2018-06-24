@@ -2,7 +2,7 @@
 
 RoomMemberRequestHandler::RoomMemberRequestHandler(Room room, LoggedUser user, RoomManager& manager, RequestHandlerFactory& factory) : m_room(room), m_user(user), m_roomManager(manager), m_handlerFactory(factory)
 {
-
+	getRoomStateFlag = true;
 }
 
 bool RoomMemberRequestHandler::isRequestRelevant(Request request)
@@ -23,7 +23,7 @@ RequestResult RoomMemberRequestHandler::handleRequest(Request request, SOCKET cl
 	switch (request.id)
 	{
 	case GET_ROOM_STATE_CODE:
-		return getRoomState(request);
+		return getRoomState(request, clientSocket);
 		break;
 	case LEAVE_ROOM_CODE:
 		return leaveRoom(request);
@@ -73,38 +73,63 @@ RequestResult RoomMemberRequestHandler::leaveRoom(Request request)
 	}
 }
 
-RequestResult RoomMemberRequestHandler::getRoomState(Request request)
+void RoomMemberRequestHandler::getRoomStateThread(Request request, SOCKET clientSocket)
 {
-	std::map<unsigned int, Room>::iterator it;
-	vector<string> users;
-	std::map<unsigned int, Room> map(m_roomManager.getRoomMap());
-	for (it = map.begin(); it != map.end(); ++it)
+	std::vector<string> Loggedusers;
+	while (!getRoomStateFlag)
 	{
-		if (it->first == m_room.getRoomData().id)
+		std::map<unsigned int, Room>::iterator it;
+		vector<string> users;
+		std::map<unsigned int, Room> map(m_roomManager.getRoomMap());
+		for (it = map.begin(); it != map.end(); ++it)
 		{
-			std::vector<LoggedUser> v(it->second.getAllUsers());
-			for (std::vector<LoggedUser>::iterator it2 = v.begin(); it2 != v.end(); ++it2)
+			if (it->first == m_room.getRoomData().id)
 			{
-				users.push_back(it2->getUsername());
+				std::vector<LoggedUser> currentUsers(it->second.getAllUsers());
+				for (std::vector<LoggedUser>::iterator it2 = currentUsers.begin(); it2 != currentUsers.end(); ++it2)
+				{
+					users.push_back(it2->getUsername());
+				}
 			}
 		}
+		it = map.find(m_room.getRoomData().id);
+
+		if (it == map.end())
+		{
+			GetRoomStateResponse response{ 0, m_room.getRoomData().isActive, users, m_room.getRoomData().questionCount, m_room.getRoomData().timePerQuestion, m_room.getRoomData().maxPlayers };
+			vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
+			string mess(buffer.begin(), buffer.end());
+			cout << "(" << clientSocket << ") Response: " << mess << endl;
+			send(clientSocket, mess.c_str(), mess.size(), 0);
+			getRoomStateFlag = true;
+		}
+		else if (Loggedusers != users)
+		{
+			GetRoomStateResponse response{ 1, it->second.getRoomData().isActive, users, m_room.getRoomData().questionCount, m_room.getRoomData().timePerQuestion, m_room.getRoomData().maxPlayers };
+			vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
+			string mess(buffer.begin(), buffer.end());
+			cout << "(" << clientSocket << ") Response: " << mess << endl;
+			send(clientSocket, mess.c_str(), mess.size(), 0);
+			Loggedusers = users;
+		}
+		this_thread::sleep_for(chrono::seconds(1));
 	}
-	it = map.find(m_room.getRoomData().id);
-	if (it != map.end())
+}
+
+RequestResult RoomMemberRequestHandler::getRoomState(Request request, SOCKET clientSocket)
+{
+	if (getRoomStateFlag)
 	{
-		GetRoomStateResponse response{ 1, it->second.getRoomData().isActive, users, m_room.getRoomData().questionCount, m_room.getRoomData().timePerQuestion, m_room.getRoomData().maxPlayers };
-		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
-		RequestResult result{ buffer, this };
-		return result;
+		getRoomStateFlag = false;
+		thread t1(&RoomMemberRequestHandler::getRoomStateThread, this, request, clientSocket);
+		t1.detach();
 	}
 	else
 	{
-		GetRoomStateResponse response{ 0, m_room.getRoomData().isActive, users, m_room.getRoomData().questionCount, m_room.getRoomData().timePerQuestion, m_room.getRoomData().maxPlayers };
-		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
-		IRequestHandler* handler = new MenuRequestHandler(m_handlerFactory.createMenuRequestHandler(m_user));
-		RequestResult result{ buffer, handler };
-		return result;
+		getRoomStateFlag = true;
 	}
+	vector<uint8_t> v;
+	return RequestResult{ v, NULL };
 }
 
 void RoomMemberRequestHandler::logout()

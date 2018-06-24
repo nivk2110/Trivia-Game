@@ -37,6 +37,7 @@ namespace ClientGUI
             {
                 MessageBox.Show("Error : " + ex.Message);
                 this.Close();
+                System.Environment.Exit(1);
             }
         }
 
@@ -66,6 +67,7 @@ namespace ClientGUI
             {
                 MessageBox.Show("Error : couldn't find a config file");
                 this.Close();
+                System.Environment.Exit(1);
             }
 
             if (!_clientSocket.Connected)

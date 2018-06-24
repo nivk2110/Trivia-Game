@@ -17,14 +17,16 @@ private:
 	LoggedUser m_user;
 	RoomManager& m_roomManager;
 	RequestHandlerFactory& m_handlerFactory;
+	bool getRoomStateFlag;
 
 	RequestResult closeRoom(Request);
 	RequestResult startGame(Request);
-	RequestResult getRoomState(Request);
+	RequestResult getRoomState(Request, SOCKET);
 
 public:
 	RoomAdminRequestHandler(Room room, LoggedUser user, RoomManager& manager, RequestHandlerFactory& factory);
 	bool isRequestRelevant(Request);
 	RequestResult handleRequest(Request, SOCKET);
+	void getRoomStateThread(Request request, SOCKET clientSocket);
 	void logout();
 };

@@ -39,3 +39,11 @@ CreateRoomRequest JsonRequestPacketDeserializer::deserializeCreateRoomRequest(ve
 	CreateRoomRequest request = j;
 	return request;
 }
+
+SubmitAnswerRequest JsonRequestPacketDeserializer::deserializeSubmitAnswerRequest(vector<uint8_t> buffer)
+{
+	string str(buffer.begin() + 5, buffer.end());
+	json j = json::parse(str);
+	SubmitAnswerRequest request = j;
+	return request;
+}

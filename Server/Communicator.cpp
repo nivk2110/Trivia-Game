@@ -95,7 +95,8 @@ void Communicator::handleRequests(SOCKET clientSocket)
 			buff += lengthStr;
 			buff += dataStr;
 
-			cout << "Request: " << buff << endl;
+			cout << (int)buff[0] << endl;
+			cout << "(" << clientSocket << ") Request: " << buff << endl;
 
 			std::vector<uint8_t> buffer(buff.begin(), buff.end());
 
@@ -106,12 +107,18 @@ void Communicator::handleRequests(SOCKET clientSocket)
 			
 			if (m_clients[clientSocket]->isRequestRelevant(req))
 			{
-				RequestResult result(m_clients[clientSocket]->handleRequest(req));
-				m_clients[clientSocket] = result.newHandler;
-				vector<uint8_t> message = result.response;
-				string mess(message.begin(), message.end());
-				cout << "Response: " << mess << endl;
-				send(clientSocket, mess.c_str(), mess.size(), 0);
+				RequestResult result(m_clients[clientSocket]->handleRequest(req, clientSocket));
+				if (result.newHandler != NULL)
+				{
+					m_clients[clientSocket] = result.newHandler;
+					if (!(result.response.empty()))
+					{
+						vector<uint8_t> message = result.response;
+						string mess(message.begin(), message.end());
+						cout << "(" << clientSocket << ") Response: " << mess << endl;
+						send(clientSocket, mess.c_str(), mess.size(), 0);
+					}
+ 				}
 			}
 			else
 			{
@@ -119,7 +126,7 @@ void Communicator::handleRequests(SOCKET clientSocket)
 				vector<uint8_t> message = JsonResponsePacketSerializer::serializeResponse(response);
 				
 				string mess(message.begin(), message.end());
-				cout << "Response: " << mess << endl;
+				cout << "(" << clientSocket << ") Response: " << mess << endl;
 				send(clientSocket, mess.c_str(), mess.size(), 0);
 			}
 		}
@@ -127,6 +134,10 @@ void Communicator::handleRequests(SOCKET clientSocket)
 	catch (const std::exception& e)
 	{
 		m_clients[clientSocket]->logout();
+		cout << m_clients[clientSocket] << " logged out" << endl;
+		map<SOCKET, IRequestHandler*>::iterator it;
+		it = m_clients.find(clientSocket);
+		m_clients.erase(it);
 		closesocket(clientSocket);
 	}
 }

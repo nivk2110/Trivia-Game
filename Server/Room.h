@@ -17,4 +17,5 @@ public:
 	void removeUser(LoggedUser);
 	vector<LoggedUser>& getAllUsers();
 	RoomData getRoomData() const;
+	void SetIsActive(bool isActive);
 };

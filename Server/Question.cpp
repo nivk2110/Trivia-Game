@@ -19,23 +19,13 @@ string Question::getCorrectAnswer() const
 	return m_possibleAnswers[0];
 }
 
-string* Question::getPossibleAnswers() const
-{
-	string* possibleAnswers = new string();
-	possibleAnswers[0] = m_possibleAnswers[1];
-	possibleAnswers[1] = m_possibleAnswers[2];
-	possibleAnswers[2] = m_possibleAnswers[3];
-
-	return possibleAnswers;
-}
-
-vector<string> Question::getAllPossibleAnswers() const
+vector<string> Question::getPossibleAnswers() const
 {
 	return m_possibleAnswers;
 }
 
 void Question::operator=(const Question& question)
 {
-	m_possibleAnswers = question.getAllPossibleAnswers();
+	m_possibleAnswers = question.getPossibleAnswers();
 	m_question = question.getQuestion();
 }

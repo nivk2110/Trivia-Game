@@ -38,3 +38,8 @@ RoomData Room::getRoomData() const
 {
 	return m_metadata;
 }
+
+void Room::SetIsActive(bool isActive)
+{
+	m_metadata.isActive = isActive;
+}

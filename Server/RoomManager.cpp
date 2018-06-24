@@ -38,12 +38,20 @@ bool RoomManager::createRoom(LoggedUser user, RoomData RD)
 	return true;
 }
 
-void RoomManager::deleteRoom(unsigned int ID)// unsigned int - roomID
+bool RoomManager::deleteRoom(unsigned int ID)// unsigned int - roomID
 {
 	map<unsigned int, Room>::iterator it;
-	
+
 	it = m_rooms.find(ID);
-	m_rooms.erase(it);
+	if (it != m_rooms.end())
+	{
+		m_rooms.erase(it);
+		return true;
+	}
+	else
+	{
+		return false;
+	}
 }
 
 map<unsigned int, Room>& RoomManager::getRoomMap()

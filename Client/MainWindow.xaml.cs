@@ -13,6 +13,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.Net.Sockets;
+using System.IO;
 
 namespace ClientGUI
 {
@@ -21,6 +22,10 @@ namespace ClientGUI
     /// </summary>
     public partial class MainWindow : Window
     {
+        public int port;
+        public string serverIp;
+        public const int SIGN_IN_CODE = 1;
+
         public TcpClient _clientSocket = new TcpClient();
         public void connectToServer()
         {
@@ -32,82 +37,48 @@ namespace ClientGUI
             {
                 MessageBox.Show("Error : " + ex.Message);
                 this.Close();
+                System.Environment.Exit(1);
             }
-        }
-       
-        public TcpClient getClientSoc()
-        {
-            return _clientSocket;
-        }
-        public void setSocket(TcpClient temp)
-        {
-            _clientSocket = temp;
         }
 
         public MainWindow()
         {
             InitializeComponent();
-            if (_clientSocket.Connected)
+            WindowStartupLocation = System.Windows.WindowStartupLocation.CenterScreen;
+
+            string configFile = @"config.txt";
+            if (File.Exists(configFile))
             {
-                label1.Content = "Client Socket Program - Server Connected ...";
+                string[] lines = System.IO.File.ReadAllLines(configFile);
+
+                string[] words = lines[0].Split('=');
+                if (words[0] == "server_ip")
+                    serverIp = words[1];
+                else if (words[0] == "port")
+                    port = Int32.Parse(words[1]);
+
+                words = lines[1].Split('=');
+                if (words[0] == "server_ip")
+                    serverIp = words[1];
+                else if (words[0] == "port")
+                    port = Int32.Parse(words[1]);
             }
             else
+            {
+                MessageBox.Show("Error : couldn't find a config file");
+                this.Close();
+                System.Environment.Exit(1);
+            }
+
+            if (!_clientSocket.Connected)
+            {
                 connectToServer();
-        }
-
-        private void SignInButtun(object sender, RoutedEventArgs e)
-        {
-            string userName = UserName.Text;
-            string password = Password.Text;
-            string likeJason = "{\"username\": \"" + userName + "\", \"password\": \"" + password + "\"}";
-            int code = 1;
-            int length = likeJason.Length;
-            string msg = "" + (char)code + (char)length + (char)0 + (char)0 + (char)0 + likeJason;
-
-            NetworkStream netStream = _clientSocket.GetStream();
-
-            if (netStream.CanWrite)
-            {
-                Byte[] sendBytes = Encoding.UTF8.GetBytes(msg);
-                netStream.Write(sendBytes, 0, sendBytes.Length);
             }
 
-            if (netStream.CanRead)
-            {
-                // Reads NetworkStream into a byte buffer.
-                byte[] bytes = new byte[_clientSocket.ReceiveBufferSize];
-
-                // Read can return anything from 0 to numBytesToRead. 
-                // This method blocks until at least one byte is read.
-                netStream.Read(bytes, 0, (int)_clientSocket.ReceiveBufferSize);
-
-                // Returns the data received from the host to the console.
-                string returndata = Encoding.UTF8.GetString(bytes);
-
-                if (returndata.Contains("\"status\":1"))
-                {
-                    MessageBox.Show("signIn succeeded!!");
-                    Menu m = new Menu(userName,_clientSocket);
-                    m.Show();
-                    this.Close();
-                }
-                if (returndata.Contains("\"status\":0"))
-                    MessageBox.Show("Username or password incorrect, try again.");
-                if (returndata.Contains("\"status\":2"))
-                    MessageBox.Show("User already logged in.");
-            }
-        }
-        private void SignupButtun(object sender, RoutedEventArgs e)
-        {
-            SignUp subWindow = new SignUp();
-            subWindow.Show();
+            LogIn mainWin = new LogIn(_clientSocket);
+            mainWin.Show();
             this.Close();
         }
-        private void ExitButtun(object sender, RoutedEventArgs e)
-        {
-            _clientSocket.Close();
-            this.Close();
-        } 
     }
    
 }

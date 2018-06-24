@@ -2,6 +2,7 @@
 
 MenuRequestHandler::MenuRequestHandler(LoggedUser user, RoomManager& manager, HighscoreTable& table, RequestHandlerFactory& factory) : m_user(user), m_roomManager(manager), m_highscoreTable(table), m_handlerFactory(factory)
 {
+	getRoomsFlag = true;
 }
 
 bool MenuRequestHandler::isRequestRelevant(Request req)
@@ -17,7 +18,7 @@ bool MenuRequestHandler::isRequestRelevant(Request req)
 	}
 }
 
-RequestResult MenuRequestHandler::handleRequest(Request request)
+RequestResult MenuRequestHandler::handleRequest(Request request, SOCKET clientSocket)
 {
 	switch (request.id)
 	{
@@ -25,7 +26,7 @@ RequestResult MenuRequestHandler::handleRequest(Request request)
 		return signout(request);
 		break;
 	case GET_ROOMS_CODE:
-		return getRooms(request);
+		return getRooms(request, clientSocket);
 		break;
 	case GET_PLAYERS_IN_ROOM_CODE:
 		return getPlayersInRoom(request);
@@ -91,7 +92,7 @@ RequestResult MenuRequestHandler::getPlayersInRoom(Request request)
 	}
 	GetPlayersInRoomResponse response { users };
 	vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
-	RequestResult result{ buffer, this };//temp
+	RequestResult result{ buffer, this };
 	return result;
 }
 
@@ -130,23 +131,79 @@ RequestResult MenuRequestHandler::joinRoom(Request request)
 	}
 }
 
-RequestResult MenuRequestHandler::getRooms(Request request)
+void MenuRequestHandler::getRoomsThread(Request request, SOCKET clientSocket)
 {
 	vector<RoomData> rooms;
-	std::map<unsigned int, Room>::iterator it;
-	std::map<unsigned int, Room> map(m_roomManager.getRoomMap());
-	for (it = map.begin(); it != map.end(); ++it)
+	while (!getRoomsFlag)
 	{
-		if (it->second.getRoomData().isActive == false)
+		vector<RoomData> currentRooms;
+		std::map<unsigned int, Room>::iterator it;
+		std::map<unsigned int, Room> map(m_roomManager.getRoomMap());
+		for (it = map.begin(); it != map.end(); ++it)
 		{
-			rooms.push_back(it->second.getRoomData());
+			if (it->second.getRoomData().isActive == false)
+			{
+				currentRooms.push_back(it->second.getRoomData());
+			}
 		}
-	}
 
-	GetRoomsResponse response{ 1, rooms };
-	vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
-	RequestResult result{ buffer, this };//temp
-	return result;
+		if (rooms.size() != currentRooms.size())
+		{
+			GetRoomsResponse response{ 1, currentRooms };
+			vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
+			string mess(buffer.begin(), buffer.end());
+			cout << "(" << clientSocket << ") Response: " << mess << endl;
+			send(clientSocket, mess.c_str(), mess.size(), 0);
+			rooms = currentRooms;
+		}
+		else
+		{
+			bool equal = true;
+			for (int i = 0; i < currentRooms.size(); i++)
+			{
+				string name = currentRooms[i].name;
+				bool found = false;
+				for (int j = 0; j < rooms.size(); j++)
+				{
+					if (rooms[j].name == name)
+					{
+						found = true;
+					}
+				}
+				if (!found)
+				{
+					equal = false;
+				}
+			}
+
+			if (!equal)
+			{
+				GetRoomsResponse response{ 1, currentRooms };
+				vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
+				string mess(buffer.begin(), buffer.end());
+				cout << "(" << clientSocket << ") Response: " << mess << endl;
+				send(clientSocket, mess.c_str(), mess.size(), 0);
+				rooms = currentRooms;
+			}
+		}
+		this_thread::sleep_for(chrono::seconds(1));
+	}
+}
+
+RequestResult MenuRequestHandler::getRooms(Request request, SOCKET clientSocket)
+{
+	if (getRoomsFlag)
+	{
+		getRoomsFlag = false;
+		thread t1(&MenuRequestHandler::getRoomsThread, this, request, clientSocket);
+		t1.detach();
+	}
+	else
+	{
+		getRoomsFlag = true;
+	}
+	vector<uint8_t> v;
+	return RequestResult{v, NULL};
 }
 
 RequestResult MenuRequestHandler::getHighscores(Request)
@@ -186,25 +243,5 @@ RequestResult MenuRequestHandler::signout(Request request)
 
 void MenuRequestHandler::logout()
 {
-	std::map<unsigned int, Room>::iterator it;
-	std::map<unsigned int, Room> map(m_roomManager.getRoomMap());
-	int roomId = 0;
-	bool found = false;
-	for (it = map.begin(); it != map.end(); ++it)
-	{
-		std::vector<LoggedUser> v(it->second.getAllUsers());
-		for (std::vector<LoggedUser>::iterator it2 = v.begin(); it2 != v.end(); ++it2)
-		{
-			if (it2->getUsername() == m_user.getUsername())
-			{
-				roomId = it->first;
-				found = true;
-			}
-		}
-	}
-	if (found)
-	{
-		m_roomManager.getRoomMap()[roomId].removeUser(m_user.getUsername());
-	}
 	m_handlerFactory.GetLoginManager().logout(m_user.getUsername());
 }

@@ -6,7 +6,6 @@ LoginManager::LoginManager(IDatabase& db) : m_database(db)
 
 bool LoginManager::signup(string username, string password, string email)
 {
-	m_loggedUsers.push_back(LoggedUser(username));
 	if (!m_database.doesUsernameExist(username))
 	{
 		m_database.addUser(username, password, email);//add the user to the database

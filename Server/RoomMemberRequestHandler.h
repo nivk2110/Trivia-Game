@@ -1,5 +1,8 @@
 #pragma once
 
+#include <WinSock2.h>
+#include <Windows.h>
+#include <exception>
 #include "RequestResult.h"
 #include "RequestHandlerFactory.h"
 #include "HighscoreTable.h"
@@ -14,12 +17,16 @@ private:
 	LoggedUser m_user;
 	RoomManager& m_roomManager;
 	RequestHandlerFactory& m_handlerFactory;
+	bool getRoomStateFlag;
+	bool roomClosed;
 
 	RequestResult leaveRoom(Request);
-	RequestResult getRoomState(Request);
+	RequestResult getRoomState(Request, SOCKET);
 
 public:
 	RoomMemberRequestHandler(Room room, LoggedUser user, RoomManager& manager, RequestHandlerFactory& factory);
 	bool isRequestRelevant(Request);
-	RequestResult handleRequest(Request);
+	RequestResult handleRequest(Request, SOCKET);
+	void getRoomStateThread(Request request, SOCKET clientSocket);
+	void logout();
 };

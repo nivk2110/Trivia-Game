@@ -1,5 +1,8 @@
 #pragma once
 
+#include <WinSock2.h>
+#include <Windows.h>
+#include <exception>
 #include "RequestResult.h"
 #include "RequestHandlerFactory.h"
 #include "MenuRequestHandler.h"
@@ -19,5 +22,5 @@ private:
 public:
 	LoginRequestHandler(LoginManager& manager, RequestHandlerFactory& factory);
 	bool isRequestRelevant(Request req);
-	RequestResult handleRequest(Request);
+	RequestResult handleRequest(Request, SOCKET);
 };

@@ -23,12 +23,14 @@ using namespace std;
 #define ERROR_CODE 0
 #define LOGIN_CODE 1
 #define SIGNUP_CODE 2
+
 #define LOGOUT_CODE 3
 #define GET_ROOMS_CODE 4
 #define GET_PLAYERS_IN_ROOM_CODE 5
 #define JOIN_ROOM_CODE 6
 #define CREATE_ROOM_CODE 7
 #define GET_HIGHSCORE_CODE 8
+
 #define CLOSE_ROOM_CODE 9
 #define START_GAME_CODE 10
 #define GET_ROOM_STATE_CODE 11

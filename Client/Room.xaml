@@ -9,7 +9,7 @@
         Title="Room" Height="700" Width="800">
     <Grid Background="LightSkyBlue" Name="grid">
         <Label Name="UserName" Content="Hello " FontWeight="Bold" FontSize = "40" HorizontalAlignment="Center" />
-        <TextBox Name="BoxData" Height="350" Width="600"  Margin="0,0,0,0" />
+        <TextBox Name="BoxData" Height="350" Width="600"  Margin="0,0,0,0" IsReadOnly="True"/>
         <Label FontSize = "30" HorizontalAlignment="Center" Margin="0,100,0,0">
             <TextBlock Name="Connected" TextDecorations="Underline" Text ="You are connected to room: "/>
         </Label>  

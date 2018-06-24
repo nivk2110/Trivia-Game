@@ -18,6 +18,7 @@ private:
 	RoomManager& m_roomManager;
 	RequestHandlerFactory& m_handlerFactory;
 	bool getRoomStateFlag;
+	bool roomClosed;
 
 	RequestResult leaveRoom(Request);
 	RequestResult getRoomState(Request, SOCKET);

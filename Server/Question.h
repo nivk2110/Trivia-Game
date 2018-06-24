@@ -16,8 +16,7 @@ public:
 
 	string getQuestion() const;
 	string getCorrectAnswer() const;
-	string* getPossibleAnswers() const;
-	vector<string> getAllPossibleAnswers() const;
+	vector<string> getPossibleAnswers() const;
 
 	bool operator==(const Question& other)
 	{

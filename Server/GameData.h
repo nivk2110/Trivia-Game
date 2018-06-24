@@ -1,9 +1,7 @@
 #pragma once
 
-
-class GameData
+struct GameData
 {
-public:
 	Question currentQuestion;
 	unsigned int correctAnswerCount;
 	unsigned int wrongAnswerCount;

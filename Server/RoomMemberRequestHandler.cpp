@@ -3,6 +3,7 @@
 RoomMemberRequestHandler::RoomMemberRequestHandler(Room room, LoggedUser user, RoomManager& manager, RequestHandlerFactory& factory) : m_room(room), m_user(user), m_roomManager(manager), m_handlerFactory(factory)
 {
 	getRoomStateFlag = true;
+	roomClosed = false;
 }
 
 bool RoomMemberRequestHandler::isRequestRelevant(Request request)
@@ -93,24 +94,34 @@ void RoomMemberRequestHandler::getRoomStateThread(Request request, SOCKET client
 			}
 		}
 		it = map.find(m_room.getRoomData().id);
-
-		if (it == map.end())
+		if (!roomClosed)
 		{
-			GetRoomStateResponse response{ 0, m_room.getRoomData().isActive, users, m_room.getRoomData().questionCount, m_room.getRoomData().timePerQuestion, m_room.getRoomData().maxPlayers };
-			vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
-			string mess(buffer.begin(), buffer.end());
-			cout << "(" << clientSocket << ") Response: " << mess << endl;
-			send(clientSocket, mess.c_str(), mess.size(), 0);
-			getRoomStateFlag = true;
-		}
-		else if (Loggedusers != users)
-		{
-			GetRoomStateResponse response{ 1, it->second.getRoomData().isActive, users, m_room.getRoomData().questionCount, m_room.getRoomData().timePerQuestion, m_room.getRoomData().maxPlayers };
-			vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
-			string mess(buffer.begin(), buffer.end());
-			cout << "(" << clientSocket << ") Response: " << mess << endl;
-			send(clientSocket, mess.c_str(), mess.size(), 0);
-			Loggedusers = users;
+			if (it == map.end())
+			{
+				roomClosed = true;
+				GetRoomStateResponse response{ 0, m_room.getRoomData().isActive, users, m_room.getRoomData().questionCount, m_room.getRoomData().timePerQuestion, m_room.getRoomData().maxPlayers };
+				vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
+				string mess(buffer.begin(), buffer.end());
+				cout << "(" << clientSocket << ") Response: " << mess << endl;
+				send(clientSocket, mess.c_str(), mess.size(), 0);
+			}
+			else if (Loggedusers != users)
+			{
+				GetRoomStateResponse response{ 1, it->second.getRoomData().isActive, users, m_room.getRoomData().questionCount, m_room.getRoomData().timePerQuestion, m_room.getRoomData().maxPlayers };
+				vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
+				string mess(buffer.begin(), buffer.end());
+				cout << "(" << clientSocket << ") Response: " << mess << endl;
+				send(clientSocket, mess.c_str(), mess.size(), 0);
+				Loggedusers = users;
+			}
+			else if (it->second.getRoomData().isActive == true)
+			{
+				GetRoomStateResponse response{ 1, it->second.getRoomData().isActive, users, m_room.getRoomData().questionCount, m_room.getRoomData().timePerQuestion, m_room.getRoomData().maxPlayers };
+				vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
+				string mess(buffer.begin(), buffer.end());
+				cout << "(" << clientSocket << ") Response: " << mess << endl;
+				send(clientSocket, mess.c_str(), mess.size(), 0);
+			}
 		}
 		this_thread::sleep_for(chrono::seconds(1));
 	}
@@ -129,6 +140,11 @@ RequestResult RoomMemberRequestHandler::getRoomState(Request request, SOCKET cli
 		getRoomStateFlag = true;
 	}
 	vector<uint8_t> v;
+	if (roomClosed)
+	{
+		IRequestHandler* handler = new MenuRequestHandler(m_handlerFactory.createMenuRequestHandler(m_user));
+		return RequestResult{ v, handler };
+	}
 	return RequestResult{ v, NULL };
 }
 

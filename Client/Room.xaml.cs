@@ -91,14 +91,24 @@ namespace ClientGUI
                         {
                             if (returndata.Split(':')[0].Split('"')[1] == "answerTimeout")
                             {
-                                hasGameBegun = returndata.Split(':')[2].Split(',')[0];
                                 _status = returndata.Split(':')[6].Split('}')[0];
+                                string answerTimeout = returndata.Split(':')[1].Split(',')[0];
+                                hasGameBegun = returndata.Split(':')[2].Split(',')[0];
                                 players = returndata.Split(':')[4];
+                                string questionCount = returndata.Split(':')[5].Split(',')[0];
+                                string maxPlayers = returndata.Split(':')[3].Split(',')[0];
+
 
                                 if (hasGameBegun == "false")
                                     _hasGameBegun = false;
                                 if (hasGameBegun == "true")
                                     _hasGameBegun = true;
+                                this.Dispatcher.Invoke(() =>
+                                {
+                                    RoomQuestion.Content = "Number of question: " + questionCount;
+                                    RoomTime.Content = "Time per question: " + answerTimeout;
+                                    RoomMaxPlayer.Content = "Max number players: " + maxPlayers;
+                                });
 
                                 string[] names = players.Split('[')[1].Split(']')[0].Split(',');
                                 List<string> items = new List<string>();
@@ -121,15 +131,18 @@ namespace ClientGUI
                 }
             }
 
-            code = GET_ROOM_DATA_CODE;
-            msg = "" + (char)code + (char)0 + (char)0 + (char)0 + (char)0;
-
-            netStream = _clientSocket.GetStream();
-
-            if (netStream.CanWrite)
+            if (!_hasExitRoom)
             {
-                Byte[] sendBytes = Encoding.UTF8.GetBytes(msg);
-                netStream.Write(sendBytes, 0, sendBytes.Length);
+                code = GET_ROOM_DATA_CODE;
+                msg = "" + (char)code + (char)0 + (char)0 + (char)0 + (char)0;
+
+                netStream = _clientSocket.GetStream();
+
+                if (netStream.CanWrite)
+                {
+                    Byte[] sendBytes = Encoding.UTF8.GetBytes(msg);
+                    netStream.Write(sendBytes, 0, sendBytes.Length);
+                }
             }
         }
 
@@ -137,17 +150,6 @@ namespace ClientGUI
         {
             if (e.Cancelled)
             {
-                int code = GET_ROOM_DATA_CODE;
-                string msg = "" + (char)code + (char)0 + (char)0 + (char)0 + (char)0;
-
-                NetworkStream netStream = _clientSocket.GetStream();
-
-                if (netStream.CanWrite)
-                {
-                    Byte[] sendBytes = Encoding.UTF8.GetBytes(msg);
-                    netStream.Write(sendBytes, 0, sendBytes.Length);
-                }
-
                 if (_isManager)
                 {
                     Menu m = new Menu(_username, _clientSocket);
@@ -186,7 +188,10 @@ namespace ClientGUI
             }
             else
             {
-                MessageBox.Show("Game Start");
+                //MessageBox.Show("Game Start");
+                Menu m = new Menu(_username, _clientSocket);
+                m.Show();
+                this.Close();
             }
         }
 
@@ -244,6 +249,11 @@ namespace ClientGUI
         
         private void RoomCancelledClick(object sender, RoutedEventArgs e)
         {
+            List<string> items = new List<string>();
+            this.Dispatcher.Invoke(() =>
+            {
+                UserList.ItemsSource = items;
+            });
             Menu m = new Menu(_username, _clientSocket);
             m.Show();
             this.Close();
@@ -251,7 +261,18 @@ namespace ClientGUI
 
         private void LeaveRoomButton(object sender, RoutedEventArgs e)
         {
-            int code = 0;
+            int code = GET_ROOM_DATA_CODE;
+            string msg = "" + (char)code + (char)0 + (char)0 + (char)0 + (char)0;
+
+            NetworkStream netStream = _clientSocket.GetStream();
+
+            if (netStream.CanWrite)
+            {
+                Byte[] sendBytes = Encoding.UTF8.GetBytes(msg);
+                netStream.Write(sendBytes, 0, sendBytes.Length);
+            }
+
+            code = 0;
             _hasExitRoom = true;
             if (_isManager)
             {
@@ -263,15 +284,20 @@ namespace ClientGUI
             }
 
 
-            string msg = "" + (char)code + (char)0 + (char)0 + (char)0 + (char)0;
+            msg = "" + (char)code + (char)0 + (char)0 + (char)0 + (char)0;
             
-            NetworkStream netStream = _clientSocket.GetStream();
+            netStream = _clientSocket.GetStream();
             
             if (netStream.CanWrite)
             {
                 Byte[] sendBytes = Encoding.UTF8.GetBytes(msg);
                 netStream.Write(sendBytes, 0, sendBytes.Length);
             }
+            List<string> items = new List<string>();
+            this.Dispatcher.Invoke(() =>
+            {
+                UserList.ItemsSource = items;
+            });
         }
     }
 }

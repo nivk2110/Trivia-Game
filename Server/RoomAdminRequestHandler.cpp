@@ -115,13 +115,20 @@ void RoomAdminRequestHandler::getRoomStateThread(Request request, SOCKET clientS
 			send(clientSocket, mess.c_str(), mess.size(), 0);
 			Loggedusers = users;
 		}
+		else if (it->second.getRoomData().isActive == true)
+		{
+			GetRoomStateResponse response{ 1, it->second.getRoomData().isActive, users, m_room.getRoomData().questionCount, m_room.getRoomData().timePerQuestion, m_room.getRoomData().maxPlayers };
+			vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
+			string mess(buffer.begin(), buffer.end());
+			cout << "(" << clientSocket << ") Response: " << mess << endl;
+			send(clientSocket, mess.c_str(), mess.size(), 0);
+		}
 		this_thread::sleep_for(chrono::seconds(1));
 	}
 }
 
 RequestResult RoomAdminRequestHandler::getRoomState(Request request, SOCKET clientSocket)
 {
-	cout << clientSocket << " " << getRoomStateFlag << endl;
 	if (getRoomStateFlag)
 	{
 		getRoomStateFlag = false;

@@ -79,10 +79,12 @@ namespace ClientGUI
                 string returndata = Encoding.UTF8.GetString(bytes);
 
                 if (returndata.Contains("{\"status\":1}"))
+                {
                     MessageBox.Show("Signup succeeded!!");
                     LogIn mainWin = new LogIn(_clientSocket);
                     mainWin.Show();
                     this.Close();
+                }
                 if (returndata.Contains("{\"status\":0}"))
                     MessageBox.Show("Username already exists, try again.");
             }

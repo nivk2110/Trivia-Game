@@ -2,9 +2,10 @@
 
 #include "LoginManager.h"
 #include "RoomManager.h"
+#include "GameManager.h"
 #include "HighscoreTable.h"
-//#include "GameRequestHandler.h"
 
+class GameRequestHandler;
 class LoginRequestHandler;
 class MenuRequestHandler;
 class RoomMemberRequestHandler;
@@ -16,15 +17,15 @@ private:
 	LoginManager& m_loginManager;
 	RoomManager& m_roomManager;
 	HighscoreTable& m_highscoreTable;
-	//GameManager& m_gameManager;
+	GameManager& m_gameManager;
 
 public:
-	RequestHandlerFactory(LoginManager& loginManager, RoomManager& roomManager, HighscoreTable& table);
+	RequestHandlerFactory(LoginManager& loginManager, RoomManager& roomManager, HighscoreTable& table, GameManager& gameManager);
 	LoginRequestHandler createLoginRequestHandler();
 	MenuRequestHandler createMenuRequestHandler(LoggedUser user);
 	RoomAdminRequestHandler createRoomAdminRequestHandler(LoggedUser user, Room room);
 	RoomMemberRequestHandler createRoomMemberRequestHandler(LoggedUser user, Room room);
-	//GameRequestHandler createGameRequestHandler();
+	GameRequestHandler createGameRequestHandler(LoggedUser user, Room room);
 
 	LoginManager& GetLoginManager() const;
 

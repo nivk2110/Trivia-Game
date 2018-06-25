@@ -10,8 +10,9 @@ int main()
 	IDatabase* db = new SqliteDatabase();
 	LoginManager* loginManager = new LoginManager(*db);
 	RoomManager* roomManager = new RoomManager();
+	GameManager* gameManager = new GameManager(*db);
 	HighscoreTable table(*db);
-	RequestHandlerFactory factory(*loginManager, *roomManager, table);
+	RequestHandlerFactory factory(*loginManager, *roomManager, table, *gameManager);
 	Communicator communicator(factory);
 	Server server(*db, communicator, factory);
 	server.run();

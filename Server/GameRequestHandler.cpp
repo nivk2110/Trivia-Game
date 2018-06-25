@@ -1,6 +1,6 @@
 #include "GameRequestHandler.h"
 
-GameRequestHandler::GameRequestHandler(Game game, LoggedUser user, GameManager& manager, RequestHandlerFactory& factory) : m_game(game), m_user(user), m_gameManager(manager), m_handlerFactory(factory)
+GameRequestHandler::GameRequestHandler(Game& game, LoggedUser user, GameManager& manager, RequestHandlerFactory& factory) : m_game(game), m_user(user), m_gameManager(manager), m_handlerFactory(factory)
 {
 
 }
@@ -18,37 +18,105 @@ bool GameRequestHandler::isRequestRelevant(Request req)
 	}
 }
 
-RequestResult GameRequestHandler::handleRequest(Request request)
+RequestResult GameRequestHandler::handleRequest(Request request, SOCKET)
 {
-	//switch (request.id)
-	//{
-	//case LOGOUT_CODE:
-	//	return signout(request);
-	//	break;
-	//case GET_ROOMS_CODE:
-	//	return getRooms(request, clientSocket);
-	//	break;
-	//case GET_PLAYERS_IN_ROOM_CODE:
-	//	return getPlayersInRoom(request);
-	//	break;
-	//case JOIN_ROOM_CODE:
-	//	return joinRoom(request);
-	//	break;
-	//case CREATE_ROOM_CODE:
-	//	return createRoom(request);
-	//	break;
-	//case GET_HIGHSCORE_CODE:
-	//	return getHighscores(request);
-	//	break;
-	//default:
-	//	ErrorResponse response{ "Code doesnt exist" };
-	//	vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
-	//	RequestResult result{ buffer, this };
-	//	return result;
-	//	break;
-	//}
-	ErrorResponse response{ "Code doesnt exist" };
+	switch (request.id)
+	{
+	case GET_QUESTION_CODE:
+		return getQuestion(request);
+		break;
+	case SUBMIT_ANSWER_CODE:
+		return submitAnswer(request);
+		break;
+	case GET_GAME_RESULTS_CODE:
+		return getGameResults(request);
+		break;
+	case LEAVE_GAME_CODE:
+		return leaveGame(request);
+		break;
+	default:
+		ErrorResponse response{ "Code doesnt exist" };
+		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
+		RequestResult result{ buffer, this };
+		return result;
+		break;
+	}
+}
+
+RequestResult GameRequestHandler::getQuestion(Request request)
+{
+	Question q(m_game.getQuestionForUser(m_user));
+	GetQuestionResponse response;
+	if (m_game.getNumOfQuestion() < m_game.getQuestions().size())
+	{
+		response = { 1, q.getQuestion(), q.getPossibleAnswers() };
+	}
+	else
+	{
+		response = { 0, q.getQuestion(), q.getPossibleAnswers() };
+	}
+
 	vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
 	RequestResult result{ buffer, this };
+	return result;
+}
+
+RequestResult GameRequestHandler::submitAnswer(Request request)
+{
+	SubmitAnswerRequest req(JsonRequestPacketDeserializer::deserializeSubmitAnswerRequest(request.buffer));
+	m_game.submitAnswer(m_user, req.answeredCorrect, req.answerTime);
+	SubmitAnswerResponse response{ 1 };
+	vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
+	RequestResult result{ buffer, this };
+	return result;
+}
+
+RequestResult GameRequestHandler::getGameResults(Request request)
+{
+	map<LoggedUser, GameData>::iterator position = m_game.getPlayers().find(m_user);
+	position->second.finishedGame = true;
+	position->second.averageAnswerTime /= m_game.getNumOfQuestion();
+
+	bool allFinished = true;
+	map<LoggedUser, GameData> m(m_game.getPlayers());
+	for (map<LoggedUser, GameData>::const_iterator it = m.begin(); it != m.end(); ++it)
+	{
+		if (!(it->second.finishedGame))
+		{
+			allFinished = false;
+		}
+	}
+	while (!allFinished)
+	{
+		bool allFinished = true;
+		for (map<LoggedUser, GameData>::const_iterator it = m.begin(); it != m.end(); ++it)
+		{
+			if (!(it->second.finishedGame))
+			{
+				allFinished = false;
+			}
+		}
+	}
+	vector<PlayerResults> results;
+	for (map<LoggedUser, GameData>::const_iterator it = m.begin(); it != m.end(); ++it)
+	{
+		PlayerResults r{ it->first.getUsername(), it->second.correctAnswerCount, it->second.wrongAnswerCount, it->second.averageAnswerTime };
+		results.push_back(r);
+	}
+	m_gameManager.deleteGame(m_game);
+
+	GetGameResultsResponse response{ 1, results };
+	vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
+	IRequestHandler* handler = new MenuRequestHandler(m_handlerFactory.createMenuRequestHandler(m_user));
+	RequestResult result{ buffer, handler };
+	return result;
+}
+
+RequestResult GameRequestHandler::leaveGame(Request request)
+{
+	m_game.removePlayer(m_user);
+	vector<uint8_t> v;
+	IRequestHandler* handler = new MenuRequestHandler(m_handlerFactory.createMenuRequestHandler(m_user));
+	RequestResult result{ v, handler };
 	return result;
 }

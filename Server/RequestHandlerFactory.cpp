@@ -2,8 +2,9 @@
 #include "MenuRequestHandler.h"
 #include "RoomMemberRequestHandler.h"
 #include "RoomAdminRequestHandler.h"
+#include "GameRequestHandler.h"
 
-RequestHandlerFactory::RequestHandlerFactory(LoginManager& loginManager, RoomManager& roomManager, HighscoreTable& table) : m_loginManager(loginManager), m_roomManager(roomManager), m_highscoreTable(table)
+RequestHandlerFactory::RequestHandlerFactory(LoginManager& loginManager, RoomManager& roomManager, HighscoreTable& table, GameManager& gameManager) : m_loginManager(loginManager), m_roomManager(roomManager), m_highscoreTable(table), m_gameManager(gameManager)
 {
 }
 
@@ -35,4 +36,10 @@ RoomAdminRequestHandler RequestHandlerFactory::createRoomAdminRequestHandler(Log
 RoomMemberRequestHandler RequestHandlerFactory::createRoomMemberRequestHandler(LoggedUser user, Room room)
 {
 	return RoomMemberRequestHandler(room, user, m_roomManager, *this);
+}
+
+GameRequestHandler RequestHandlerFactory::createGameRequestHandler(LoggedUser user, Room room)
+{
+	Game& g(m_gameManager.createGame(room));
+	return GameRequestHandler(g, user, m_gameManager, *this);
 }

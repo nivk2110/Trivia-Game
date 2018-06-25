@@ -72,7 +72,8 @@ RequestResult RoomAdminRequestHandler::startGame(Request request)
 	}
 	StartGameResponse response{ 1 };
 	vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
-	RequestResult result{ buffer, this };//temp - other page
+	IRequestHandler* handler = new GameRequestHandler(m_handlerFactory.createGameRequestHandler(m_user, m_room));
+	RequestResult result{ buffer, handler };
 	return result;
 }
 

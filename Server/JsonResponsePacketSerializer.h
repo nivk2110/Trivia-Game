@@ -42,6 +42,7 @@ using namespace std;
 #define GET_QUESTION_CODE 13
 #define SUBMIT_ANSWER_CODE 14
 #define GET_GAME_RESULTS_CODE 15
+#define LEAVE_GAME_CODE 16
 
 class JsonResponsePacketSerializer
 {

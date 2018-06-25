@@ -27,11 +27,11 @@ namespace ClientGUI
         public const int SIGN_IN_CODE = 1;
 
         public TcpClient _clientSocket = new TcpClient();
-        public void connectToServer()
+        public void connectToServer(string serverIp, int port)
         {
             try
             {
-                _clientSocket.Connect("127.0.0.1", 5555);
+                _clientSocket.Connect(serverIp, port);
             }
             catch (Exception ex)
             {
@@ -72,7 +72,7 @@ namespace ClientGUI
 
             if (!_clientSocket.Connected)
             {
-                connectToServer();
+                connectToServer(serverIp, port);
             }
 
             LogIn mainWin = new LogIn(_clientSocket);

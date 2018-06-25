@@ -11,12 +11,10 @@ public:
 	void createTables();
 
 	void addUser(string username, string password, string email);
-	void addGame(string status, string start_time, string end_time);
 	void addQuestion(string question, string correct_ans, string ans2, string ans3, string ans4);
-	void addScore(int gameID, int questionID, string username, int playerAnswer, int answersIsCorrecr, int answerTime);
+	void addScore(int numOfGames, string username, int rightAnswers, int wrongAnswers, double avgTimeForQuestion);
 
 	void removeUser(string username);
-	void removeGame(string status);
 	void removeQuestion(string question);
 	void removeScore(string username);
 
@@ -28,4 +26,5 @@ public:
 	bool doesUsernameExist(string);
 	bool doesUsernameAndPasswordExist(string, string);
 	LoggedUser findUser(string, string);
+	PlayerScore getScoreByUsername(string);
 };

@@ -9,15 +9,17 @@ using nlohmann::json;
 
 struct SubmitAnswerRequest
 {
-	unsigned int answerId;
+	bool answeredCorrect;
+	double answerTime;
 };
 
 inline void to_json(json& j, const SubmitAnswerRequest& p)
 {
-	j = json{ { "answerId", p.answerId } };
+	j = json{ { "answeredCorrect", p.answeredCorrect },{ "answerTime", p.answerTime } };
 }
 
 inline void from_json(const json& j, SubmitAnswerRequest& p)
 {
-	p.answerId = j.at("answerId").get<unsigned int>();
+	p.answeredCorrect = j.at("answeredCorrect").get<bool>();
+	p.answerTime = j.at("answerTime").get<double>();
 }

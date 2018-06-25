@@ -4,6 +4,7 @@ RoomMemberRequestHandler::RoomMemberRequestHandler(Room room, LoggedUser user, R
 {
 	getRoomStateFlag = true;
 	roomClosed = false;
+	gameStarted = false;
 }
 
 bool RoomMemberRequestHandler::isRequestRelevant(Request request)
@@ -94,7 +95,7 @@ void RoomMemberRequestHandler::getRoomStateThread(Request request, SOCKET client
 			}
 		}
 		it = map.find(m_room.getRoomData().id);
-		if (!roomClosed)
+		if (!roomClosed && !gameStarted)
 		{
 			if (it == map.end())
 			{
@@ -116,6 +117,7 @@ void RoomMemberRequestHandler::getRoomStateThread(Request request, SOCKET client
 			}
 			else if (it->second.getRoomData().isActive == true)
 			{
+				gameStarted = true;
 				GetRoomStateResponse response{ 1, it->second.getRoomData().isActive, users, m_room.getRoomData().questionCount, m_room.getRoomData().timePerQuestion, m_room.getRoomData().maxPlayers };
 				vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
 				string mess(buffer.begin(), buffer.end());
@@ -144,6 +146,12 @@ RequestResult RoomMemberRequestHandler::getRoomState(Request request, SOCKET cli
 	{
 		IRequestHandler* handler = new MenuRequestHandler(m_handlerFactory.createMenuRequestHandler(m_user));
 		return RequestResult{ v, handler };
+	}
+	else if (gameStarted)
+	{
+		IRequestHandler* handler = new GameRequestHandler(m_handlerFactory.createGameRequestHandler(m_user, m_room));
+		RequestResult result{ v, handler };
+		return result;
 	}
 	return RequestResult{ v, NULL };
 }

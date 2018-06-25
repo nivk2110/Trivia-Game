@@ -58,30 +58,30 @@ int deleteQuestion(void *data, int argc, char **argv, char **azColName)
 
 int deleteScore(void *data, int argc, char **argv, char **azColName)
 {
-	int gameID;
-	int questionID;
+	int scoreID;
 	string username;
-	int playerAnswer;
-	int answersIsCorrecr;
-	int answerTime;
+	int numOfGames;
+	int rightAnswers;
+	int wrongAnswers;
+	double avgTimeForQuestion;
 
 	for (int i = 0; i < argc; i++)
 	{
-		if ("gameID" == azColName[i])
-			gameID = int(argv[i]);
-		if ("questionID" == azColName[i])
-			questionID = int(argv[i]);
+		if ("scoreID" == azColName[i])
+			scoreID = int(argv[i]);
+		if ("numOfGames" == azColName[i])
+			numOfGames = int(argv[i]);
 		if ("username" == azColName[i])
 			username = argv[i];
-		if ("playerAnswer" == azColName[i])
-			playerAnswer = int(argv[i]);
-		if ("answersIsCorrecr" == azColName[i])
-			answersIsCorrecr = int(argv[i]);
-		if ("answerTime" == azColName[i])
-			answerTime = int(argv[i]);
+		if ("rightAnswers" == azColName[i])
+			rightAnswers = int(argv[i]);
+		if ("wrongAnswers" == azColName[i])
+			wrongAnswers = int(argv[i]);
+		if ("avgTimeForQuestion" == azColName[i])
+			avgTimeForQuestion = atof(argv[i]);
 	}
 
-	PlayerScore p(gameID, questionID, username, playerAnswer, answersIsCorrecr, answerTime);
+	PlayerScore p(scoreID, numOfGames, username, rightAnswers, wrongAnswers, avgTimeForQuestion);
 	((list<PlayerScore>*)data)->remove(p);
 	return 0;
 }
@@ -134,60 +134,60 @@ int fillQuestions(void *data, int argc, char **argv, char **azColName)
 }
 int fillScores(void *data, int argc, char **argv, char **azColName)
 {
-	int gameID;
-	int questionID;
+	int scoreID;
 	string username;
-	int playerAnswer;
-	int answersIsCorrecr;
-	int answerTime;
+	int numOfGames;
+	int rightAnswers;
+	int wrongAnswers;
+	double avgTimeForQuestion;
 
 	for (int i = 0; i < argc; i++)
 	{
-		if ("gameID" == azColName[i])
-			gameID = int(argv[i]);
-		if ("questionID" == azColName[i])
-			questionID = int(argv[i]);
+		if ("scoreID" == azColName[i])
+			scoreID = int(argv[i]);
+		if ("numOfGames" == azColName[i])
+			numOfGames = int(argv[i]);
 		if ("username" == azColName[i])
 			username = argv[i];
-		if ("playerAnswer" == azColName[i])
-			playerAnswer = int(argv[i]);
-		if ("answersIsCorrecr" == azColName[i])
-			answersIsCorrecr = int(argv[i]);
-		if ("answerTime" == azColName[i])
-			answerTime = int(argv[i]);
+		if ("rightAnswers" == azColName[i])
+			rightAnswers = int(argv[i]);
+		if ("wrongAnswers" == azColName[i])
+			wrongAnswers = int(argv[i]);
+		if ("avgTimeForQuestion" == azColName[i])
+			avgTimeForQuestion = atof(argv[i]);
 	}
 
-	PlayerScore p(gameID, questionID, username, playerAnswer, answersIsCorrecr, answerTime);
+	PlayerScore p(scoreID, numOfGames, username, rightAnswers, wrongAnswers, avgTimeForQuestion);
 	((list<PlayerScore>*)data)->push_back(p);
 	return 0;
 }
 
 int updateScore(void *data, int argc, char **argv, char **azColName)
 {
-	int gameID;
-	int questionID;
+	int scoreID;
 	string username;
-	int playerAnswer;
-	int answersIsCorrecr;
-	int answerTime;
+	int numOfGames;
+	int rightAnswers;
+	int wrongAnswers;
+	double avgTimeForQuestion;
 
 	for (int i = 0; i < argc; i++)
 	{
-		if ("gameID" == azColName[i])
-			gameID = int(argv[i]);
-		if ("questionID" == azColName[i])
-			questionID = int(argv[i]);
+		if ("scoreID" == azColName[i])
+			scoreID = int(argv[i]);
+		if ("numOfGames" == azColName[i])
+			numOfGames = int(argv[i]);
 		if ("username" == azColName[i])
 			username = argv[i];
-		if ("playerAnswer" == azColName[i])
-			playerAnswer = int(argv[i]);
-		if ("answersIsCorrecr" == azColName[i])
-			answersIsCorrecr = int(argv[i]);
-		if ("answerTime" == azColName[i])
-			answerTime = int(argv[i]);
+		if ("rightAnswers" == azColName[i])
+			rightAnswers = int(argv[i]);
+		if ("wrongAnswers" == azColName[i])
+			wrongAnswers = int(argv[i]);
+		if ("avgTimeForQuestion" == azColName[i])
+			avgTimeForQuestion = atof(argv[i]);
 	}
 
-	PlayerScore p(gameID, questionID, username, playerAnswer, answersIsCorrecr, answerTime);
+	PlayerScore p(scoreID, numOfGames, username, rightAnswers, wrongAnswers, avgTimeForQuestion);
 	*(PlayerScore*)data = p;
 	return 0;
 }
@@ -228,17 +228,14 @@ void SqliteDatabase::createTables()
 	int res = sqlite3_exec(_db, sqlStatement.c_str(), nullptr, nullptr, errMessage);
 	if (res != SQLITE_OK)
 		throw exception("Create User table fail.");
+
 	sqlStatement = "CREATE TABLE Question (question_id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, question TEXT NOT NULL, correct_ans TEXT NOT NULL, ans2 TEXT NOT NULL, ans3 TEXT NOT NULL, ans4 TEXT NOT NULL); ";
 	errMessage = nullptr;
 	res = sqlite3_exec(_db, sqlStatement.c_str(), nullptr, nullptr, errMessage);
 	if (res != SQLITE_OK)
 		throw exception("Create Question table fail.");
-	sqlStatement = "CREATE TABLE Game (game_id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, status TEXT NOT NULL, start_time TEXT NOT NULL, end_time TEXT NOT NULL); ";
-	errMessage = nullptr;
-	res = sqlite3_exec(_db, sqlStatement.c_str(), nullptr, nullptr, errMessage);
-	if (res != SQLITE_OK)
-		throw exception("Create Game table fail.");
-	sqlStatement = "CREATE TABLE Score (gameID INTEGER PRIMARY KEY NOT NULL, questionID INTEGER NOT NULL, username TEXT NOT NULL, playerAnswer INTEGER NOT NULL, answersIsCorrecr INTEGER NOT NULL, answerTime INTEGER NOT NULL);";
+
+	sqlStatement = "CREATE TABLE Score (scoreID INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, numOfGames INTEGER NOT NULL, username TEXT NOT NULL, rightAnswers INTEGER NOT NULL, wrongAnswers INTEGER NOT NULL, avgTimeForQuestion DOUBLE NOT NULL);";
 	errMessage = nullptr;
 	res = sqlite3_exec(_db, sqlStatement.c_str(), nullptr, nullptr, errMessage);
 	if (res != SQLITE_OK)
@@ -256,14 +253,7 @@ void SqliteDatabase::addUser(string username, string password, string email)
 	LoggedUser l(username);
 	m_Users.push_back(l);
 }
-void SqliteDatabase::addGame(string status, string start_time, string end_time)
-{
-	string sqlStatement = "INSERT INTO Game (status, start_time, end_time) VALUES ('" + status + "','" + start_time + "','" + end_time + "');";
-	char **errMessage = nullptr;
-	int res = sqlite3_exec(_db, sqlStatement.c_str(), nullptr, nullptr, errMessage);
-	if (res != SQLITE_OK)
-		throw exception("Add Game fail.");
-}
+
 void SqliteDatabase::addQuestion(string question, string correct_ans, string ans2, string ans3, string ans4)
 {
 	string sqlStatement = "INSERT INTO Question (question, correct_ans, ans2, ans3, ans4) VALUES ('" + question + "','" + correct_ans + "','" + ans2 + "','" + ans3 + "','" + ans4 + "');";
@@ -274,7 +264,8 @@ void SqliteDatabase::addQuestion(string question, string correct_ans, string ans
 	Question q(question, correct_ans, ans2, ans3, ans4);
 	m_Questions.push_back(q);
 }
-void SqliteDatabase::addScore(int gameID, int questionID, string username, int playerAnswer, int answersIsCorrecr, int answerTime)
+
+void SqliteDatabase::addScore(int numOfGames, string username, int rightAnswers, int wrongAnswers, double avgTimeForQuestion)
 {
 	int answer = true;
 	PlayerScore temp;
@@ -282,33 +273,17 @@ void SqliteDatabase::addScore(int gameID, int questionID, string username, int p
 	char* errMessage = nullptr;
 	int res = sqlite3_exec(_db, sqlStatement.c_str(), countUser, &answer, &errMessage);
 
-	if (answer)
+	if (answer)//user already exists
 	{
-		sqlStatement = "SELECT * From Score where username == '" + username + "';";
-		errMessage = nullptr;
-		res = sqlite3_exec(_db, sqlStatement.c_str(), updateScore, &temp, &errMessage);
-		if (res != SQLITE_OK)
-			throw exception("save Score fail.");
-		SqliteDatabase::removeScore(username);
-
-		sqlStatement = "INSERT INTO Score VALUES (" + to_string(gameID) + "," + to_string(questionID) + ",'" + username + "'," + to_string(playerAnswer + temp.playerAnswer) + "," + to_string(answersIsCorrecr + temp.answersIsCorrecr) + "," + to_string(answerTime + temp.answerTime) + ");";
-		errMessage = nullptr;
-		res = sqlite3_exec(_db, sqlStatement.c_str(), nullptr, nullptr, &errMessage);
-		if (res != SQLITE_OK)
-			throw exception("Add Score fail.");
-		PlayerScore p(gameID, questionID, username, playerAnswer + temp.playerAnswer, answersIsCorrecr + temp.answersIsCorrecr, answerTime + temp.answerTime);
-		m_Scores.push_back(p);
+		removeScore(username);
 	}
-	else
-	{
-		sqlStatement = "INSERT INTO Score VALUES (" + to_string(gameID) + "," + to_string(questionID) + ",'" + username + "'," + to_string(playerAnswer) + "," + to_string(answersIsCorrecr) + "," + to_string(answerTime) + ");";
-		errMessage = nullptr;
-		res = sqlite3_exec(_db, sqlStatement.c_str(), nullptr, nullptr, &errMessage);
-		if (res != SQLITE_OK)
-			throw exception("Add Score fail.");
-		PlayerScore p(gameID, questionID, username, playerAnswer, answersIsCorrecr, answerTime);
-		m_Scores.push_back(p);
-	}
+	sqlStatement = "INSERT INTO Score (numOfGames, rightAnswers, username, wrongAnswers, avgTimeForQuestion) VALUES (" + to_string(numOfGames) + "," + to_string(rightAnswers) + ",'" + username + "'," + to_string(wrongAnswers) + "," + to_string(avgTimeForQuestion) + ");";
+	errMessage = nullptr;
+	res = sqlite3_exec(_db, sqlStatement.c_str(), nullptr, nullptr, &errMessage);
+	if (res != SQLITE_OK)
+		throw exception("Add Score fail.");
+	PlayerScore p(m_Scores.size() + 1, numOfGames, username, rightAnswers, wrongAnswers, avgTimeForQuestion);
+	m_Scores.push_back(p);
 }
 
 void SqliteDatabase::removeUser(string username)
@@ -324,14 +299,7 @@ void SqliteDatabase::removeUser(string username)
 	res = sqlite3_exec(_db, sqlStatement.c_str(), deleteUser, &m_Users, errMessage);
 
 }
-void SqliteDatabase::removeGame(string status)
-{
-	string sqlStatement = "DELETE from Game WHERE status == '" + status + "';";
-	char **errMessage = nullptr;
-	int res = sqlite3_exec(_db, sqlStatement.c_str(), nullptr, nullptr, errMessage);
-	if (res != SQLITE_OK)
-		throw exception("DELETE User fail.");
-}
+
 void SqliteDatabase::removeQuestion(string question)
 {
 	string sqlStatement = "DELETE from Question WHERE question == '" + question + "';";
@@ -344,6 +312,7 @@ void SqliteDatabase::removeQuestion(string question)
 	errMessage = nullptr;
 	res = sqlite3_exec(_db, sqlStatement.c_str(), deleteQuestion, &m_Questions, errMessage);
 }
+
 void SqliteDatabase::removeScore(string username)
 {
 	string sqlStatement = "DELETE from Score WHERE username == '" + username + "';";
@@ -443,4 +412,28 @@ LoggedUser SqliteDatabase::findUser(string username, string password)
 
 	LoggedUser l(username);
 	return l;
+}
+
+
+PlayerScore SqliteDatabase::getScoreByUsername(string username)
+{
+	bool answer;
+	string sqlStatement = "SELECT count(username) From Score where username == '" + username + "';";
+	char* errMessage = nullptr;
+	int res = sqlite3_exec(_db, sqlStatement.c_str(), countUser, &answer, &errMessage);
+
+	if (answer)//user already exists
+	{
+		PlayerScore temp;
+		removeScore(username);
+		sqlStatement = "SELECT * From Score where username == '" + username + "';";
+		char* errMessage = nullptr;
+		int res = sqlite3_exec(_db, sqlStatement.c_str(), updateScore, &temp, &errMessage);
+		return temp;
+	}
+	else
+	{
+		PlayerScore temp(-1, -1, "", -1, -1, -1);
+		return temp;
+	}
 }

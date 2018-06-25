@@ -7,6 +7,7 @@
 #include "RequestHandlerFactory.h"
 #include "HighscoreTable.h"
 #include "LoginRequestHandler.h"
+#include "GameRequestHandler.h"
 #include "JsonRequestPacketDeserializer.h"
 #include "JsonResponsePacketSerializer.h"
 

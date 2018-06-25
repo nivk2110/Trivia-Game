@@ -4,6 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:ClientGUI"
+        ResizeMode="CanMinimize"
         mc:Ignorable="d"
         Title="CreateRoom" Height="600" Width="600">
     <Grid Background="LightSkyBlue">
@@ -14,13 +15,13 @@
         <Label Name="EnterNumberOfQuestions" Content="Number of questions:" FontWeight="Bold" FontSize = "20" HorizontalAlignment="Center" Margin="-320,275,0,0" />
         <Label Name="EnterTimeForQuestion" Content="Time for question:" FontWeight="Bold" FontSize = "20" HorizontalAlignment="Center" Margin="-350,350,0,0" />
 
-        <TextBox Name="Name" Margin="285,125,157,414" Width="150" Height="30" Background="White"/>
-        <TextBox Name="Players" Margin="285,200,157,339" Width="150" Height="30" Background="White"/>
-        <TextBox Name="Questions" Margin="285,275,157,264" Width="150" Height="30" Background="White" RenderTransformOrigin="0.473,1.567"/>
-        <TextBox Name="Time" Margin="285,350,157,189" Width="150" Height="30" Background="White" RenderTransformOrigin="0.473,1.567"/>
+        <TextBox Name="Name" Margin="285,125,157,414" Width="150" Height="30" Background="White" FontSize="14"/>
+        <TextBox Name="Players" Margin="285,200,157,339" Width="150" Height="30" Background="White" FontSize="14"/>
+        <TextBox Name="Questions" Margin="285,275,157,264" Width="150" Height="30" Background="White" FontSize="14" RenderTransformOrigin="0.473,1.567"/>
+        <TextBox Name="Time" Margin="285,350,157,189" Width="150" Height="30" Background="White" RenderTransformOrigin="0.473,1.567" FontSize="14"/>
 
-        <Button Name="Send" FontWeight="Bold" FontSize = "20" Margin="-50,400,0,0" Width="130" Height="60" Content="Send" Click="SendButtun"/>
-        <Button Name="Back" FontWeight="Bold" FontSize = "12" Margin="-50,500,0,0" Width="80" Height="30" Content="Back" Click="BackButtun"/>
+        <Button Name="Send" FontWeight="Bold" FontSize = "20" Margin="-50,400,0,0" Width="130" Height="60" Content="Send" Click="SendButton"/>
+        <Button Name="Back" FontWeight="Bold" FontSize = "12" Margin="-50,500,0,0" Width="80" Height="30" Content="Back" Click="BackButton"/>
 
     </Grid>
 </Window>

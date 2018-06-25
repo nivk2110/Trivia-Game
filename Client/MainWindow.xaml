@@ -5,20 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:ClientGUI"
         mc:Ignorable="d"
-        ResizeMode="NoResize"
-        Title="MainWindow" Height="600" Width="700">
-    <Grid Background="LightSkyBlue">
-        <Label Name="label1" Content=""/>
-        <Label Name="TriviaTitle" Content="Trivia" FontWeight="Bold" FontSize = "70" HorizontalAlignment="Center" />
-        <Label Name="EnterUserName" Content="UserName:" FontWeight="Bold" FontSize = "20" HorizontalAlignment="Center" Margin="-85,125,0,0" />
-        <Label Name="EnterPassword" Content="Password:" FontWeight="Bold" FontSize = "20" HorizontalAlignment="Center" Margin="-85,195,0,0" />
-        <TextBox Name="UserName" Margin="-40,-200,0,0" Width="150" Height="30" Background="White"/>
-        <TextBox Name="Password" Margin="-40,-70,0,0" Width="150" Height="30" Background="White"/>
-
-        <Button Name="LogIn" FontWeight="Bold" FontSize = "30" Margin="-50,100,0,0" Width="200" Height="70" Content="LogIn" Click="SignInButtun"/>
-        <Button Name="Signup" FontWeight="Bold" FontSize = "20" Margin="-50,300,0,0" Width="100" Height="50" Content="Signup" Click="SignupButtun"/>
-        <Button Name="Exit" FontWeight="Bold" FontSize = "20" Margin="500,-500,0,0" Width="80" Height="30" Content="Exit" Click="ExitButtun"/>
-
-
+        ResizeMode="CanMinimize"
+        Title="Main" Height="600" Width="700" ShowInTaskbar="False" Visibility="Hidden">
+    <Grid >
     </Grid>
 </Window>

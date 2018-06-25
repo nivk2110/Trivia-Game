@@ -5,10 +5,10 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:ClientGUI"
         mc:Ignorable="d"
-        ResizeMode="NoResize"
+        ResizeMode="CanMinimize"
         Title="Room" Height="700" Width="800">
-    <Grid Background="LightSkyBlue">
-        <Label Name="RoomName" Content="Hello" FontWeight="Bold" FontSize = "40" HorizontalAlignment="Center" />
+    <Grid Background="LightSkyBlue" Name="grid">
+        <Label Name="UserName" Content="Hello " FontWeight="Bold" FontSize = "40" HorizontalAlignment="Center" />
         <TextBox Name="BoxData" Height="350" Width="600"  Margin="0,0,0,0" />
         <Label FontSize = "30" HorizontalAlignment="Center" Margin="0,100,0,0">
             <TextBlock Name="Connected" TextDecorations="Underline" Text ="You are connected to room: "/>
@@ -29,7 +29,7 @@
             </ListBox.RenderTransform>
         </ListBox>
 
-        <Button Name="LeaveRoom" FontWeight="Bold" FontSize = "20" Margin=" 0,410,0,0"  Width="135" Height="55" Content="Leave Room" Click="LeaveRoomButton"/>
+        <Button Name="LeaveRoom" FontWeight="Bold" FontSize = "20" Margin="0,410,0,0"  Width="135" Height="55" Content="Leave Room" Click="LeaveRoomButton"/>
         <StackPanel x:Name="mainPanel"/>
 
     </Grid>

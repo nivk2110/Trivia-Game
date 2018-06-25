@@ -21,22 +21,44 @@ namespace ClientGUI
     /// </summary>
     public partial class SignUp : Window
     {
-        public SignUp()
+        public const int SIGN_UP_CODE = 2;
+
+        TcpClient _clientSocket;
+
+        public SignUp(TcpClient socket)
         {
             InitializeComponent();
+            WindowStartupLocation = System.Windows.WindowStartupLocation.CenterScreen;
+            _clientSocket = socket;
         }
         private void SignupButtun(object sender, RoutedEventArgs e)
         {
             string userName = UserName.Text;
             string password = Password.Text;
             string email = Email.Text;
-            int code = 2;
+
+            try
+            {
+                var addr = new System.Net.Mail.MailAddress(email);
+            }
+            catch
+            {
+                MessageBox.Show("Invalid email");
+                return;
+            }
+
+            if (userName == "" || password == "" || email == "")
+            {
+                MessageBox.Show("Please fill all fields");
+                return;
+            }
+
+            int code = SIGN_UP_CODE;
             string likeJason = "{\"username\": \"" + userName + "\", \"password\": \"" + password + "\", \"email\": \"" + email + "\"}";
             int length = likeJason.Length;
             string msg = "" + (char)code + (char)length + (char)0 + (char)0 + (char)0 + likeJason;
-            MainWindow mainWin = new MainWindow();
 
-            NetworkStream netStream = mainWin._clientSocket.GetStream();
+            NetworkStream netStream = _clientSocket.GetStream();
 
             if (netStream.CanWrite)
             {
@@ -47,27 +69,30 @@ namespace ClientGUI
             if (netStream.CanRead)
             {
                 // Reads NetworkStream into a byte buffer.
-                byte[] bytes = new byte[mainWin._clientSocket.ReceiveBufferSize];
+                byte[] bytes = new byte[_clientSocket.ReceiveBufferSize];
 
                 // Read can return anything from 0 to numBytesToRead. 
                 // This method blocks until at least one byte is read.
-                netStream.Read(bytes, 0, (int)mainWin._clientSocket.ReceiveBufferSize);
+                netStream.Read(bytes, 0, (int)_clientSocket.ReceiveBufferSize);
 
                 // Returns the data received from the host to the console.
                 string returndata = Encoding.UTF8.GetString(bytes);
 
                 if (returndata.Contains("{\"status\":1}"))
+                {
                     MessageBox.Show("Signup succeeded!!");
+                    LogIn mainWin = new LogIn(_clientSocket);
+                    mainWin.Show();
+                    this.Close();
+                }
                 if (returndata.Contains("{\"status\":0}"))
                     MessageBox.Show("Username already exists, try again.");
             }
-            netStream.Close();
-            mainWin._clientSocket.Close();
         }
         private void BackButtun(object sender, RoutedEventArgs e)
         {
-            MainWindow u = new MainWindow();
-            u.Show();
+            LogIn mainWin = new LogIn(_clientSocket);
+            mainWin.Show();
             this.Close();
         }
 

@@ -131,7 +131,7 @@ namespace ClientGUI
                 }
             }
 
-            if (!_hasExitRoom)
+            if (!_hasExitRoom && (_hasGameBegun && !_isManager))
             {
                 code = GET_ROOM_DATA_CODE;
                 msg = "" + (char)code + (char)0 + (char)0 + (char)0 + (char)0;
@@ -235,10 +235,23 @@ namespace ClientGUI
 
         private void StartGameClick(object sender, RoutedEventArgs e)
         {
-            int code = START_GAME_CODE;
+            int code = GET_ROOM_DATA_CODE;
             string msg = "" + (char)code + (char)0 + (char)0 + (char)0 + (char)0;
-            
+
             NetworkStream netStream = _clientSocket.GetStream();
+
+            if (netStream.CanWrite)
+            {
+                Byte[] sendBytes = Encoding.UTF8.GetBytes(msg);
+                netStream.Write(sendBytes, 0, sendBytes.Length);
+            }
+
+            _hasGameBegun = true;
+
+            code = START_GAME_CODE;
+            msg = "" + (char)code + (char)0 + (char)0 + (char)0 + (char)0;
+            
+            netStream = _clientSocket.GetStream();
             
             if (netStream.CanWrite)
             {

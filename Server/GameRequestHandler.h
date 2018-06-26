@@ -13,7 +13,7 @@ using namespace std;
 class GameRequestHandler : public IRequestHandler
 {
 private:
-	Game& m_game;
+	Game m_game;
 	LoggedUser m_user;
 	GameManager& m_gameManager;
 	RequestHandlerFactory& m_handlerFactory;
@@ -24,7 +24,8 @@ private:
 	RequestResult leaveGame(Request);
 
 public:
-	GameRequestHandler(Game& m_game, LoggedUser user, GameManager& manager, RequestHandlerFactory& factory);
+	GameRequestHandler(Game m_game, LoggedUser user, GameManager& manager, RequestHandlerFactory& factory);
 	bool isRequestRelevant(Request);
 	RequestResult handleRequest(Request, SOCKET);
+	void logout();
 };

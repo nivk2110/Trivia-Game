@@ -1,6 +1,6 @@
 #include "GameRequestHandler.h"
 
-GameRequestHandler::GameRequestHandler(Game& game, LoggedUser user, GameManager& manager, RequestHandlerFactory& factory) : m_game(game), m_user(user), m_gameManager(manager), m_handlerFactory(factory)
+GameRequestHandler::GameRequestHandler(Game game, LoggedUser user, GameManager& manager, RequestHandlerFactory& factory) : m_game(game), m_user(user), m_gameManager(manager), m_handlerFactory(factory)
 {
 
 }
@@ -119,4 +119,10 @@ RequestResult GameRequestHandler::leaveGame(Request request)
 	IRequestHandler* handler = new MenuRequestHandler(m_handlerFactory.createMenuRequestHandler(m_user));
 	RequestResult result{ v, handler };
 	return result;
+}
+
+void GameRequestHandler::logout()
+{
+	m_game.removePlayer(m_user);
+	m_handlerFactory.GetLoginManager().logout(m_user.getUsername());
 }

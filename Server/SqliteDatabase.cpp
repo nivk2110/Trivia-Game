@@ -349,7 +349,7 @@ int getHightScoreUsers(void *data, int argc, char **argv, char **azColName)
 	{
 		if ("username" == azColName[i])
 			username = argv[i];
-		if ("answersIsCorrecr" == azColName[i])
+		if ("rightAnswers" == azColName[i])
 			score = int(argv[i]);
 	}
 
@@ -360,7 +360,7 @@ int getHightScoreUsers(void *data, int argc, char **argv, char **azColName)
 
 map<LoggedUser, int> SqliteDatabase::getHighscores()
 {
-	string sqlStatement = "SELECT * FROM Score ORDER BY answersIsCorrecr DESC LIMIT 10;";
+	string sqlStatement = "SELECT * FROM Score ORDER BY rightAnswers DESC LIMIT 10;";
 	char **errMessage = nullptr;
 	int res = sqlite3_exec(_db, sqlStatement.c_str(), getHightScoreUsers, nullptr, errMessage);
 	if (res != SQLITE_OK)

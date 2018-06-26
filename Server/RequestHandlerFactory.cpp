@@ -40,6 +40,6 @@ RoomMemberRequestHandler RequestHandlerFactory::createRoomMemberRequestHandler(L
 
 GameRequestHandler RequestHandlerFactory::createGameRequestHandler(LoggedUser user, Room room)
 {
-	Game& g(m_gameManager.createGame(room));
+	Game g(m_gameManager.createGame(room));
 	return GameRequestHandler(g, user, m_gameManager, *this);
 }

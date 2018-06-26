@@ -15,6 +15,6 @@ private:
 
 public:
 	GameManager(IDatabase& db);
-	Game& createGame(Room);
+	Game createGame(Room);
 	void deleteGame(Game&);
 };

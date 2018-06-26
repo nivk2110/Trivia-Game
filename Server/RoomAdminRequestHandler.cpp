@@ -3,6 +3,8 @@
 RoomAdminRequestHandler::RoomAdminRequestHandler(Room room, LoggedUser user, RoomManager& manager, RequestHandlerFactory& factory) : m_room(room), m_user(user), m_roomManager(manager), m_handlerFactory(factory)
 {
 	getRoomStateFlag = true;
+	roomClosed = false;
+	gameStarted = false;
 }
 
 bool RoomAdminRequestHandler::isRequestRelevant(Request request)
@@ -70,6 +72,7 @@ RequestResult RoomAdminRequestHandler::startGame(Request request)
 		int roomId = it->first;
 		m_roomManager.getRoomMap()[roomId].SetIsActive(true);
 	}
+	m_roomManager.deleteRoom(m_room.getRoomData().id);
 	StartGameResponse response{ 1 };
 	vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
 	IRequestHandler* handler = new GameRequestHandler(m_handlerFactory.createGameRequestHandler(m_user, m_room));
@@ -98,31 +101,35 @@ void RoomAdminRequestHandler::getRoomStateThread(Request request, SOCKET clientS
 		}
 		it = map.find(m_room.getRoomData().id);
 
-		if (it == map.end())
+		if (!roomClosed && !gameStarted)
 		{
-			GetRoomStateResponse response{ 0, m_room.getRoomData().isActive, users, m_room.getRoomData().questionCount, m_room.getRoomData().timePerQuestion, m_room.getRoomData().maxPlayers };
-			vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
-			string mess(buffer.begin(), buffer.end());
-			cout << "(" << clientSocket << ") Response: " << mess << endl;
-			send(clientSocket, mess.c_str(), mess.size(), 0);
-			getRoomStateFlag = true;
-		}
-		else if (Loggedusers != users)
-		{
-			GetRoomStateResponse response{ 1, it->second.getRoomData().isActive, users, m_room.getRoomData().questionCount, m_room.getRoomData().timePerQuestion, m_room.getRoomData().maxPlayers };
-			vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
-			string mess(buffer.begin(), buffer.end());
-			cout << "(" << clientSocket << ") Response: " << mess << endl;
-			send(clientSocket, mess.c_str(), mess.size(), 0);
-			Loggedusers = users;
-		}
-		else if (it->second.getRoomData().isActive == true)
-		{
-			GetRoomStateResponse response{ 1, it->second.getRoomData().isActive, users, m_room.getRoomData().questionCount, m_room.getRoomData().timePerQuestion, m_room.getRoomData().maxPlayers };
-			vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
-			string mess(buffer.begin(), buffer.end());
-			cout << "(" << clientSocket << ") Response: " << mess << endl;
-			send(clientSocket, mess.c_str(), mess.size(), 0);
+			if (it == map.end())
+			{
+				roomClosed = true;
+				GetRoomStateResponse response{ 0, m_room.getRoomData().isActive, users, m_room.getRoomData().questionCount, m_room.getRoomData().timePerQuestion, m_room.getRoomData().maxPlayers };
+				vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
+				string mess(buffer.begin(), buffer.end());
+				cout << "(" << clientSocket << ") Response: " << mess << endl;
+				send(clientSocket, mess.c_str(), mess.size(), 0);
+			}
+			else if (Loggedusers != users)
+			{
+				GetRoomStateResponse response{ 1, it->second.getRoomData().isActive, users, m_room.getRoomData().questionCount, m_room.getRoomData().timePerQuestion, m_room.getRoomData().maxPlayers };
+				vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
+				string mess(buffer.begin(), buffer.end());
+				cout << "(" << clientSocket << ") Response: " << mess << endl;
+				send(clientSocket, mess.c_str(), mess.size(), 0);
+				Loggedusers = users;
+			}
+			else if (it->second.getRoomData().isActive == true)
+			{
+				gameStarted = true;
+				GetRoomStateResponse response{ 1, it->second.getRoomData().isActive, users, m_room.getRoomData().questionCount, m_room.getRoomData().timePerQuestion, m_room.getRoomData().maxPlayers };
+				vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
+				string mess(buffer.begin(), buffer.end());
+				cout << "(" << clientSocket << ") Response: " << mess << endl;
+				send(clientSocket, mess.c_str(), mess.size(), 0);
+			}
 		}
 		this_thread::sleep_for(chrono::seconds(1));
 	}

@@ -4,7 +4,7 @@ GameManager::GameManager(IDatabase& db) : m_database(db)
 {
 }
 
-Game& GameManager::createGame(Room room)
+Game GameManager::createGame(Room room)
 {
 	vector<LoggedUser> users(room.getAllUsers());
 	map<LoggedUser, GameData> players;
@@ -13,8 +13,17 @@ Game& GameManager::createGame(Room room)
 	random_shuffle(questions.begin(), questions.end());
 	for (vector<LoggedUser>::iterator it = users.begin(); it != users.end(); ++it)
 	{
-		GameData data{ questions[0], 0, 0, 0, false };
-		players.insert(pair<LoggedUser, GameData>(*it, data));
+		if (questions.size() != 0)
+		{
+			GameData data{ questions[0], 0, 0, 0, false };
+			players.insert(pair<LoggedUser, GameData>(*it, data));
+		}
+		else
+		{
+			Question q("", "", "", "", "");
+			GameData data{ q, 0, 0, 0, false };
+			players.insert(pair<LoggedUser, GameData>(*it, data));
+		}
 	}
 	Game game(questions, players);
 	m_games.push_back(game);

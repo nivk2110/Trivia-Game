@@ -17,6 +17,10 @@ using System.IO;
 
 namespace ClientGUI
 {
+    public class GlobalVar
+    {
+        public static string PATH = "Test";
+    }
     /// <summary>
     /// Interaction logic for MainWindow.xaml
     /// </summary>
@@ -27,11 +31,11 @@ namespace ClientGUI
         public const int SIGN_IN_CODE = 1;
 
         public TcpClient _clientSocket = new TcpClient();
-        public void connectToServer()
+        public void connectToServer(string serverIp, int port)
         {
             try
             {
-                _clientSocket.Connect("127.0.0.1", 5555);
+                _clientSocket.Connect(serverIp, port);
             }
             catch (Exception ex)
             {
@@ -56,12 +60,24 @@ namespace ClientGUI
                     serverIp = words[1];
                 else if (words[0] == "port")
                     port = Int32.Parse(words[1]);
+                else if (words[0] == "path")
+                    GlobalVar.PATH = words[1];
 
                 words = lines[1].Split('=');
                 if (words[0] == "server_ip")
                     serverIp = words[1];
                 else if (words[0] == "port")
                     port = Int32.Parse(words[1]);
+                else if (words[0] == "path")
+                    GlobalVar.PATH = words[1];
+
+                words = lines[2].Split('=');
+                if (words[0] == "server_ip")
+                    serverIp = words[1];
+                else if (words[0] == "port")
+                    port = Int32.Parse(words[1]);
+                else if (words[0] == "path")
+                    GlobalVar.PATH = words[1];
             }
             else
             {
@@ -72,7 +88,7 @@ namespace ClientGUI
 
             if (!_clientSocket.Connected)
             {
-                connectToServer();
+                connectToServer(serverIp, port);
             }
 
             LogIn mainWin = new LogIn(_clientSocket);

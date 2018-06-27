@@ -2,32 +2,32 @@
 
 PlayerScore::PlayerScore()
 {
-	this->gameID = -1;
-	this->questionID = -1;
+	this->scoreID = 0;
+	this->numOfGames = 0;
 	this->username = "";
-	this->playerAnswer = -1;
-	this->answersIsCorrecr = -1;
-	this->answerTime = -1;
+	this->rightAnswers = 0;
+	this->wrongAnswers = 0;
+	this->avgTimeForQuestion = 0;
 }
 
-PlayerScore::PlayerScore(int gameID, int questionID, string username, int playerAnswer, int answersIsCorrecr, int answerTime)
+PlayerScore::PlayerScore(int scoreID, int numOfGames, string username, int rightAnswers, int wrongAnswers, double avgTimeForQuestion)
 {
-	this->gameID = gameID;
-	this->questionID = questionID;
+	this->scoreID = scoreID;
+	this->numOfGames = numOfGames;
 	this->username = username;
-	this->playerAnswer = playerAnswer;
-	this->answersIsCorrecr = answersIsCorrecr;
-	this->answerTime = answerTime;
+	this->rightAnswers = rightAnswers;
+	this->wrongAnswers = wrongAnswers;
+	this->avgTimeForQuestion = avgTimeForQuestion;
 }
 
 bool PlayerScore::operator==(const PlayerScore& other)
 {
-	if (this->gameID == other.gameID &&
-		this->questionID == other.questionID &&
+	if (this->scoreID == other.scoreID &&
+		this->numOfGames == other.numOfGames &&
 		this->username == other.username &&
-		this->playerAnswer == other.playerAnswer&&
-		this->answersIsCorrecr == other.answersIsCorrecr &&
-		this->answerTime == other.answerTime)
+		this->rightAnswers == other.rightAnswers&&
+		this->wrongAnswers == other.wrongAnswers &&
+		this->avgTimeForQuestion == other.avgTimeForQuestion)
 	{
 		return true;
 	}
@@ -36,10 +36,10 @@ bool PlayerScore::operator==(const PlayerScore& other)
 
 void PlayerScore::operator=(const PlayerScore& other)
 {
-	this->gameID = other.gameID;
-	this->questionID = other.questionID;
+	this->scoreID = other.scoreID;
+	this->numOfGames = other.numOfGames;
 	this->username = other.username;
-	this->playerAnswer = other.playerAnswer;
-	this->answersIsCorrecr = other.answersIsCorrecr;
-	this->answerTime = other.answerTime;
+	this->rightAnswers = other.rightAnswers;
+	this->wrongAnswers = other.wrongAnswers;
+	this->avgTimeForQuestion = other.avgTimeForQuestion;
 }

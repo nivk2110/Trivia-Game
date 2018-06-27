@@ -15,6 +15,10 @@
 #include "StartGameResponse.h"
 #include "GetRoomStateResponse.h"
 #include "LeaveRoomResponse.h"
+#include "GetQuestionResponse.h"
+#include "SubmitAnswerResponse.h"
+#include "GetGameResultsResponse.h"
+#include "GetMyStatusResponse.h"
 
 using json = nlohmann::json;
 
@@ -36,10 +40,12 @@ using namespace std;
 #define GET_ROOM_STATE_CODE 11
 #define LEAVE_ROOM_CODE 12
 
-#define CLOSE_ROOM_CODE 9
-#define START_GAME_CODE 10
-#define GET_ROOM_STATE_CODE 11
-#define LEAVE_ROOM_CODE 12
+#define GET_QUESTION_CODE 13
+#define SUBMIT_ANSWER_CODE 14
+#define GET_GAME_RESULTS_CODE 15
+#define LEAVE_GAME_CODE 16
+
+#define GET_STATUS_CODE 17
 
 class JsonResponsePacketSerializer
 {
@@ -59,4 +65,10 @@ public:
 	static vector<uint8_t> serializeResponse(StartGameResponse response);
 	static vector<uint8_t> serializeResponse(GetRoomStateResponse response);
 	static vector<uint8_t> serializeResponse(LeaveRoomResponse response);
+
+	static vector<uint8_t> serializeResponse(GetQuestionResponse response);
+	static vector<uint8_t> serializeResponse(SubmitAnswerResponse response);
+	static vector<uint8_t> serializeResponse(GetGameResultsResponse response);
+
+	static vector<uint8_t> serializeResponse(GetMyStatusResponse response);
 };	

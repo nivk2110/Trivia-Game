@@ -5,5 +5,6 @@ struct GameData
 	Question currentQuestion;
 	unsigned int correctAnswerCount;
 	unsigned int wrongAnswerCount;
-	unsigned int averangeAnswerTime;
+	unsigned int averageAnswerTime;
+	bool finishedGame;
 };

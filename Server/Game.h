@@ -6,7 +6,6 @@
 #include "Question.h"
 #include "LoggedUser.h"
 #include "GameData.h"
-#include "User.h"
 
 using namespace std;
 
@@ -17,8 +16,13 @@ private:
 	map<LoggedUser, GameData> m_players;
 
 public:
-	Question getQuestionForUser(User);
+	Game(vector<Question> questions, map<LoggedUser, GameData> players);
+	Question getQuestionForUser(LoggedUser);
+	void submitAnswer(LoggedUser user, bool answeredCorrect, unsigned int time, int numOfQuestion);
+	void removePlayer(LoggedUser);
+	map<LoggedUser, GameData>& getPlayers();
+	map<LoggedUser, GameData> getPlayersConst() const;
+	vector<Question> getQuestions() const;
 
-	void submitAnswer();
-	void removePlayer();
+	bool operator==(const Game& other);
 };

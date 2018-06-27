@@ -19,6 +19,7 @@ private:
 	RequestHandlerFactory& m_handlerFactory;
 	bool getRoomStateFlag;
 	bool roomClosed;
+	bool gameStarted;
 
 	RequestResult leaveRoom(Request);
 	RequestResult getRoomState(Request, SOCKET);

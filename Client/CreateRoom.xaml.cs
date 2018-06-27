@@ -31,6 +31,10 @@ namespace ClientGUI
             InitializeComponent();
             WindowStartupLocation = System.Windows.WindowStartupLocation.CenterScreen;
 
+            ImageBrush myBrush = new ImageBrush();
+            myBrush.ImageSource = new BitmapImage(new Uri(GlobalVar.PATH, UriKind.Absolute));
+            this.Background = myBrush;
+
             _clientSocket = temp;
             _username = username;
         }
@@ -102,7 +106,6 @@ namespace ClientGUI
 
                 if (returndata.Contains("\"status\":1"))
                 {
-                    MessageBox.Show("Create Room succeeded!!");
                     Room r = new Room(_username, _clientSocket, name, true);
                     r.Show();
                     this.Close();

@@ -1,4 +1,4 @@
-#include "MenuRequestHandler.h"
+﻿#include "MenuRequestHandler.h"
 
 MenuRequestHandler::MenuRequestHandler(LoggedUser user, RoomManager& manager, HighscoreTable& table, RequestHandlerFactory& factory) : m_user(user), m_roomManager(manager), m_highscoreTable(table), m_handlerFactory(factory)
 {
@@ -8,7 +8,7 @@ MenuRequestHandler::MenuRequestHandler(LoggedUser user, RoomManager& manager, Hi
 bool MenuRequestHandler::isRequestRelevant(Request req)
 {
 	int code = (int)req.buffer[0];
-	if (code > 2 && code < 9)
+	if (code > 2 && code < 9 || code == 17)
 	{
 		return true;
 	}
@@ -39,6 +39,9 @@ RequestResult MenuRequestHandler::handleRequest(Request request, SOCKET clientSo
 		break;
 	case GET_HIGHSCORE_CODE:
 		return getHighscores(request);
+		break;
+	case GET_STATUS_CODE:
+		return myStatus(request);
 		break;
 	default:
 		ErrorResponse response{ "Code doesnt exist" };
@@ -208,18 +211,34 @@ RequestResult MenuRequestHandler::getRooms(Request request, SOCKET clientSocket)
 
 RequestResult MenuRequestHandler::getHighscores(Request)
 {
-	vector<int> highscores;
-	std::map<LoggedUser, int>::iterator it;
-	std::map<LoggedUser, int> map(m_highscoreTable.getHighscores());
-	for (it = map.begin(); it != map.end(); ++it)
-	{
-		highscores.push_back(it->second);
-	}
+	vector<pair<int, string>> highscores = m_highscoreTable.getHighscores();
+
+	sort(highscores.begin(), highscores.end());
 
 	HighscoreResponse response{ 1, highscores };
 	vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
-	RequestResult result{ buffer, this };//temp
+	RequestResult result{ buffer, this };
 	return result;
+}
+
+RequestResult MenuRequestHandler::myStatus(Request request)
+{
+	GetMyStatusRequest statusRequest(JsonRequestPacketDeserializer::deserializeGetMyStatusRequest(request.buffer));
+	PlayerScore score(m_handlerFactory.GetLoginManager().GetDataBase().getScoreByUsername(statusRequest.username));
+	if (score.scoreID != 0)
+	{
+		GetMyStatusResponse response{ score.numOfGames, score.rightAnswers, score.wrongAnswers, score.avgTimeForQuestion };
+		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
+		RequestResult result{ buffer, this };
+		return result;
+	}
+	else
+	{
+		GetMyStatusResponse response{ score.numOfGames, score.rightAnswers, score.wrongAnswers, score.avgTimeForQuestion };
+		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
+		RequestResult result{ buffer, this };
+		return result;
+	}
 }
 
 RequestResult MenuRequestHandler::signout(Request request)

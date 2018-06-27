@@ -1,5 +1,6 @@
 #pragma once
 #include <iostream>
+#include <algorithm>
 #include "Game.h"
 #include "Room.h"
 #include "SqliteDatabase.h"
@@ -10,9 +11,12 @@ class GameManager
 {
 private:
 	IDatabase& m_database;
-	vector<Game> m_games;
+	vector<Game*> m_games;
 
 public:
-	Game createGame(Room);
-	void deleteGame();
+	GameManager(IDatabase& db);
+	Game* createGame(Room);
+	void deleteGame(Game*);
+
+	vector<Game*>& getGames();
 };

@@ -3,10 +3,10 @@
 Question::Question(string question, string correct_ans, string ans2, string ans3, string ans4)
 {
 	m_question = question;
-	m_possibleAnswers[0] = correct_ans;
-	m_possibleAnswers[1] = ans2;
-	m_possibleAnswers[2] = ans3;
-	m_possibleAnswers[3] = ans4;
+	m_possibleAnswers.push_back(correct_ans);
+	m_possibleAnswers.push_back(ans2);
+	m_possibleAnswers.push_back(ans3);
+	m_possibleAnswers.push_back(ans4);
 }
 
 string Question::getQuestion() const

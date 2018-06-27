@@ -27,13 +27,11 @@ public:
 	virtual void createTables() = 0;
 
 	virtual	void addUser(string username, string password, string email) = 0;
-	virtual void addGame(string status, string start_time, string end_time) = 0;
 	virtual void addQuestion(string question, string correct_ans, string ans2, string ans3, string ans4) = 0;
-	virtual void addScore(int gameID, int questionID, string username, int playerAnswer, int answersIsCorrecr, int answerTime) = 0;
+	virtual void addScore(int numOfGames, string username, int rightAnswers, int wrongAnswers, double avgTimeForQuestion) = 0;
 
 
 	virtual	void removeUser(string username) = 0;
-	virtual void removeGame(string status) = 0;
 	virtual void removeQuestion(string question) = 0;
 	virtual void removeScore(string username) = 0;
 
@@ -46,4 +44,5 @@ public:
 	virtual bool doesUsernameExist(string) = 0;
 	virtual bool doesUsernameAndPasswordExist(string, string) = 0;
 	virtual LoggedUser findUser(string, string) = 0;
+	virtual PlayerScore getScoreByUsername(string) = 0;
 };

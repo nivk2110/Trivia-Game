@@ -71,7 +71,6 @@ namespace ClientGUI
 
                 if (returndata.Contains("\"status\":1"))
                 {
-                    MessageBox.Show("signIn succeeded!!");
                     Menu m = new Menu(userName, _clientSocket);
                     m.Show();
                     this.Close();

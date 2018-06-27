@@ -80,5 +80,5 @@ namespace ClientGUI
             this.Close();
         }
     }
-
+   
 }

@@ -9,9 +9,9 @@
 class HighscoreTable
 {
 private:
-	IDatabase& m_database;
+	IDatabase & m_database;
 
 public:
 	HighscoreTable(IDatabase& db);
-	map<LoggedUser, int> getHighscores();
+	map<int, LoggedUser> getHighscores();
 };

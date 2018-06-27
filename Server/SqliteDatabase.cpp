@@ -356,6 +356,8 @@ list<PlayerScore> SqliteDatabase::getScores()
 }
 
 map<LoggedUser, int> HightScoreAnswer;
+map<int, LoggedUser> temp;
+
 int getHightScoreUsers(void *data, int argc, char **argv, char **azColName)
 {
 	string username;
@@ -370,13 +372,13 @@ int getHightScoreUsers(void *data, int argc, char **argv, char **azColName)
 			score = stoi(argv[i]);
 	}
 
-	map<LoggedUser, int>::iterator it = HightScoreAnswer.begin();
-	HightScoreAnswer.insert(it, pair<LoggedUser, int>(LoggedUser(username), score));
+	HightScoreAnswer.insert(pair<LoggedUser, int>(LoggedUser(username), score));
 	return 0;
 }
 
 map<LoggedUser, int> SqliteDatabase::getHighscores()
 {
+	HightScoreAnswer.clear();
 	string sqlStatement = "SELECT * FROM Score ORDER BY rightAnswers DESC LIMIT 3;";
 	char **errMessage = nullptr;
 	int res = sqlite3_exec(_db, sqlStatement.c_str(), getHightScoreUsers, nullptr, errMessage);

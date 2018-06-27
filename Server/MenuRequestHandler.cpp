@@ -1,4 +1,4 @@
-#include "MenuRequestHandler.h"
+﻿#include "MenuRequestHandler.h"
 
 MenuRequestHandler::MenuRequestHandler(LoggedUser user, RoomManager& manager, HighscoreTable& table, RequestHandlerFactory& factory) : m_user(user), m_roomManager(manager), m_highscoreTable(table), m_handlerFactory(factory)
 {
@@ -90,7 +90,7 @@ RequestResult MenuRequestHandler::getPlayersInRoom(Request request)
 			}
 		}
 	}
-	GetPlayersInRoomResponse response { users };
+	GetPlayersInRoomResponse response{ users };
 	vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
 	RequestResult result{ buffer, this };
 	return result;
@@ -203,22 +203,22 @@ RequestResult MenuRequestHandler::getRooms(Request request, SOCKET clientSocket)
 		getRoomsFlag = true;
 	}
 	vector<uint8_t> v;
-	return RequestResult{v, NULL};
+	return RequestResult{ v, NULL };
 }
 
 RequestResult MenuRequestHandler::getHighscores(Request)
 {
-	vector<int> highscores;
-	std::map<LoggedUser, int>::iterator it;
-	std::map<LoggedUser, int> map(m_highscoreTable.getHighscores());
+	vector<pair<int, string>> highscores;
+	std::map<int, LoggedUser>::iterator it;
+	std::map<int, LoggedUser> map(m_highscoreTable.getHighscores());
 	for (it = map.begin(); it != map.end(); ++it)
 	{
-		highscores.push_back(it->second);
+		highscores.push_back(pair<int, string>(it->first, it->second.getUsername()));
 	}
 
 	HighscoreResponse response{ 1, highscores };
 	vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
-	RequestResult result{ buffer, this };//temp
+	RequestResult result{ buffer, this };
 	return result;
 }
 
@@ -229,7 +229,7 @@ RequestResult MenuRequestHandler::signout(Request request)
 		LogoutResponse response{ 1 };
 		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
 		IRequestHandler* handler = new LoginRequestHandler(m_handlerFactory.createLoginRequestHandler());
-		RequestResult result{ buffer, handler };//temp - other page
+		RequestResult result{ buffer, handler };
 		return result;
 	}
 	else

@@ -17,6 +17,10 @@ using System.IO;
 
 namespace ClientGUI
 {
+    public class GlobalVar
+    {
+        public static string PATH = "Test";
+    }
     /// <summary>
     /// Interaction logic for MainWindow.xaml
     /// </summary>
@@ -56,12 +60,24 @@ namespace ClientGUI
                     serverIp = words[1];
                 else if (words[0] == "port")
                     port = Int32.Parse(words[1]);
+                else if (words[0] == "path")
+                    GlobalVar.PATH = words[1];
 
                 words = lines[1].Split('=');
                 if (words[0] == "server_ip")
                     serverIp = words[1];
                 else if (words[0] == "port")
                     port = Int32.Parse(words[1]);
+                else if (words[0] == "path")
+                    GlobalVar.PATH = words[1];
+
+                words = lines[2].Split('=');
+                if (words[0] == "server_ip")
+                    serverIp = words[1];
+                else if (words[0] == "port")
+                    port = Int32.Parse(words[1]);
+                else if (words[0] == "path")
+                    GlobalVar.PATH = words[1];
             }
             else
             {

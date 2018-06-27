@@ -7,17 +7,16 @@
         mc:Ignorable="d"
         ResizeMode="CanMinimize"
         Title="Menu" Height="650" Width="700">
-    <Grid Background="LightSkyBlue">
-        <Label Name="RoomName" Content="(Room Name)" FontWeight="Bold" FontSize = "40" HorizontalAlignment="Center" />
-        <Label Name="QuestionsCount" Content="Question 1/5" FontSize = "40" HorizontalAlignment="Center" Margin="0,90,0,0" />
-        <Label Name="TheQuestion" Content="What is DNS?" FontSize = "35" Margin="10,157,10,401" Background="White" />
+    <Grid >
+        <Label Name="RoomName" Content="(Room Name)" FontWeight="Bold" FontSize = "40" HorizontalAlignment="Center" Foreground="White" />
+        <Label Name="QuestionsCount" Content="Question 1/5" FontSize = "40" HorizontalAlignment="Center" Margin="0,90,0,0" Foreground="White"/>
+        <Label Name="TheQuestion" Content="What is DNS?" FontSize = "35" Margin="10,150,10,401" Background="White" HorizontalAlignment="Center" />
 
         <Button Name="Answer1" FontWeight="Bold" FontSize = "20" Margin="0,-75,0,0"  Width="500" Height="70" Content="Correct" Click="Answer1Click"/>
         <Button Name="Answer2" FontWeight="Bold" FontSize = "20" Margin="0,75,0,0"  Width="500" Height="70" Content="Wrong" Click="Answer2Click"/>
         <Button Name="Answer3" FontWeight="Bold" FontSize = "20" Margin="0,225,0,0"  Width="500" Height="70" Content="Wrong" Click="Answer3Click"/>
         <Button Name="Answer4" FontWeight="Bold" FontSize = "20" Margin="0,375,0,0"  Width="500" Height="70" Content="Wrong" Click="Answer4Click"/>
 
-        <Button Name="Exit" FontWeight="Bold" FontSize = "20" Margin="550,-500,0,0"  Width="80" Height="40" Content="Exit" Background="Red" Click="ExitClick"/>
-        <Label Name="TimeCount" FontSize="48" HorizontalAlignment="Center" VerticalAlignment="Center" Content="" Margin="0,535,0,0" />
+        <Label Name="TimeCount" FontSize="48" HorizontalAlignment="Center" VerticalAlignment="Center" Content="" Margin="0,535,0,0" Foreground="White"/>
     </Grid>
 </Window>

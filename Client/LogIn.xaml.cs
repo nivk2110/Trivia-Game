@@ -30,6 +30,10 @@ namespace ClientGUI
             InitializeComponent();
             WindowStartupLocation = System.Windows.WindowStartupLocation.CenterScreen;
 
+            ImageBrush myBrush = new ImageBrush();
+            myBrush.ImageSource = new BitmapImage(new Uri(GlobalVar.PATH, UriKind.Absolute));
+            this.Background = myBrush;
+
             _clientSocket = socket;
         }
 
@@ -76,9 +80,16 @@ namespace ClientGUI
                     this.Close();
                 }
                 if (returndata.Contains("\"status\":0"))
-                    MessageBox.Show("Username or password incorrect, try again.");
+                {
+                    UnableToLogin m = new UnableToLogin("Wrong username or password. Try again");
+                    m.ShowDialog();
+                }
+
                 if (returndata.Contains("\"status\":2"))
-                    MessageBox.Show("User already logged in.");
+                {
+                    UnableToLogin m = new UnableToLogin("User already logged in");
+                    m.ShowDialog();
+                }
             }
         }
         private void SignupButtun(object sender, RoutedEventArgs e)

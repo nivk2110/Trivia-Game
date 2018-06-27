@@ -7,8 +7,8 @@
         mc:Ignorable="d"
         ResizeMode="CanMinimize"
         Title="JoinRoom" Height="600" Width="700">
-    <Grid Background="LightSkyBlue">
-        <Label Name="JoinRoomTitle" Content="Room List:" FontWeight="Bold" FontSize = "40" HorizontalAlignment="Center" />
+    <Grid >
+        <Label Name="JoinRoomTitle" Content="Room List:" FontWeight="Bold" FontSize = "40" HorizontalAlignment="Center" Foreground="White" />
         <ListBox Name="RoomList" Height="100" Width="450" Margin="0,-150,0,0" HorizontalAlignment="Center" PreviewMouseDown="PlaceholdersListBox_OnPreviewMouseDown"/>
         <ListBox Name="UsersList" FontWeight="Bold" HorizontalAlignment="Center" Background="White" Height="150" Width="450" Margin="0,200,0,0"/>
 

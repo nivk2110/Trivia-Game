@@ -30,6 +30,10 @@ namespace ClientGUI
             InitializeComponent();
             WindowStartupLocation = System.Windows.WindowStartupLocation.CenterScreen;
 
+            ImageBrush myBrush = new ImageBrush();
+            myBrush.ImageSource = new BitmapImage(new Uri(GlobalVar.PATH, UriKind.Absolute));
+            this.Background = myBrush;
+
             _clientSocket = temp;
             _username = username;
 
@@ -66,7 +70,6 @@ namespace ClientGUI
                     numberOfWrongAnswers.Text += returndata.Split(':')[4].Split('}')[0];
                 });
             }
-
         }
 
         private void BackButtonClick(object sender, RoutedEventArgs e)
@@ -75,6 +78,5 @@ namespace ClientGUI
             m.Show();
             this.Close();
         }
-
     }
 }

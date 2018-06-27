@@ -7,8 +7,8 @@
         mc:Ignorable="d"
         ResizeMode="CanMinimize"
         Title="Menu" Height="600" Width="700">
-    <Grid Background="LightSkyBlue">
-        <Label Name="HelloUser" Content="Hello" FontWeight="Bold" FontSize = "40" HorizontalAlignment="Center" />
+    <Grid >
+        <Label Name="HelloUser" Content="Hello" FontWeight="Bold" FontSize = "40" HorizontalAlignment="Center" Foreground="White"/>
 
         <Button Name="SignOut" FontWeight="Bold" FontSize = "20" Margin=" 0,-300,0,0"  Width="175" Height="70" Content="Sign Out" Click="SignOutButton"/>
         <Button Name="JoinRoom" FontWeight="Bold" FontSize = "20" Margin=" 0,-150,0,0" Width="175" Height="70" Content="Join Room" Click="JoinRoomButton"/>

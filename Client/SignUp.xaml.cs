@@ -80,7 +80,6 @@ namespace ClientGUI
 
                 if (returndata.Contains("{\"status\":1}"))
                 {
-                    MessageBox.Show("Signup succeeded!!");
                     LogIn mainWin = new LogIn(_clientSocket);
                     mainWin.Show();
                     this.Close();

@@ -9,6 +9,7 @@
 #include "JoinRoomRequest.h"
 #include "CreateRoomRequest.h"
 #include "SubmitAnswerRequest.h"
+#include "GetMyStatusRequest.h"
 
 using json = nlohmann::json;
 
@@ -25,4 +26,6 @@ public:
 	static CreateRoomRequest deserializeCreateRoomRequest(vector<uint8_t> buffer);
 
 	static SubmitAnswerRequest deserializeSubmitAnswerRequest(vector<uint8_t> buffer);
+
+	static GetMyStatusRequest deserializeGetMyStatusRequest(vector<uint8_t> buffer);
 };

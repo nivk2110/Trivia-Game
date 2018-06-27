@@ -30,6 +30,7 @@ private:
 	RequestResult getHighscores(Request);
 	RequestResult joinRoom(Request);
 	RequestResult createRoom(Request);
+	RequestResult myStatus(Request);
 
 public:
 	MenuRequestHandler(LoggedUser user, RoomManager& manager, HighscoreTable& table, RequestHandlerFactory& factory);

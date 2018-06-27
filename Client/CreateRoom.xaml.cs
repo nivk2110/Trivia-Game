@@ -102,7 +102,6 @@ namespace ClientGUI
 
                 if (returndata.Contains("\"status\":1"))
                 {
-                    MessageBox.Show("Create Room succeeded!!");
                     Room r = new Room(_username, _clientSocket, name, true);
                     r.Show();
                     this.Close();

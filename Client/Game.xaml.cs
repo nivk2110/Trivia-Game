@@ -98,7 +98,6 @@ namespace ClientGUI
 
         public void gameOver()
         {
-            //MessageBox.Show("Game Over");
             int code = GET_GAME_RESULT;
             string msg = "" + (char)code + (char)0 + (char)0 + (char)0 + (char)0;
             timer.Stop();
@@ -112,59 +111,11 @@ namespace ClientGUI
                 netStream.Write(sendBytes, 0, sendBytes.Length);
             }
 
-            //if (netStream.CanRead)
-            //{
-            //    // Reads NetworkStream into a byte buffer.
-            //    byte[] bytes = new byte[_clientSocket.ReceiveBufferSize];
-            //
-            //    bool allFinished = false;
-            //
-            //    // Read can return anything from 0 to numBytesToRead. 
-            //    // This method blocks until at least one byte is read.
-            //    while (!allFinished)
-            //    {
-            //        netStream.ReadTimeout = 100;
-            //        try
-            //        {
-            //            netStream.Read(bytes, 0, (int)_clientSocket.ReceiveBufferSize);
-            //            allFinished = true;
-            //        }
-            //        catch (IOException ex)
-            //        {
-            //        }
-            //    }
-            //
-            //    // Returns the data received from the host to the console.
-            //    string returndata = Encoding.UTF8.GetString(bytes);
-            //
-            //    string players = returndata.Split('[')[1].Split(']')[0];
-            //    string[] listPlayers = players.Split('{');
-            //
-            //    string[] names = new string[listPlayers.Length-1];
-            //    string[] usersCorrectAnswers = new string[listPlayers.Length-1];
-            //    int count = 0;
-            //
-            //    foreach (string player in listPlayers)
-            //    {
-            //        if (player != "")
-            //        {
-            //            string name = player.Split(':')[3].Split('"')[1];
-            //            string correctAnswers = player.Split(':')[2].Split(',')[0];
-            //
-            //            names[count] = name;
-            //            usersCorrectAnswers[count] = correctAnswers;
-            //            count++;
-            //        }
-            //    }
-            //    
-            //    GameResults results = new GameResults(names, usersCorrectAnswers, _username, _clientSocket);
-            //    results.Show();
-            //    this.Close();
-            //}
             WaitWindow wait = new WaitWindow(_username, _clientSocket);
             wait.ShowDialog();
             this.Close();
         }
+
 
         public bool getQuestion()
         {
@@ -206,13 +157,16 @@ namespace ClientGUI
                         answers[i] = answers[i].Replace("\"", "");
                     }
                     _currectAnswer = answers[0];
+
+                    Random rnd = new Random();
+                    string[] MyRandomArray = answers.OrderBy(x => rnd.Next()).ToArray();
                     this.Dispatcher.Invoke(() =>
                     {
                         TheQuestion.Content = question.Replace('"', ' ');
-                        Answer1.Content = answers[0].Replace('"', ' ');
-                        Answer2.Content = answers[1].Replace('"', ' ');
-                        Answer3.Content = answers[2].Replace('"', ' ');
-                        Answer4.Content = answers[3].Replace('"', ' ');
+                        Answer1.Content = MyRandomArray[0].Replace('"', ' ');
+                        Answer2.Content = MyRandomArray[1].Replace('"', ' ');
+                        Answer3.Content = MyRandomArray[2].Replace('"', ' ');
+                        Answer4.Content = MyRandomArray[3].Replace('"', ' ');
                     });
                 }
 

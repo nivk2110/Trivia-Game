@@ -190,7 +190,6 @@ namespace ClientGUI
             }
             else
             {
-                //MessageBox.Show("Game Start");
                 Game m = new Game(_username, _clientSocket, _roomName, _answerTimeout, _questionCount);
                 m.Show();
                 this.Close();

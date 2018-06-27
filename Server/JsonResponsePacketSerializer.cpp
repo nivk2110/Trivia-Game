@@ -367,3 +367,26 @@ vector<uint8_t> JsonResponsePacketSerializer::serializeResponse(GetGameResultsRe
 	}
 	return buff;
 }
+
+vector<uint8_t> JsonResponsePacketSerializer::serializeResponse(GetMyStatusResponse response)
+{
+	json j;
+	j = response;
+	std::string message = j.dump();
+
+	vector<std::uint8_t> buff;
+	unsigned char code = GET_STATUS_CODE;
+	unsigned char len[4];
+	buff.push_back(code);
+	int size = message.length();
+	memcpy(len, &size, sizeof size);
+	for (int i = 0; i < 4; i++)
+	{
+		buff.push_back(len[i]);
+	}
+	for (int i = 0; i < size; i++)
+	{
+		buff.push_back(message[i]);
+	}
+	return buff;
+}

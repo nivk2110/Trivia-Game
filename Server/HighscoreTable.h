@@ -13,5 +13,5 @@ private:
 
 public:
 	HighscoreTable(IDatabase& db);
-	map<int, LoggedUser> getHighscores();
+	vector<pair<int, string>> getHighscores();
 };

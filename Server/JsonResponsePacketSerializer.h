@@ -18,6 +18,7 @@
 #include "GetQuestionResponse.h"
 #include "SubmitAnswerResponse.h"
 #include "GetGameResultsResponse.h"
+#include "GetMyStatusResponse.h"
 
 using json = nlohmann::json;
 
@@ -44,6 +45,8 @@ using namespace std;
 #define GET_GAME_RESULTS_CODE 15
 #define LEAVE_GAME_CODE 16
 
+#define GET_STATUS_CODE 17
+
 class JsonResponsePacketSerializer
 {
 public:
@@ -66,4 +69,6 @@ public:
 	static vector<uint8_t> serializeResponse(GetQuestionResponse response);
 	static vector<uint8_t> serializeResponse(SubmitAnswerResponse response);
 	static vector<uint8_t> serializeResponse(GetGameResultsResponse response);
+
+	static vector<uint8_t> serializeResponse(GetMyStatusResponse response);
 };	

@@ -93,7 +93,7 @@ RequestResult MenuRequestHandler::getPlayersInRoom(Request request)
 			}
 		}
 	}
-	GetPlayersInRoomResponse response { users };
+	GetPlayersInRoomResponse response{ users };
 	vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
 	RequestResult result{ buffer, this };
 	return result;
@@ -248,7 +248,7 @@ RequestResult MenuRequestHandler::signout(Request request)
 		LogoutResponse response{ 1 };
 		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
 		IRequestHandler* handler = new LoginRequestHandler(m_handlerFactory.createLoginRequestHandler());
-		RequestResult result{ buffer, handler };//temp - other page
+		RequestResult result{ buffer, handler };
 		return result;
 	}
 	else

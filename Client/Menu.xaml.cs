@@ -90,5 +90,12 @@ namespace ClientGUI
             j.Show();
             this.Close();
         }
+
+        private void BestScoreButton(object sender, RoutedEventArgs e)
+        {
+            BestScore j = new BestScore(_username, _clientSocket);
+            j.Show();
+            this.Close();
+        }
     }
 }

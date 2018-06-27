@@ -7,13 +7,13 @@
         ResizeMode="CanMinimize"
         mc:Ignorable="d"
         Title="CreateRoom" Height="600" Width="600">
-    <Grid Background="LightSkyBlue">
-        <Label Name="CreateRoomTitle" Content="Create Room" FontWeight="Bold" FontSize = "70" HorizontalAlignment="Left" />
-        
-        <Label Name="EnterRoomName" Content="Room name:" FontWeight="Bold" FontSize = "20" HorizontalAlignment="Center" Margin="-400,125,0,0" />
-        <Label Name="EnterNumberOfPlayers" Content="Number of players:" FontWeight="Bold" FontSize = "20" HorizontalAlignment="Center" Margin="-340,200,0,0" />
-        <Label Name="EnterNumberOfQuestions" Content="Number of questions:" FontWeight="Bold" FontSize = "20" HorizontalAlignment="Center" Margin="-320,275,0,0" />
-        <Label Name="EnterTimeForQuestion" Content="Time for question:" FontWeight="Bold" FontSize = "20" HorizontalAlignment="Center" Margin="-350,350,0,0" />
+    <Grid >
+        <Label Name="CreateRoomTitle" Content="Create Room" FontWeight="Bold" FontSize = "70" HorizontalAlignment="Left" Foreground="White" />
+
+        <Label Name="EnterRoomName" Content="Room name:" FontWeight="Bold" FontSize = "20" HorizontalAlignment="Center" Margin="-400,125,0,0" Foreground="White" />
+        <Label Name="EnterNumberOfPlayers" Content="Number of players:" FontWeight="Bold" FontSize = "20" HorizontalAlignment="Center" Margin="-340,200,0,0" Foreground="White" />
+        <Label Name="EnterNumberOfQuestions" Content="Number of questions:" FontWeight="Bold" FontSize = "20" HorizontalAlignment="Center" Margin="-320,275,0,0" Foreground="White" />
+        <Label Name="EnterTimeForQuestion" Content="Time for question:" FontWeight="Bold" FontSize = "20" HorizontalAlignment="Center" Margin="-350,350,0,0" Foreground="White" />
 
         <TextBox Name="Name" Margin="285,125,157,414" Width="150" Height="30" Background="White" FontSize="14"/>
         <TextBox Name="Players" Margin="285,200,157,339" Width="150" Height="30" Background="White" FontSize="14"/>

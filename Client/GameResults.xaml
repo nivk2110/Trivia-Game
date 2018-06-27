@@ -7,6 +7,6 @@
         mc:Ignorable="d"
         ResizeMode="CanMinimize"
         Title="GameResults" Height="320" Width="500">
-    <Grid Name="DynamicGrid" Background="LightSkyBlue">
+    <Grid Name="DynamicGrid" >
     </Grid>
 </Window>

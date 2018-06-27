@@ -30,6 +30,10 @@ namespace ClientGUI
             InitializeComponent();
             WindowStartupLocation = System.Windows.WindowStartupLocation.CenterScreen;
             _clientSocket = socket;
+
+            ImageBrush myBrush = new ImageBrush();
+            myBrush.ImageSource = new BitmapImage(new Uri(GlobalVar.PATH, UriKind.Absolute));
+            this.Background = myBrush;
         }
         private void SignupButtun(object sender, RoutedEventArgs e)
         {

@@ -57,6 +57,10 @@ namespace ClientGUI
             InitializeComponent();
             WindowStartupLocation = System.Windows.WindowStartupLocation.CenterScreen;
 
+            ImageBrush myBrush = new ImageBrush();
+            myBrush.ImageSource = new BitmapImage(new Uri(GlobalVar.PATH, UriKind.Absolute));
+            this.Background = myBrush;
+
             RoomName.Content = _roomName;
             TimeCount.Content = time.ToString();
             timer.Interval = new TimeSpan(0, 0, 1);
@@ -336,39 +340,6 @@ namespace ClientGUI
                 timerSleep.Stop();
                 restartTimer();
             }
-        }
-
-        private void ExitClick(object sender, RoutedEventArgs e)
-        {
-            int code = LEAVE_GAME;
-            string msg = "" + (char)code + (char)0 + (char)0 + (char)0 + (char)0;
-
-            NetworkStream netStream = _clientSocket.GetStream();
-
-            if (netStream.CanWrite)
-            {
-                Byte[] sendBytes = Encoding.UTF8.GetBytes(msg);
-                netStream.Write(sendBytes, 0, sendBytes.Length);
-            }
-
-            if (netStream.CanRead)
-            {
-                // Reads NetworkStream into a byte buffer.
-                byte[] bytes = new byte[_clientSocket.ReceiveBufferSize];
-
-                // Read can return anything from 0 to numBytesToRead. 
-                // This method blocks until at least one byte is read.
-                netStream.Read(bytes, 0, (int)_clientSocket.ReceiveBufferSize);
-
-                // Returns the data received from the host to the console.
-                string returndata = Encoding.UTF8.GetString(bytes);
-            }
-
-            timer.Stop();
-            timerSleep.Stop();
-            Menu m = new Menu(_username, _clientSocket);
-            m.Show();
-            this.Close();
         }
     }
 }

@@ -31,6 +31,10 @@ namespace ClientGUI
             InitializeComponent();
             WindowStartupLocation = System.Windows.WindowStartupLocation.CenterScreen;
 
+            ImageBrush myBrush = new ImageBrush();
+            myBrush.ImageSource = new BitmapImage(new Uri(GlobalVar.PATH, UriKind.Absolute));
+            this.Background = myBrush;
+
             HelloUser.Content = ("Hello " + username);
             _clientSocket = temp;
             _username = username;
@@ -40,7 +44,7 @@ namespace ClientGUI
             int code = SIGN_OUT_CODE;
             int length = 0;
             string msg = "" + (char)code + (char)length + (char)0 + (char)0 + (char)0;
-            
+
             NetworkStream netStream = _clientSocket.GetStream();
 
             if (netStream.CanWrite)
@@ -94,6 +98,13 @@ namespace ClientGUI
         private void BestScoreButton(object sender, RoutedEventArgs e)
         {
             BestScore j = new BestScore(_username, _clientSocket);
+            j.Show();
+            this.Close();
+        }
+
+        private void MyStatusButton(object sender, RoutedEventArgs e)
+        {
+            MyStatus j = new MyStatus(_username, _clientSocket);
             j.Show();
             this.Close();
         }

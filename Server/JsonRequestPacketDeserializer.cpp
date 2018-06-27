@@ -47,3 +47,11 @@ SubmitAnswerRequest JsonRequestPacketDeserializer::deserializeSubmitAnswerReques
 	SubmitAnswerRequest request = j;
 	return request;
 }
+
+GetMyStatusRequest JsonRequestPacketDeserializer::deserializeGetMyStatusRequest(vector<uint8_t> buffer)
+{
+	string str(buffer.begin() + 5, buffer.end());
+	json j = json::parse(str);
+	GetMyStatusRequest request = j;
+	return request;
+}

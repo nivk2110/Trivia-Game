@@ -4,7 +4,6 @@ Game::Game(vector<Question> questions, map<LoggedUser, GameData> players)
 {
 	m_questions = questions;
 	m_players = players;
-	numOfQuestion = 0;
 }
 
 void Game::removePlayer(LoggedUser user)
@@ -26,7 +25,7 @@ void Game::removePlayer(LoggedUser user)
 	}
 }
 
-void Game::submitAnswer(LoggedUser user, bool answeredCorrect, unsigned int time)
+void Game::submitAnswer(LoggedUser user, bool answeredCorrect, unsigned int time, int numOfQuestion)
 {
 	map<LoggedUser, GameData>::iterator it;
 	map<LoggedUser, GameData>::iterator position;
@@ -48,7 +47,6 @@ void Game::submitAnswer(LoggedUser user, bool answeredCorrect, unsigned int time
 		position->second.wrongAnswerCount++;
 	}
 	position->second.averageAnswerTime += time;
-	numOfQuestion++;
 	if (numOfQuestion < m_questions.size())
 	{
 		position->second.currentQuestion = m_questions[numOfQuestion];
@@ -79,11 +77,6 @@ map<LoggedUser, GameData>& Game::getPlayers()
 map<LoggedUser, GameData> Game::getPlayersConst() const
 {
 	return m_players;
-}
-
-int Game::getNumOfQuestion()
-{
-	return numOfQuestion;
 }
 
 vector<Question> Game::getQuestions() const

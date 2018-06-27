@@ -96,6 +96,7 @@ void Communicator::handleRequests(SOCKET clientSocket)
 			buff += dataStr;
 
 			cout << (int)buff[0] << endl;
+
 			cout << "(" << clientSocket << ") Request: " << buff << endl;
 
 			std::vector<uint8_t> buffer(buff.begin(), buff.end());

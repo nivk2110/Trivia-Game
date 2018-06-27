@@ -1,14 +1,14 @@
 #include "GameRequestHandler.h"
 
-GameRequestHandler::GameRequestHandler(Game game, LoggedUser user, GameManager& manager, RequestHandlerFactory& factory) : m_game(game), m_user(user), m_gameManager(manager), m_handlerFactory(factory)
+GameRequestHandler::GameRequestHandler(Game& game, LoggedUser user, GameManager& manager, RequestHandlerFactory& factory) : m_game(game), m_user(user), m_gameManager(manager), m_handlerFactory(factory)
 {
-
+	numOfQuestion = 0;
 }
 
 bool GameRequestHandler::isRequestRelevant(Request req)
 {
 	int code = (int)req.buffer[0];
-	if (code > 2 && code < 9)
+	if (code > 12 && code < 17)
 	{
 		return true;
 	}
@@ -47,7 +47,7 @@ RequestResult GameRequestHandler::getQuestion(Request request)
 {
 	Question q(m_game.getQuestionForUser(m_user));
 	GetQuestionResponse response;
-	if (m_game.getNumOfQuestion() < m_game.getQuestions().size())
+	if (numOfQuestion < m_game.getQuestions().size())
 	{
 		response = { 1, q.getQuestion(), q.getPossibleAnswers() };
 	}
@@ -64,7 +64,8 @@ RequestResult GameRequestHandler::getQuestion(Request request)
 RequestResult GameRequestHandler::submitAnswer(Request request)
 {
 	SubmitAnswerRequest req(JsonRequestPacketDeserializer::deserializeSubmitAnswerRequest(request.buffer));
-	m_game.submitAnswer(m_user, req.answeredCorrect, req.answerTime);
+	numOfQuestion++;
+	m_game.submitAnswer(m_user, req.answeredCorrect, req.answerTime, numOfQuestion);
 	SubmitAnswerResponse response{ 1 };
 	vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
 	RequestResult result{ buffer, this };
@@ -75,7 +76,7 @@ RequestResult GameRequestHandler::getGameResults(Request request)
 {
 	map<LoggedUser, GameData>::iterator position = m_game.getPlayers().find(m_user);
 	position->second.finishedGame = true;
-	position->second.averageAnswerTime /= m_game.getNumOfQuestion();
+	position->second.averageAnswerTime /= numOfQuestion;
 
 	bool allFinished = true;
 	map<LoggedUser, GameData> m(m_game.getPlayers());
@@ -88,7 +89,8 @@ RequestResult GameRequestHandler::getGameResults(Request request)
 	}
 	while (!allFinished)
 	{
-		bool allFinished = true;
+		map<LoggedUser, GameData> m(m_game.getPlayers());
+		allFinished = true;
 		for (map<LoggedUser, GameData>::const_iterator it = m.begin(); it != m.end(); ++it)
 		{
 			if (!(it->second.finishedGame))
@@ -98,12 +100,13 @@ RequestResult GameRequestHandler::getGameResults(Request request)
 		}
 	}
 	vector<PlayerResults> results;
-	for (map<LoggedUser, GameData>::const_iterator it = m.begin(); it != m.end(); ++it)
+	map<LoggedUser, GameData> m2(m_game.getPlayers());
+	for (map<LoggedUser, GameData>::const_iterator it = m2.begin(); it != m2.end(); ++it)
 	{
 		PlayerResults r{ it->first.getUsername(), it->second.correctAnswerCount, it->second.wrongAnswerCount, it->second.averageAnswerTime };
 		results.push_back(r);
 	}
-	m_gameManager.deleteGame(m_game);
+	m_gameManager.deleteGame(&m_game);
 
 	GetGameResultsResponse response{ 1, results };
 	vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);

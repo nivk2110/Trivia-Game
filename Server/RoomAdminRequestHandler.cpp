@@ -71,11 +71,15 @@ RequestResult RoomAdminRequestHandler::startGame(Request request)
 	{
 		int roomId = it->first;
 		m_roomManager.getRoomMap()[roomId].SetIsActive(true);
+		if (it->second.getAllUsers().size() == 1)
+		{
+			m_roomManager.deleteRoom(m_room.getRoomData().id);
+		}
 	}
-	m_roomManager.deleteRoom(m_room.getRoomData().id);
 	StartGameResponse response{ 1 };
 	vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
-	IRequestHandler* handler = new GameRequestHandler(m_handlerFactory.createGameRequestHandler(m_user, m_room));
+	Room r(it->second);
+	IRequestHandler* handler = new GameRequestHandler(m_handlerFactory.createGameRequestHandler(m_user, r));
 	RequestResult result{ buffer, handler };
 	return result;
 }

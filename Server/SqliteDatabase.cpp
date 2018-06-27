@@ -16,11 +16,12 @@ int deleteUser(void *data, int argc, char **argv, char **azColName)
 
 	for (int i = 0; i < argc; i++)
 	{
-		if ("username" == azColName[i])
+		string str(azColName[i]);
+		if ("username" == str)
 			username = argv[i];
-		if ("password" == azColName[i])
+		if ("password" == str)
 			password = argv[i];
-		if ("email" == azColName[i])
+		if ("email" == str)
 			email = argv[i];
 	}
 
@@ -39,15 +40,16 @@ int deleteQuestion(void *data, int argc, char **argv, char **azColName)
 
 	for (int i = 0; i < argc; i++)
 	{
-		if ("question" == azColName[i])
+		string str(azColName[i]);
+		if ("question" == str)
 			question = argv[i];
-		if ("correct_ans" == azColName[i])
+		if ("correct_ans" == str)
 			correct_ans = argv[i];
-		if ("ans2" == azColName[i])
+		if ("ans2" == str)
 			ans2 = argv[i];
-		if ("ans3" == azColName[i])
+		if ("ans3" == str)
 			ans3 = argv[i];
-		if ("ans4" == azColName[i])
+		if ("ans4" == str)
 			ans4 = argv[i];
 	}
 
@@ -67,17 +69,18 @@ int deleteScore(void *data, int argc, char **argv, char **azColName)
 
 	for (int i = 0; i < argc; i++)
 	{
-		if ("scoreID" == azColName[i])
-			scoreID = int(argv[i]);
-		if ("numOfGames" == azColName[i])
-			numOfGames = int(argv[i]);
-		if ("username" == azColName[i])
+		string str(azColName[i]);
+		if ("scoreID" == str)
+			scoreID = stoi(argv[i]);
+		if ("numOfGames" == str)
+			numOfGames = stoi(argv[i]);
+		if ("username" == str)
 			username = argv[i];
-		if ("rightAnswers" == azColName[i])
-			rightAnswers = int(argv[i]);
-		if ("wrongAnswers" == azColName[i])
-			wrongAnswers = int(argv[i]);
-		if ("avgTimeForQuestion" == azColName[i])
+		if ("rightAnswers" == str)
+			rightAnswers = stoi(argv[i]);
+		if ("wrongAnswers" == str)
+			wrongAnswers = stoi(argv[i]);
+		if ("avgTimeForQuestion" == str)
 			avgTimeForQuestion = atof(argv[i]);
 	}
 
@@ -93,11 +96,12 @@ int fillUsers(void *data, int argc, char **argv, char **azColName)
 
 	for (int i = 0; i < argc; i++)
 	{
-		if ("username" == azColName[i])
+		string str(azColName[i]);
+		if ("username" == str)
 			username = argv[i];
-		if ("password" == azColName[i])
+		if ("password" == str)
 			password = argv[i];
-		if ("email" == azColName[i])
+		if ("email" == str)
 			email = argv[i];
 	}
 
@@ -116,15 +120,16 @@ int fillQuestions(void *data, int argc, char **argv, char **azColName)
 
 	for (int i = 0; i < argc; i++)
 	{
-		if ("question" == azColName[i])
+		string str(azColName[i]);
+		if ("question" == str)
 			question = argv[i];
-		if ("correct_ans" == azColName[i])
+		if ("correct_ans" == str)
 			correct_ans = argv[i];
-		if ("ans2" == azColName[i])
+		if ("ans2" == str)
 			ans2 = argv[i];
-		if ("ans3" == azColName[i])
+		if ("ans3" == str)
 			ans3 = argv[i];
-		if ("ans4" == azColName[i])
+		if ("ans4" == str)
 			ans4 = argv[i];
 	}
 
@@ -143,17 +148,18 @@ int fillScores(void *data, int argc, char **argv, char **azColName)
 
 	for (int i = 0; i < argc; i++)
 	{
-		if ("scoreID" == azColName[i])
-			scoreID = int(argv[i]);
-		if ("numOfGames" == azColName[i])
-			numOfGames = int(argv[i]);
-		if ("username" == azColName[i])
+		string str(azColName[i]);
+		if ("scoreID" == str)
+			scoreID = stoi(argv[i]);
+		if ("numOfGames" == str)
+			numOfGames = stoi(argv[i]);
+		if ("username" == str)
 			username = argv[i];
-		if ("rightAnswers" == azColName[i])
-			rightAnswers = int(argv[i]);
-		if ("wrongAnswers" == azColName[i])
-			wrongAnswers = int(argv[i]);
-		if ("avgTimeForQuestion" == azColName[i])
+		if ("rightAnswers" == str)
+			rightAnswers = stoi(argv[i]);
+		if ("wrongAnswers" == str)
+			wrongAnswers = stoi(argv[i]);
+		if ("avgTimeForQuestion" == str)
 			avgTimeForQuestion = atof(argv[i]);
 	}
 
@@ -173,17 +179,18 @@ int updateScore(void *data, int argc, char **argv, char **azColName)
 
 	for (int i = 0; i < argc; i++)
 	{
-		if ("scoreID" == azColName[i])
-			scoreID = int(argv[i]);
-		if ("numOfGames" == azColName[i])
-			numOfGames = int(argv[i]);
-		if ("username" == azColName[i])
+		string str(azColName[i]);
+		if ("scoreID" == str)
+			scoreID = stoi(argv[i]);
+		if ("numOfGames" == str)
+			numOfGames = stoi(argv[i]);
+		if ("username" == str)
 			username = argv[i];
-		if ("rightAnswers" == azColName[i])
-			rightAnswers = int(argv[i]);
-		if ("wrongAnswers" == azColName[i])
-			wrongAnswers = int(argv[i]);
-		if ("avgTimeForQuestion" == azColName[i])
+		if ("rightAnswers" == str)
+			rightAnswers = stoi(argv[i]);
+		if ("wrongAnswers" == str)
+			wrongAnswers = stoi(argv[i]);
+		if ("avgTimeForQuestion" == str)
 			avgTimeForQuestion = atof(argv[i]);
 	}
 
@@ -206,20 +213,19 @@ SqliteDatabase::SqliteDatabase()
 	if (doesFileExist != 0)
 	{
 		createTables();
-
-		string sqlStatement = "SELECT * FROM User;";
-		char** errMessage = nullptr;
-		res = sqlite3_exec(_db, sqlStatement.c_str(), fillUsers, &m_Users, errMessage);
-
-		sqlStatement = "SELECT * FROM Question;";
-		errMessage = nullptr;
-		res = sqlite3_exec(_db, sqlStatement.c_str(), fillQuestions, &m_Questions, errMessage);
-
-		sqlStatement = "SELECT * FROM Score;";
-		errMessage = nullptr;
-		res = sqlite3_exec(_db, sqlStatement.c_str(), fillScores, &m_Scores, errMessage);
-
 	}
+
+	string sqlStatement = "SELECT * FROM User;";
+	char** errMessage = nullptr;
+	res = sqlite3_exec(_db, sqlStatement.c_str(), fillUsers, &m_Users, errMessage);
+
+	sqlStatement = "SELECT * FROM Question;";
+	errMessage = nullptr;
+	res = sqlite3_exec(_db, sqlStatement.c_str(), fillQuestions, &m_Questions, errMessage);
+
+	sqlStatement = "SELECT * FROM Score;";
+	errMessage = nullptr;
+	res = sqlite3_exec(_db, sqlStatement.c_str(), fillScores, &m_Scores, errMessage);
 }
 void SqliteDatabase::createTables()
 {
@@ -254,15 +260,25 @@ void SqliteDatabase::addUser(string username, string password, string email)
 	m_Users.push_back(l);
 }
 
+
 void SqliteDatabase::addQuestion(string question, string correct_ans, string ans2, string ans3, string ans4)
 {
-	string sqlStatement = "INSERT INTO Question (question, correct_ans, ans2, ans3, ans4) VALUES ('" + question + "','" + correct_ans + "','" + ans2 + "','" + ans3 + "','" + ans4 + "');";
-	char **errMessage = nullptr;
-	int res = sqlite3_exec(_db, sqlStatement.c_str(), nullptr, nullptr, errMessage);
-	if (res != SQLITE_OK)
-		throw exception("Add Question fail.");
-	Question q(question, correct_ans, ans2, ans3, ans4);
-	m_Questions.push_back(q);
+	int answer = true;
+	string sqlStatement = "SELECT count(question) From Question where question == '" + question + "';";
+	char* errMessage = nullptr;
+	int res = sqlite3_exec(_db, sqlStatement.c_str(), countUser, &answer, &errMessage);
+
+	if (!answer)
+	{
+		string sqlStatement = "INSERT INTO Question (question, correct_ans, ans2, ans3, ans4) VALUES ('" + question + "','" + correct_ans + "','" + ans2 + "','" + ans3 + "','" + ans4 + "');";
+		char **errMessage = nullptr;
+		int res = sqlite3_exec(_db, sqlStatement.c_str(), nullptr, nullptr, errMessage);
+		if (res != SQLITE_OK)
+			throw exception("Add Question fail.");
+		Question q(question, correct_ans, ans2, ans3, ans4);
+		m_Questions.push_back(q);
+	}
+
 }
 
 void SqliteDatabase::addScore(int numOfGames, string username, int rightAnswers, int wrongAnswers, double avgTimeForQuestion)
@@ -347,10 +363,11 @@ int getHightScoreUsers(void *data, int argc, char **argv, char **azColName)
 
 	for (int i = 0; i < argc; i++)
 	{
-		if ("username" == azColName[i])
+		string str(azColName[i]);
+		if ("username" == str)
 			username = argv[i];
-		if ("rightAnswers" == azColName[i])
-			score = int(argv[i]);
+		if ("rightAnswers" == str)
+			score = stoi(argv[i]);
 	}
 
 	map<LoggedUser, int>::iterator it = HightScoreAnswer.begin();
@@ -360,7 +377,7 @@ int getHightScoreUsers(void *data, int argc, char **argv, char **azColName)
 
 map<LoggedUser, int> SqliteDatabase::getHighscores()
 {
-	string sqlStatement = "SELECT * FROM Score ORDER BY rightAnswers DESC LIMIT 10;";
+	string sqlStatement = "SELECT * FROM Score ORDER BY rightAnswers DESC LIMIT 3;";
 	char **errMessage = nullptr;
 	int res = sqlite3_exec(_db, sqlStatement.c_str(), getHightScoreUsers, nullptr, errMessage);
 	if (res != SQLITE_OK)
@@ -393,7 +410,8 @@ int findEmail(void *data, int argc, char **argv, char **azColName)
 {
 	for (int i = 0; i < argc; i++)
 	{
-		if ("email" == azColName[i])
+		string str(azColName[i]);
+		if ("email" == str)
 			*(string*)data = argv[i];
 	}
 
@@ -417,15 +435,15 @@ LoggedUser SqliteDatabase::findUser(string username, string password)
 
 PlayerScore SqliteDatabase::getScoreByUsername(string username)
 {
-	bool answer;
+	int answer = true;
 	string sqlStatement = "SELECT count(username) From Score where username == '" + username + "';";
 	char* errMessage = nullptr;
+
 	int res = sqlite3_exec(_db, sqlStatement.c_str(), countUser, &answer, &errMessage);
 
 	if (answer)//user already exists
 	{
 		PlayerScore temp;
-		removeScore(username);
 		sqlStatement = "SELECT * From Score where username == '" + username + "';";
 		char* errMessage = nullptr;
 		int res = sqlite3_exec(_db, sqlStatement.c_str(), updateScore, &temp, &errMessage);
@@ -433,7 +451,7 @@ PlayerScore SqliteDatabase::getScoreByUsername(string username)
 	}
 	else
 	{
-		PlayerScore temp(-1, -1, "", -1, -1, -1);
+		PlayerScore temp(0, 0, username, 0, 0, 0);
 		return temp;
 	}
 }

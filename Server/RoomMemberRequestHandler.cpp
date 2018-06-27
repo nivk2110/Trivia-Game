@@ -118,11 +118,13 @@ void RoomMemberRequestHandler::getRoomStateThread(Request request, SOCKET client
 			else if (it->second.getRoomData().isActive == true)
 			{
 				gameStarted = true;
+				m_room = it->second;
 				GetRoomStateResponse response{ 1, it->second.getRoomData().isActive, users, m_room.getRoomData().questionCount, m_room.getRoomData().timePerQuestion, m_room.getRoomData().maxPlayers };
 				vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
 				string mess(buffer.begin(), buffer.end());
 				cout << "(" << clientSocket << ") Response: " << mess << endl;
 				send(clientSocket, mess.c_str(), mess.size(), 0);
+				m_roomManager.deleteRoom(m_room.getRoomData().id);
 			}
 		}
 		this_thread::sleep_for(chrono::seconds(1));

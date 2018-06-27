@@ -11,10 +11,12 @@ class GameManager
 {
 private:
 	IDatabase& m_database;
-	vector<Game> m_games;
+	vector<Game*> m_games;
 
 public:
 	GameManager(IDatabase& db);
-	Game createGame(Room);
-	void deleteGame(Game&);
+	Game* createGame(Room);
+	void deleteGame(Game*);
+
+	vector<Game*>& getGames();
 };

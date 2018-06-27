@@ -37,6 +37,8 @@ namespace ClientGUI
         bool _hasGameBegun;
         bool _hasExitRoom;
         string _status;
+        string _answerTimeout;
+        string _questionCount;
         private BackgroundWorker background_worker = new BackgroundWorker();
 
         void background_worker_DoWork(object sender, DoWorkEventArgs e)
@@ -92,10 +94,10 @@ namespace ClientGUI
                             if (returndata.Split(':')[0].Split('"')[1] == "answerTimeout")
                             {
                                 _status = returndata.Split(':')[6].Split('}')[0];
-                                string answerTimeout = returndata.Split(':')[1].Split(',')[0];
+                                _answerTimeout = returndata.Split(':')[1].Split(',')[0];
                                 hasGameBegun = returndata.Split(':')[2].Split(',')[0];
                                 players = returndata.Split(':')[4];
-                                string questionCount = returndata.Split(':')[5].Split(',')[0];
+                                _questionCount = returndata.Split(':')[5].Split(',')[0];
                                 string maxPlayers = returndata.Split(':')[3].Split(',')[0];
 
 
@@ -105,8 +107,8 @@ namespace ClientGUI
                                     _hasGameBegun = true;
                                 this.Dispatcher.Invoke(() =>
                                 {
-                                    RoomQuestion.Content = "Number of question: " + questionCount;
-                                    RoomTime.Content = "Time per question: " + answerTimeout;
+                                    RoomQuestion.Content = "Number of question: " + _questionCount;
+                                    RoomTime.Content = "Time per question: " + _answerTimeout;
                                     RoomMaxPlayer.Content = "Max number players: " + maxPlayers;
                                 });
 
@@ -189,7 +191,7 @@ namespace ClientGUI
             else
             {
                 //MessageBox.Show("Game Start");
-                Menu m = new Menu(_username, _clientSocket);
+                Game m = new Game(_username, _clientSocket, _roomName, _answerTimeout, _questionCount);
                 m.Show();
                 this.Close();
             }
@@ -250,16 +252,34 @@ namespace ClientGUI
 
             code = START_GAME_CODE;
             msg = "" + (char)code + (char)0 + (char)0 + (char)0 + (char)0;
-            
+
             netStream = _clientSocket.GetStream();
-            
+
             if (netStream.CanWrite)
             {
                 Byte[] sendBytes = Encoding.UTF8.GetBytes(msg);
                 netStream.Write(sendBytes, 0, sendBytes.Length);
             }
+
+            if (netStream.CanRead)
+            {
+                // Reads NetworkStream into a byte buffer.
+                byte[] bytes = new byte[_clientSocket.ReceiveBufferSize];
+
+                netStream.ReadTimeout = 100;
+                try
+                {
+                    netStream.Read(bytes, 0, (int)_clientSocket.ReceiveBufferSize);
+                }
+                catch (IOException ex)
+                {
+                }
+
+                // Returns the data received from the host to the console.
+                string returndata = Encoding.UTF8.GetString(bytes);
+            }
         }
-        
+
         private void RoomCancelledClick(object sender, RoutedEventArgs e)
         {
             List<string> items = new List<string>();
@@ -298,9 +318,9 @@ namespace ClientGUI
 
 
             msg = "" + (char)code + (char)0 + (char)0 + (char)0 + (char)0;
-            
+
             netStream = _clientSocket.GetStream();
-            
+
             if (netStream.CanWrite)
             {
                 Byte[] sendBytes = Encoding.UTF8.GetBytes(msg);

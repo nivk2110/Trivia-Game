@@ -2,12 +2,12 @@
 
 PlayerScore::PlayerScore()
 {
-	this->scoreID = -1;
-	this->numOfGames = -1;
+	this->scoreID = 0;
+	this->numOfGames = 0;
 	this->username = "";
-	this->rightAnswers = -1;
-	this->wrongAnswers = -1;
-	this->avgTimeForQuestion = -1;
+	this->rightAnswers = 0;
+	this->wrongAnswers = 0;
+	this->avgTimeForQuestion = 0;
 }
 
 PlayerScore::PlayerScore(int scoreID, int numOfGames, string username, int rightAnswers, int wrongAnswers, double avgTimeForQuestion)

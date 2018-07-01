@@ -7,10 +7,34 @@
         mc:Ignorable="d"
         ResizeMode="CanMinimize"
         Title="Menu" Height="650" Width="700">
-    <Grid >
+    <Window.Resources>
+        <Style x:Key="MyButton" TargetType="Button">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Name="border" 
+                            Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="BorderThickness" Value="1" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <Grid Name="grid">
         <Label Name="RoomName" Content="(Room Name)" FontWeight="Bold" FontSize = "40" HorizontalAlignment="Center" Foreground="White" />
         <Label Name="QuestionsCount" Content="Question 1/5" FontSize = "40" HorizontalAlignment="Center" Margin="0,90,0,0" Foreground="White"/>
-        <Label Name="TheQuestion" Content="What is DNS?" FontSize = "35" Margin="10,150,10,401" Background="White" HorizontalAlignment="Center" />
+
+        <Label HorizontalAlignment="Stretch" Margin="0,-250,0,0" HorizontalContentAlignment="Center" Background="White" FontSize="30" Height="60" Width="670">
+            <Viewbox StretchDirection="DownOnly" Stretch="Uniform">
+                <ContentControl Name="TheQuestion" Content="" HorizontalAlignment="Center"/>
+            </Viewbox>
+        </Label>
 
         <Button Name="Answer1" FontWeight="Bold" FontSize = "20" Margin="0,-75,0,0"  Width="500" Height="70" Content="Correct" Click="Answer1Click"/>
         <Button Name="Answer2" FontWeight="Bold" FontSize = "20" Margin="0,75,0,0"  Width="500" Height="70" Content="Wrong" Click="Answer2Click"/>

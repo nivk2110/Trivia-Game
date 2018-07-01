@@ -6,19 +6,19 @@
         xmlns:local="clr-namespace:ClientGUI"
         mc:Ignorable="d"
         ResizeMode="CanMinimize"
-        Title="SignUp" Height="600" Width="600">
+        Title="SignUp" Height="600" Width="700">
     <Grid >
-        <Label Name="signupTitle" Content="Signup" FontWeight="Bold" FontSize = "70" HorizontalAlignment="Left" Foreground="White" Margin="40,0,0,0" />
-        <Label Name="EnterUserName" Content="UserName:" FontWeight="Bold" FontSize = "20" HorizontalAlignment="Center" Margin="-370,125,0,0" Foreground="White" />
-        <Label Name="EnterPassword" Content="Password:" FontWeight="Bold" FontSize = "20" HorizontalAlignment="Center" Margin="-372,200,0,0" Foreground="White" />
-        <Label Name="EnterEmail" Content="Email:" FontWeight="Bold" FontSize = "20" HorizontalAlignment="Center" Margin="-407,275,0,0" Foreground="White" />
+        <Label Name="signupTitle" Content="Signup" FontWeight="Bold" FontSize = "70" HorizontalAlignment="Center" Foreground="White" Margin="0,0,0,450" />
+        <Label Name="EnterUserName" Content="Username:" FontWeight="Bold" FontSize = "20" HorizontalAlignment="Left" Margin="150,160,0,350" Foreground="White" />
+        <Label Name="EnterPassword" Content="Password:" FontWeight="Bold" FontSize = "20" HorizontalAlignment="Left" Margin="150,245,0,250" Foreground="White" />
+        <Label Name="EnterEmail" Content="Email:" FontWeight="Bold" FontSize = "20" HorizontalAlignment="Left" Margin="150,330,0,180" Foreground="White" />
 
-        <TextBox Name="UserName" Margin="-330,-200,0,0" Width="150" Height="30" Background="White" FontSize="16" VerticalContentAlignment="Center"/>
-        <TextBox Name="Password" Margin="-330,-60,0,0" Width="150" Height="30" Background="White" FontSize="16" VerticalContentAlignment="Center"/>
-        <TextBox Name="Email" Margin="-330,100,0,0" Width="150" Height="30" Background="White" FontSize="16" VerticalContentAlignment="Center"/>
-        
-        <Button Name="Signup" FontWeight="Bold" FontSize = "20" Margin="-50,300,0,0" Width="130" Height="60" Content="Signup" Click="SignupButtun"/>
-        <Button Name="Back" FontWeight="Bold" FontSize = "12" Margin="-50,425,0,0" Width="80" Height="30" Content="Back" Click="BackButtun"/>
+        <TextBox Name="UserName" Margin="280,-200,170,0" Width="200" Height="35" Background="White" FontSize="18" VerticalContentAlignment="Center"/>
+        <TextBox Name="Password" Margin="280,-30,170,0" Width="200" Height="35" Background="White" FontSize="18" VerticalContentAlignment="Center"/>
+        <TextBox Name="Email" Margin="280,140,170,0" Width="200" Height="35" Background="White" FontSize="18" VerticalContentAlignment="Center"/>
+
+        <Button Name="Signup" FontWeight="Bold" FontSize = "22" Margin="130,360,0,0" Width="200" Height="55" Content="Signup" Click="SignupButtun" HorizontalAlignment="Left"/>
+        <Button Name="Back" FontWeight="Bold" FontSize = "22" Margin="360,360,0,0" Width="200" Height="55" Content="Cancel" Click="BackButtun" HorizontalAlignment="Left"/>
 
     </Grid>
 </Window>

@@ -47,13 +47,15 @@ namespace ClientGUI
             }
             catch
             {
-                MessageBox.Show("Invalid email");
+                UnableWindow m = new UnableWindow("signup", "Invalid email");
+                m.ShowDialog();
                 return;
             }
 
             if (userName == "" || password == "" || email == "")
             {
-                MessageBox.Show("Please fill all fields");
+                UnableWindow m = new UnableWindow("signup", "Please fill all fields");
+                m.ShowDialog();
                 return;
             }
 
@@ -89,7 +91,10 @@ namespace ClientGUI
                     this.Close();
                 }
                 if (returndata.Contains("{\"status\":0}"))
-                    MessageBox.Show("Username already exists, try again.");
+                {
+                    UnableWindow m = new UnableWindow("signup", "Username already exists, try again");
+                    m.ShowDialog();
+                }
             }
         }
         private void BackButtun(object sender, RoutedEventArgs e)

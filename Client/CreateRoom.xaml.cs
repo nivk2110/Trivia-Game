@@ -54,27 +54,32 @@ namespace ClientGUI
 
             if (time == "" || name == "" || players == "" || questions == "")
             {
-                MessageBox.Show("Please fill all fields");
+                UnableWindow m = new UnableWindow("create room", "Please fill all fields");
+                m.ShowDialog();
                 return;
             }
             else if (!(int.TryParse(time, out int n)) || !(int.TryParse(players, out n)) || !(int.TryParse(questions, out n)))
             {
-                MessageBox.Show("Please enter valid input");
+                UnableWindow m = new UnableWindow("create room", "Please enter valid input");
+                m.ShowDialog();
                 return;
             }
             else if (Int32.Parse(players) < 1)
             {
-                MessageBox.Show("wrong number of players");
+                UnableWindow m = new UnableWindow("create room", "wrong number of players");
+                m.ShowDialog();
                 return;
             }
             else if (Int32.Parse(questions) < 1)
             {
-                MessageBox.Show("wrong namber of question");
+                UnableWindow m = new UnableWindow("create room", "wrong namber of question");
+                m.ShowDialog();
                 return;
             }
             else if (Int32.Parse(time) < 1)
             {
-                MessageBox.Show("wrong time");
+                UnableWindow m = new UnableWindow("create room", "wrong time");
+                m.ShowDialog();
                 return;
             }
 
@@ -112,10 +117,8 @@ namespace ClientGUI
                 }
                 else if (returndata.Contains("\"status\":0"))
                 {
-                    MessageBox.Show("Room name is already exists, try again.");
-                    CreateRoom c = new CreateRoom(_username, _clientSocket);
-                    c.Show();
-                    this.Close();
+                    UnableWindow m = new UnableWindow("create room", "Room name is already exists, try again");
+                    m.ShowDialog();
                 }
             }
         }

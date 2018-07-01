@@ -62,9 +62,11 @@ namespace ClientGUI
                 // Returns the data received from the host to the console.
                 string returndata = Encoding.UTF8.GetString(bytes);
 
+                double time = Convert.ToDouble(returndata.Split(':')[1].Split(',')[0]);
+
                 this.Dispatcher.Invoke(() =>
                 {
-                    avgTime.Text += returndata.Split(':')[1].Split(',')[0];
+                    avgTime.Text += String.Format("{0:0.00}", time); ;
                     numberOfGames.Text += returndata.Split(':')[2].Split(',')[0];
                     numberOfRightAnswers.Text += returndata.Split(':')[3].Split(',')[0];
                     numberOfWrongAnswers.Text += returndata.Split(':')[4].Split('}')[0];

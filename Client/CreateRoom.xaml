@@ -6,22 +6,22 @@
         xmlns:local="clr-namespace:ClientGUI"
         ResizeMode="CanMinimize"
         mc:Ignorable="d"
-        Title="CreateRoom" Height="600" Width="600">
+        Title="CreateRoom" Height="600" Width="700">
     <Grid >
-        <Label Name="CreateRoomTitle" Content="Create Room" FontWeight="Bold" FontSize = "70" HorizontalAlignment="Left" Foreground="White" />
+        <Label Name="CreateRoomTitle" Content="Create Room" FontWeight="Bold" FontSize = "65" HorizontalAlignment="Center" Foreground="White" Margin="0,0,0,450" />
 
-        <Label Name="EnterRoomName" Content="Room name:" FontWeight="Bold" FontSize = "20" HorizontalAlignment="Center" Margin="-400,125,0,0" Foreground="White" />
-        <Label Name="EnterNumberOfPlayers" Content="Number of players:" FontWeight="Bold" FontSize = "20" HorizontalAlignment="Center" Margin="-340,200,0,0" Foreground="White" />
-        <Label Name="EnterNumberOfQuestions" Content="Number of questions:" FontWeight="Bold" FontSize = "20" HorizontalAlignment="Center" Margin="-320,275,0,0" Foreground="White" />
-        <Label Name="EnterTimeForQuestion" Content="Time for question:" FontWeight="Bold" FontSize = "20" HorizontalAlignment="Center" Margin="-350,350,0,0" Foreground="White" />
+        <Label Name="EnterRoomName" Content="Room name:" FontWeight="Bold" FontSize = "20" HorizontalAlignment="Left" Margin="130,135,0,350" Foreground="White" />
+        <Label Name="EnterNumberOfPlayers" Content="Number of players:" FontWeight="Bold" FontSize = "20" HorizontalAlignment="Left" Margin="130,210,0,300" Foreground="White" />
+        <Label Name="EnterNumberOfQuestions" Content="Number of questions:" FontWeight="Bold" FontSize = "20" HorizontalAlignment="Left" Margin="130,285,0,230" Foreground="White" />
+        <Label Name="EnterTimeForQuestion" Content="Time for question:" FontWeight="Bold" FontSize = "20" HorizontalAlignment="Left" Margin="130,360,0,150" Foreground="White" />
 
-        <TextBox Name="Name" Margin="285,125,157,414" Width="150" Height="30" Background="White" FontSize="14"/>
-        <TextBox Name="Players" Margin="285,200,157,339" Width="150" Height="30" Background="White" FontSize="14"/>
-        <TextBox Name="Questions" Margin="285,275,157,264" Width="150" Height="30" Background="White" FontSize="14" RenderTransformOrigin="0.473,1.567"/>
-        <TextBox Name="Time" Margin="285,350,157,189" Width="150" Height="30" Background="White" RenderTransformOrigin="0.473,1.567" FontSize="14"/>
+        <TextBox Name="Name" Margin="230,0,0,250" Width="200" Height="35" Background="White" FontSize="18" VerticalContentAlignment="Center"/>
+        <TextBox Name="Players" Margin="230,0,0,100" Width="200" Height="35" Background="White" FontSize="18" VerticalContentAlignment="Center"/>
+        <TextBox Name="Questions" Margin="230,50,0,0" Width="200" Height="35" Background="White" FontSize="18" VerticalContentAlignment="Center"/>
+        <TextBox Name="Time" Margin="230,200,0,0" Width="200" Height="35" Background="White" FontSize="18" VerticalContentAlignment="Center"/>
 
-        <Button Name="Send" FontWeight="Bold" FontSize = "20" Margin="-50,400,0,0" Width="130" Height="60" Content="Send" Click="SendButton"/>
-        <Button Name="Back" FontWeight="Bold" FontSize = "12" Margin="-50,500,0,0" Width="80" Height="30" Content="Back" Click="BackButton"/>
+        <Button Name="Send" FontWeight="Bold" FontSize = "22" Margin="130,400,0,0" Width="200" Height="55" Content="Create" Click="SendButton" HorizontalAlignment="Left"/>
+        <Button Name="Back" FontWeight="Bold" FontSize = "22" Margin="360,400,0,0" Width="200" Height="55" Content="Cancel" Click="BackButton" HorizontalAlignment="Left"/>
 
     </Grid>
 </Window>

@@ -70,15 +70,15 @@ namespace ClientGUI
                     {
                         if (names[2].Contains(',') && !names[2].Contains("\"status\""))
                         {
-                            user1Str = names[2].Split(',')[2].Replace('"', ' ') + " - " + names[2].Split(',')[1].Split('[')[1];
+                            user1Str = names[2].Split(',')[2].Replace('"', ' ') + "- " + names[2].Split(',')[1].Split('[')[1];
                         }
                         if (names[1].Contains(',') && !names[1].Contains("\"status\""))
                         {
-                            user2Str = names[1].Split(',')[2].Replace('"', ' ') + " - " + names[1].Split(',')[1].Split('[')[1];
+                            user2Str = names[1].Split(',')[2].Replace('"', ' ') + "- " + names[1].Split(',')[1].Split('[')[1];
                         }
                         if (names[0].Contains(',') && !names[0].Contains("\"status\""))
                         {
-                            user3Str = names[0].Split(',')[1].Replace('"', ' ') + " - " + names[0].Split(',')[0].Split('[')[2];
+                            user3Str = names[0].Split(',')[1].Replace('"', ' ') + "- " + names[0].Split(',')[0].Split('[')[2];
                         }
                     }
 

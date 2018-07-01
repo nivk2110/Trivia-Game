@@ -44,7 +44,8 @@ namespace ClientGUI
 
             if (userName == "" || password == "")
             {
-                MessageBox.Show("Please fill all fields");
+                UnableWindow m = new UnableWindow("login", "Please fill all fields");
+                m.ShowDialog();
                 return;
             }
 
@@ -81,13 +82,13 @@ namespace ClientGUI
                 }
                 if (returndata.Contains("\"status\":0"))
                 {
-                    UnableToLogin m = new UnableToLogin("Wrong username or password. Try again");
+                    UnableWindow m = new UnableWindow("login", "Wrong username or password. Try again");
                     m.ShowDialog();
                 }
 
                 if (returndata.Contains("\"status\":2"))
                 {
-                    UnableToLogin m = new UnableToLogin("User already logged in");
+                    UnableWindow m = new UnableWindow("login", "User already logged in");
                     m.ShowDialog();
                 }
             }

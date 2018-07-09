@@ -4,6 +4,11 @@
 #include "SqliteDatabase.h"
 #include "LoggedUser.h"
 
+#define USERNAME_ALREADY_EXIST 2
+#define SUCCEEDED 1
+#define USERNAME_DOES_NOT_EXIST 0
+#define UNABLE_TO_SIGNUP 0
+
 class LoginManager
 {
 private:

@@ -1,3 +1,3 @@
 server_ip=127.0.0.1
 port=5555
-path=C:\Users\magshimim\Documents\Magshimim\advanced programming\trivia project\client\client\background.png
+path=C:\background.png

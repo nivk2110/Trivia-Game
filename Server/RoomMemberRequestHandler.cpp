@@ -10,7 +10,7 @@ RoomMemberRequestHandler::RoomMemberRequestHandler(Room room, LoggedUser user, R
 bool RoomMemberRequestHandler::isRequestRelevant(Request request)
 {
 	int code = (int)request.buffer[0];
-	if (code > 10 && code < 13)
+	if (code >= GET_ROOM_STATE_CODE && code <= LEAVE_ROOM_CODE)
 	{
 		return true;
 	}
@@ -60,7 +60,7 @@ RequestResult RoomMemberRequestHandler::leaveRoom(Request request)
 	if (found)
 	{
 		m_roomManager.getRoomMap()[roomId].removeUser(m_user.getUsername());
-		LeaveRoomResponse response{ 1 };
+		LeaveRoomResponse response{ SUCCEEDED };
 		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
 		IRequestHandler* handler = new MenuRequestHandler(m_handlerFactory.createMenuRequestHandler(m_user));
 		RequestResult result{ buffer, handler };
@@ -68,7 +68,7 @@ RequestResult RoomMemberRequestHandler::leaveRoom(Request request)
 	}
 	else
 	{
-		LeaveRoomResponse response{ 0 };
+		LeaveRoomResponse response{ UNABLE_TO_LEAVE_ROOM };
 		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
 		RequestResult result{ buffer, this };
 		return result;

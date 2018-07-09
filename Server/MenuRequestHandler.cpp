@@ -8,7 +8,7 @@ MenuRequestHandler::MenuRequestHandler(LoggedUser user, RoomManager& manager, Hi
 bool MenuRequestHandler::isRequestRelevant(Request req)
 {
 	int code = (int)req.buffer[0];
-	if (code > 2 && code < 9 || code == 17)
+	if (code >= LOGOUT_CODE && code <= GET_HIGHSCORE_CODE || code == GET_STATUS_CODE)
 	{
 		return true;
 	}
@@ -60,7 +60,7 @@ RequestResult MenuRequestHandler::createRoom(Request request)
 	MenuRequestHandler::roomCount++;
 	if (m_roomManager.createRoom(m_user, data))
 	{
-		CreateRoomResponse response{ 1 };
+		CreateRoomResponse response{ SUCCEEDED };
 		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
 		Room r(data, m_user);
 		IRequestHandler* handler = new RoomAdminRequestHandler(m_handlerFactory.createRoomAdminRequestHandler(m_user, r));
@@ -69,7 +69,7 @@ RequestResult MenuRequestHandler::createRoom(Request request)
 	}
 	else
 	{
-		CreateRoomResponse response{ 0 };
+		CreateRoomResponse response{ ROOM_NAME_ALREADY_EXIST };
 		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
 		RequestResult result{ buffer, this };
 		return result;
@@ -118,7 +118,7 @@ RequestResult MenuRequestHandler::joinRoom(Request request)
 	if (added)
 	{
 		m_roomManager.getRoomMap()[joinRequest.roomId].addUser(m_user);
-		JoinRoomResponse response{ 1 };
+		JoinRoomResponse response{ SUCCEEDED };
 		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
 		Room r(m_roomManager.getRoomMap()[joinRequest.roomId].getRoomData(), m_user);
 		IRequestHandler* handler = new RoomMemberRequestHandler(m_handlerFactory.createRoomMemberRequestHandler(m_user, r));
@@ -127,7 +127,7 @@ RequestResult MenuRequestHandler::joinRoom(Request request)
 	}
 	else
 	{
-		JoinRoomResponse response{ 0 };
+		JoinRoomResponse response{ ROOM_DOESNT_EXIST };
 		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
 		RequestResult result{ buffer, this };
 		return result;
@@ -215,7 +215,7 @@ RequestResult MenuRequestHandler::getHighscores(Request)
 
 	sort(highscores.begin(), highscores.end());
 
-	HighscoreResponse response{ 1, highscores };
+	HighscoreResponse response{ SUCCEEDED, highscores };
 	vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
 	RequestResult result{ buffer, this };
 	return result;
@@ -245,7 +245,7 @@ RequestResult MenuRequestHandler::signout(Request request)
 {
 	if (m_handlerFactory.GetLoginManager().logout(m_user.getUsername()))
 	{
-		LogoutResponse response{ 1 };
+		LogoutResponse response{ SUCCEEDED };
 		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
 		IRequestHandler* handler = new LoginRequestHandler(m_handlerFactory.createLoginRequestHandler());
 		RequestResult result{ buffer, handler };//temp - other page
@@ -253,7 +253,7 @@ RequestResult MenuRequestHandler::signout(Request request)
 	}
 	else
 	{
-		LogoutResponse response{ 0 };
+		LogoutResponse response{ UNABLE_TO_SIGNOUT };
 		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
 		RequestResult result{ buffer, this };
 		return result;

@@ -42,7 +42,7 @@ namespace ClientGUI
         private DispatcherTimer timer = new DispatcherTimer();
         private DispatcherTimer timerSleep = new DispatcherTimer();
         private int time;
-        private int sleepTime;
+        private double sleepTime;
 
         public Game(string username, TcpClient temp, string roomName, string answerTime, string questionCount)
         {
@@ -65,6 +65,10 @@ namespace ClientGUI
             TimeCount.Content = time.ToString();
             timer.Interval = new TimeSpan(0, 0, 1);
             timer.Tick += timer_Tick;
+
+            timerSleep.Interval = TimeSpan.FromSeconds(0.5);
+            timerSleep.Tick += timer_Tick_sleep;
+
             restartTimer();
         }
 
@@ -89,7 +93,7 @@ namespace ClientGUI
             {
                 if (getQuestion())
                 {
-                    QuestionsCount.Content = "Question" + _currentQuestionCount.ToString() + "/" + _questionCount;
+                    QuestionsCount.Content = "Question " + _currentQuestionCount.ToString() + "/" + _questionCount;
                     TimeCount.Content = time.ToString();
                     timer.Start();
                 }
@@ -185,12 +189,14 @@ namespace ClientGUI
             if (checkAnswer(ans))
             {
                 Answer1.Background = new SolidColorBrush(Colors.Green);
+                Answer1.Style = Resources["MyButton"] as Style;
                 submitAnswer(true, Convert.ToInt32(_answerTimeout) - time);
                 sleep();
             }
             else
             {
                 Answer1.Background = new SolidColorBrush(Colors.Red);
+                Answer1.Style = Resources["MyButton"] as Style;
                 submitAnswer(false, Convert.ToInt32(_answerTimeout) - time);
                 sleep();
             }
@@ -203,12 +209,14 @@ namespace ClientGUI
             if (checkAnswer(ans))
             {
                 Answer2.Background = new SolidColorBrush(Colors.Green);
+                Answer2.Style = Resources["MyButton"] as Style;
                 submitAnswer(true, Convert.ToInt32(_answerTimeout) - time);
                 sleep();
             }
             else
             {
                 Answer2.Background = new SolidColorBrush(Colors.Red);
+                Answer2.Style = Resources["MyButton"] as Style;
                 submitAnswer(false, Convert.ToInt32(_answerTimeout) - time);
                 sleep();
             }
@@ -221,12 +229,14 @@ namespace ClientGUI
             if (checkAnswer(ans))
             {
                 Answer3.Background = new SolidColorBrush(Colors.Green);
+                Answer3.Style = Resources["MyButton"] as Style;
                 submitAnswer(true, Convert.ToInt32(_answerTimeout) - time);
                 sleep();
             }
             else
             {
                 Answer3.Background = new SolidColorBrush(Colors.Red);
+                Answer3.Style = Resources["MyButton"] as Style;
                 submitAnswer(false, Convert.ToInt32(_answerTimeout) - time);
                 sleep();
             }
@@ -239,12 +249,14 @@ namespace ClientGUI
             if (checkAnswer(ans))
             {
                 Answer4.Background = new SolidColorBrush(Colors.Green);
+                Answer4.Style = Resources["MyButton"] as Style;
                 submitAnswer(true, Convert.ToInt32(_answerTimeout) - time);
                 sleep();
             }
             else
             {
                 Answer4.Background = new SolidColorBrush(Colors.Red);
+                Answer4.Style = Resources["MyButton"] as Style;
                 submitAnswer(false, Convert.ToInt32(_answerTimeout) - time);
                 sleep();
             }
@@ -287,9 +299,7 @@ namespace ClientGUI
 
         public void sleep()
         {
-            sleepTime = 1;
-            timerSleep.Interval = new TimeSpan(0, 0, 1);
-            timerSleep.Tick += timer_Tick_sleep;
+            sleepTime = 0.5;
             timerSleep.Start();
         }
 
@@ -306,9 +316,13 @@ namespace ClientGUI
             this.Dispatcher.Invoke(() =>
             {
                 Answer1.Background = new SolidColorBrush(Colors.Red);
+                Answer1.Style = Resources["MyButton"] as Style;
                 Answer2.Background = new SolidColorBrush(Colors.Red);
+                Answer2.Style = Resources["MyButton"] as Style;
                 Answer3.Background = new SolidColorBrush(Colors.Red);
+                Answer3.Style = Resources["MyButton"] as Style;
                 Answer4.Background = new SolidColorBrush(Colors.Red);
+                Answer4.Style = Resources["MyButton"] as Style;
             });
             sleep();
         }
@@ -338,6 +352,10 @@ namespace ClientGUI
             else
             {
                 timerSleep.Stop();
+                Answer1.ClearValue(Button.StyleProperty);
+                Answer2.ClearValue(Button.StyleProperty);
+                Answer3.ClearValue(Button.StyleProperty);
+                Answer4.ClearValue(Button.StyleProperty);
                 restartTimer();
             }
         }

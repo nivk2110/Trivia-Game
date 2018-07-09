@@ -50,6 +50,8 @@ namespace ClientGUI
             _clientSocket = temp;
             _username = username;
 
+            UsersList.Visibility = Visibility.Collapsed;
+
             ts1 = new ThreadStart(background_worker_DoWork);
             t1 = new Thread(ts1);
             t1.IsBackground = true;
@@ -100,10 +102,36 @@ namespace ClientGUI
                         {
                             items.Add(name.Replace('"', ' '));
                         }
-                        this.Dispatcher.Invoke(() =>
+                        bool isEmpty = !items.Any();
+                        if (isEmpty)
                         {
-                            UsersList.ItemsSource = items;
-                        });
+                            this.Dispatcher.Invoke(() =>
+                            {
+                                UsersList.Visibility = Visibility.Collapsed;
+                            });
+                        }
+                        else
+                        {
+                            this.Dispatcher.Invoke(() =>
+                            {
+                                UsersList.Visibility = Visibility.Visible;
+                                UsersList.Items.Clear();
+                                int count = 0;
+                                foreach (string item in items)
+                                {
+                                    if (count > 0)
+                                    {
+                                        UsersList.Items.Add(new Separator());
+                                        UsersList.Items.Add(item);
+                                    }
+                                    else
+                                    {
+                                        UsersList.Items.Add(item);
+                                    }
+                                    count++;
+                                }
+                            });
+                        }
                     }
                     else if (returndata.Split('[').Length == 1)
                     {
@@ -145,6 +173,7 @@ namespace ClientGUI
                         if (data != "")
                         {
                             int count = data.Split('{').Length - 1;
+                            int counter = 0;
                             foreach (string line in data.Split('{'))
                             {
                                 if (line != "")
@@ -155,7 +184,16 @@ namespace ClientGUI
                                     int id = Convert.ToInt32(idStr);
                                     this.Dispatcher.Invoke(() =>
                                     {
-                                        RoomList.Items.Add(name);
+                                        if (counter > 0)
+                                        {
+                                            RoomList.Items.Add(new Separator());
+                                            RoomList.Items.Add(name);
+                                        }
+                                        else
+                                        {
+                                            RoomList.Items.Add(name);
+                                        }
+                                        counter++;
                                     });
                                     rooms.Add(name, id);
                                 }

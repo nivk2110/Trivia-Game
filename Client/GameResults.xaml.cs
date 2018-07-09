@@ -60,7 +60,7 @@ namespace ClientGUI
                 user.FontSize = 22;
                 user.FontWeight = FontWeights.Bold;
                 user.Margin = new Thickness(85, 0, 0, 0);
-                user.Foreground = System.Windows.Media.Brushes.Blue;
+                user.Foreground = System.Windows.Media.Brushes.White;
                 user.HorizontalAlignment = HorizontalAlignment.Center;
                 user.VerticalAlignment = VerticalAlignment.Center;
                 Grid.SetRow(user, i);
@@ -72,7 +72,7 @@ namespace ClientGUI
                 score.FontSize = 22;
                 score.FontWeight = FontWeights.Bold;
                 score.Margin = new Thickness(30, 0, 0, 0);
-                score.Foreground = System.Windows.Media.Brushes.Blue;
+                score.Foreground = System.Windows.Media.Brushes.White;
                 score.HorizontalAlignment = HorizontalAlignment.Left;
                 score.VerticalAlignment = VerticalAlignment.Center;
                 Grid.SetRow(score, i);

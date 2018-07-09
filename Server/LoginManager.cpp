@@ -21,13 +21,13 @@ int LoginManager::login(string username, string password)
 	{
 		if (it->getUsername() == username)
 		{
-			return 2;
+			return USERNAME_ALREADY_EXIST;
 		}
 	}
 	if (m_database.doesUsernameAndPasswordExist(username, password))
 	{
 		m_loggedUsers.push_back(LoggedUser(username));
-		return true;
+		return SUCCEEDED;
 	}
 	return 0;
 }

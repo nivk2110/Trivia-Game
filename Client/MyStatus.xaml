@@ -10,7 +10,7 @@
     <Grid >
         <Label Name="WhiteSquare" FontSize = "35" Margin="0,40,0,0" Background="White" Height="450" Width="500"/>
         <Label FontSize = "40" HorizontalAlignment="Center" Margin="0,100,0,0">
-            <TextBlock Name="MyStatusTitle" TextDecorations="Underline" Text ="My Performances : "/>
+            <TextBlock Name="MyStatusTitle" TextDecorations="Underline" Text ="My Performances"/>
         </Label>
 
         <Label FontSize = "30" HorizontalAlignment="Center" Margin="0,200,0,0">
@@ -29,6 +29,6 @@
             <TextBlock Name="avgTime" Text ="Average time for answer : "/>
         </Label>
 
-        <Button Name="Back" FontWeight="Bold" FontSize = "20" Margin="550,-500,0,0"  Width="80" Height="40" Content="Back" Click="BackButtonClick"/>
+        <Button Name="Back" FontWeight="Bold" FontSize = "20" Margin="540,-480,0,0"  Width="80" Height="40" Content="Back" Click="BackButtonClick"/>
     </Grid>
 </Window>

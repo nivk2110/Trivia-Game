@@ -11,6 +11,9 @@
 #include "JsonRequestPacketDeserializer.h"
 #include "JsonResponsePacketSerializer.h"
 
+#define SUCCEEDED 1
+#define UNABLE_TO_CLOSE_ROOM 0
+
 class RoomAdminRequestHandler : public IRequestHandler
 {
 private:

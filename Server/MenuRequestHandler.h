@@ -14,6 +14,12 @@
 #include "RoomAdminRequestHandler.h"
 #include "RoomMemberRequestHandler.h"
 
+#define USERNAME_DOES_NOT_EXIST 0
+#define ROOM_NAME_ALREADY_EXIST 0
+#define ROOM_DOESNT_EXIST 0
+#define UNABLE_TO_SIGNOUT 0
+#define SUCCEEDED 1
+
 class MenuRequestHandler : public IRequestHandler
 {
 private:

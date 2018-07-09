@@ -400,7 +400,7 @@ bool SqliteDatabase::doesUsernameAndPasswordExist(string username, string passwo
 	int answer = true;
 	if (doesUsernameExist(username))
 	{
-		string sqlStatement = "SELECT count(username) From User where password == '" + password + "';";
+		string sqlStatement = "SELECT count(username) From User where username == '" + username + "' AND password == '" + password + "';";
 		char** errMessage = nullptr;
 		int res = sqlite3_exec(_db, sqlStatement.c_str(), countUser, &answer, errMessage);
 		return answer;

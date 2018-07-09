@@ -8,6 +8,9 @@
 #include "JsonRequestPacketDeserializer.h"
 #include "JsonResponsePacketSerializer.h"
 
+#define NO_QUESTION_TO_GET 0
+#define SUCCEEDED 1
+
 using namespace std;
 
 class GameRequestHandler : public IRequestHandler

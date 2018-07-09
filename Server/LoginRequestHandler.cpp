@@ -11,17 +11,17 @@ RequestResult LoginRequestHandler::login(Request request)
 	string username = JsonRequestPacketDeserializer::deserializeLoginRequest(request.buffer).username;
 	string password = JsonRequestPacketDeserializer::deserializeLoginRequest(request.buffer).password;
 	int status = m_loginManager.login(username, password);
-	if (status == 1)
+	if (status == SUCCEEDED)
 	{
-		LoginResponse response {1};
+		LoginResponse response { SUCCEEDED };
 		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
 		IRequestHandler* handler = new MenuRequestHandler(m_handlerFactory.createMenuRequestHandler(username));
 		RequestResult result{ buffer, handler };
 		return result;
 	}
-	if (status == 2)
+	if (status == USERNAME_ALREADY_EXIST)
 	{
-		LoginResponse response {2};
+		LoginResponse response { USERNAME_ALREADY_EXIST };
 		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
 		IRequestHandler* handler = new MenuRequestHandler(m_handlerFactory.createMenuRequestHandler(username));
 		RequestResult result{ buffer, this };
@@ -29,7 +29,7 @@ RequestResult LoginRequestHandler::login(Request request)
 	}
 	else
 	{
-		LoginResponse response {0};
+		LoginResponse response { USERNAME_DOES_NOT_EXIST };
 		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
 		RequestResult result{ buffer, this };
 		return result;
@@ -43,14 +43,14 @@ RequestResult LoginRequestHandler::signup(Request request)
 	string email = JsonRequestPacketDeserializer::deserializeSignupRequest(request.buffer).email;
 	if (m_loginManager.signup(username, password, email))
 	{
-		SignupResponse response {1};
+		SignupResponse response { SUCCEEDED };
 		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
 		RequestResult result{ buffer, this };
 		return result;
 	}
 	else
 	{
-		SignupResponse response {0};
+		SignupResponse response { UNABLE_TO_SIGNUP };
 		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
 		RequestResult result{ buffer, this };
 		return result;
@@ -60,7 +60,7 @@ RequestResult LoginRequestHandler::signup(Request request)
 bool LoginRequestHandler::isRequestRelevant(Request req)
 {
 	int code = (int)req.buffer[0];
-	if (code > 0 && code < 3)
+	if (code >= LOGIN_CODE && code <= SIGNUP_CODE)
 	{
 		return true;
 	}

@@ -15,16 +15,17 @@ using System.Windows.Shapes;
 namespace ClientGUI
 {
     /// <summary>
-    /// Interaction logic for UnableToLogin.xaml
+    /// Interaction logic for UnableWindow.xaml
     /// </summary>
-    public partial class UnableToLogin : Window
+    public partial class UnableWindow : Window
     {
-        public UnableToLogin(string msg)
+        public UnableWindow(string topic, string msg)
         {
             InitializeComponent();
 
             TextBlock text = new TextBlock();
             text.Text = msg;
+            Topic.Content = "Unable to " + topic;
             text.HorizontalAlignment = HorizontalAlignment.Center;
             text.VerticalAlignment = VerticalAlignment.Center;
             DynamicGrid.Children.Add(text);

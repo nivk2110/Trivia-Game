@@ -10,6 +10,9 @@
 #include "JsonRequestPacketDeserializer.h"
 #include "JsonResponsePacketSerializer.h"
 
+#define SUCCEEDED 1
+#define UNABLE_TO_LEAVE_ROOM 0
+
 class RoomMemberRequestHandler : public IRequestHandler
 {
 private:

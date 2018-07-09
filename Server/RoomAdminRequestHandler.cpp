@@ -10,7 +10,7 @@ RoomAdminRequestHandler::RoomAdminRequestHandler(Room room, LoggedUser user, Roo
 bool RoomAdminRequestHandler::isRequestRelevant(Request request)
 {
 	int code = (int)request.buffer[0];
-	if (code > 8 && code < 12)
+	if (code >= CLOSE_ROOM_CODE && code <= GET_ROOM_STATE_CODE)
 	{
 		return true;
 	}
@@ -46,7 +46,7 @@ RequestResult RoomAdminRequestHandler::closeRoom(Request request)
 {
 	if (m_roomManager.deleteRoom(m_room.getRoomData().id))
 	{
-		CloseRoomResponse response{ 1 };
+		CloseRoomResponse response{ SUCCEEDED };
 		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
 		IRequestHandler* handler = new MenuRequestHandler(m_handlerFactory.createMenuRequestHandler(m_user));
 		RequestResult result{ buffer, handler };
@@ -54,7 +54,7 @@ RequestResult RoomAdminRequestHandler::closeRoom(Request request)
 	}
 	else
 	{
-		CloseRoomResponse response{ 0 };
+		CloseRoomResponse response{ UNABLE_TO_CLOSE_ROOM };
 		vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
 		RequestResult result{ buffer, this };
 		return result;
@@ -76,7 +76,7 @@ RequestResult RoomAdminRequestHandler::startGame(Request request)
 			m_roomManager.deleteRoom(m_room.getRoomData().id);
 		}
 	}
-	StartGameResponse response{ 1 };
+	StartGameResponse response{ SUCCEEDED };
 	vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
 	Room r(it->second);
 	IRequestHandler* handler = new GameRequestHandler(m_handlerFactory.createGameRequestHandler(m_user, r));

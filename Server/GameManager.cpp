@@ -4,12 +4,15 @@ GameManager::GameManager(IDatabase& db) : m_database(db)
 {
 }
 
+int myrandom(int i) { return std::rand() % i; }
+
 Game* GameManager::createGame(Room room)
 {
 	vector<LoggedUser> users(room.getAllUsers());
 	map<LoggedUser, GameData> players;
 	list<Question> questionsList(m_database.getQuestions());
 	vector<Question> questions{ make_move_iterator(begin(questionsList)), make_move_iterator(end(questionsList)) };
+	srand(time(NULL));
 	random_shuffle(questions.begin(), questions.end());
 	for (vector<LoggedUser>::iterator it = users.begin(); it != users.end(); ++it)
 	{

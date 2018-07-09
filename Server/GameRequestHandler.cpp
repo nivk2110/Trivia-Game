@@ -8,7 +8,7 @@ GameRequestHandler::GameRequestHandler(Game& game, LoggedUser user, GameManager&
 bool GameRequestHandler::isRequestRelevant(Request req)
 {
 	int code = (int)req.buffer[0];
-	if (code > 12 && code < 17)
+	if (code >= GET_QUESTION_CODE && code <= LEAVE_GAME_CODE)
 	{
 		return true;
 	}
@@ -49,11 +49,11 @@ RequestResult GameRequestHandler::getQuestion(Request request)
 	GetQuestionResponse response;
 	if (numOfQuestion < m_game.getQuestions().size())
 	{
-		response = { 1, q.getQuestion(), q.getPossibleAnswers() };
+		response = { SUCCEEDED, q.getQuestion(), q.getPossibleAnswers() };
 	}
 	else
 	{
-		response = { 0, q.getQuestion(), q.getPossibleAnswers() };
+		response = { NO_QUESTION_TO_GET, q.getQuestion(), q.getPossibleAnswers() };
 	}
 
 	vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
@@ -66,7 +66,7 @@ RequestResult GameRequestHandler::submitAnswer(Request request)
 	SubmitAnswerRequest req(JsonRequestPacketDeserializer::deserializeSubmitAnswerRequest(request.buffer));
 	numOfQuestion++;
 	m_game.submitAnswer(m_user, req.answeredCorrect, req.answerTime, numOfQuestion);
-	SubmitAnswerResponse response{ 1 };
+	SubmitAnswerResponse response{ SUCCEEDED };
 	vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
 	RequestResult result{ buffer, this };
 	return result;
@@ -108,7 +108,7 @@ RequestResult GameRequestHandler::getGameResults(Request request)
 	}
 	m_gameManager.deleteGame(&m_game);
 
-	GetGameResultsResponse response{ 1, results };
+	GetGameResultsResponse response{ SUCCEEDED, results };
 	vector<uint8_t> buffer = JsonResponsePacketSerializer::serializeResponse(response);
 	IRequestHandler* handler = new MenuRequestHandler(m_handlerFactory.createMenuRequestHandler(m_user));
 	RequestResult result{ buffer, handler };

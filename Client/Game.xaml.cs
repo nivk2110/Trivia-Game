@@ -316,9 +316,13 @@ namespace ClientGUI
             this.Dispatcher.Invoke(() =>
             {
                 Answer1.Background = new SolidColorBrush(Colors.Red);
+                Answer1.Style = Resources["MyButton"] as Style;
                 Answer2.Background = new SolidColorBrush(Colors.Red);
+                Answer2.Style = Resources["MyButton"] as Style;
                 Answer3.Background = new SolidColorBrush(Colors.Red);
+                Answer3.Style = Resources["MyButton"] as Style;
                 Answer4.Background = new SolidColorBrush(Colors.Red);
+                Answer4.Style = Resources["MyButton"] as Style;
             });
             sleep();
         }
